@@ -24,48 +24,50 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : "https://takhackhoan-portfolio.vercel.app")
   ),
-  title: "Ta Khac Khoan — Full-Stack Software Engineer",
+  title: "Ta Khac Khoan — Full-Stack & Frontend Software Engineer",
   description:
-    "Personal portfolio of Ta Khac Khoan — Full-Stack Software Engineer & Korean BrSE (TOPIK 3). Specializing in .NET 8, Spring Boot, React, Next.js, React Native, and Multimodal AI.",
+    "Personal portfolio of Ta Khac Khoan — Full-Stack & Frontend Software Engineer specializing in TypeScript, React, Next.js, Tailwind CSS, Java Spring Boot, .NET 8, automated testing, and AI integration.",
   keywords: [
     "Ta Khac Khoan",
     "Tạ Khắc Khoan",
     "Full-Stack Software Engineer",
+    "Frontend Software Engineer",
     "Korean BrSE",
     "Next.js",
     "React",
     "TypeScript",
     ".NET 8",
     "Spring Boot",
+    "Playwright",
     "Portfolio",
   ],
-  authors: [{ name: "Ta Khac Khoan", url: "https://github.com/khackhoan0103" }],
+  authors: [{ name: "Ta Khac Khoan", url: "https://github.com/khackhoan123" }],
   creator: "Ta Khac Khoan",
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: ["vi_VN"],
     url: "/",
-    title: "Ta Khac Khoan — Full-Stack Software Engineer",
+    title: "Ta Khac Khoan — Full-Stack & Frontend Software Engineer",
     description:
-      "Full-Stack Software Engineer & Korean BrSE. Building scalable .NET / Spring Boot backends, React / Next.js web apps, React Native mobile features, and AI-powered systems.",
+      "Full-Stack & Frontend Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing (Playwright, xUnit), and AI integration.",
     siteName: "Ta Khac Khoan — Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ta Khac Khoan — Full-Stack Software Engineer",
+        alt: "Ta Khac Khoan — Full-Stack & Frontend Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ta Khac Khoan — Full-Stack Software Engineer",
+    title: "Ta Khac Khoan — Full-Stack & Frontend Software Engineer",
     description:
-      "Full-Stack Software Engineer & Korean BrSE. Building scalable .NET / Spring Boot backends, React / Next.js web apps, and AI-powered systems.",
+      "Full-Stack & Frontend Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing, and AI integration.",
     images: ["/og-image.png"],
-    creator: "@khackhoan0103",
+    creator: "@khackhoan123",
   },
 };
 

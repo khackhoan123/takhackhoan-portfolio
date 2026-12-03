@@ -8,81 +8,94 @@ export const en: PortfolioDictionary = {
     projects: 'Projects',
     experience: 'Experience',
     cvPdf: 'CV (PDF)',
+    cvPdfFallbackTooltip: 'Download English CV (PDF)',
     toggleLanguageAria: 'Switch language between English and Vietnamese',
   },
   hero: {
-    statusBadge: 'OPEN TO WORK • FULL-STACK / BRSE (HO CHI MINH CITY)',
+    statusBadge: 'OPEN TO WORK • FULL-STACK / FRONTEND ENGINEER (HCMC)',
     name: 'TA KHAC KHOAN',
-    role: 'Full-Stack Software Engineer & Korean Bridge System Engineer (BrSE)',
+    role: 'Full-Stack & Frontend Software Engineer',
     summary:
-      'Software Engineering graduate from FPT University with hands-on experience building .NET 8 / Spring Boot backends, React / Next.js web apps, React Native mobile features, 500+ xUnit automated tests, and multimodal AI pipelines.',
+      'Software Engineering graduate (FPT University) specializing in Frontend Development (TypeScript, React, Next.js, Tailwind CSS), Full-Stack APIs (Java Spring Boot, ASP.NET Core / .NET 8), automated testing (Playwright, 500+ xUnit tests), and AI integration (Google Gemini Multimodal APIs).',
     downloadCvBtn: 'View & Download CV',
     githubBtn: 'GitHub',
     emailBtn: 'Email',
     emailCopied: 'Copied!',
     profileName: 'Ta Khac Khoan',
-    profileRole: 'Software Engineer / BrSE',
-    location: 'Thu Duc City, HCMC',
-    avatarAlt: 'Ta Khac Khoan — Full-Stack Software Engineer & Korean BrSE',
+    profileRole: 'Full-Stack & Frontend Engineer',
+    location: 'Ho Chi Minh City, Vietnam (UTC+7)',
+    avatarAlt: 'Ta Khac Khoan — Full-Stack & Frontend Software Engineer',
   },
   skills: {
     eyebrow: 'Tech Stack & Core Competencies',
     title: 'Technical Arsenal',
     subtitle:
-      'Layered architecture from multi-threaded .NET/Java backends and automated testing to React/React Native and multimodal AI.',
+      'Balanced engineering across modern Frontend UIs, .NET/Java backends, automated quality assurance, and delivery workflows.',
     categories: [
       {
-        id: 'backend',
-        title: 'Backend & Arch',
-        subtitle: 'Enterprise Core',
-        description:
-          'Designing Clean Architecture & DDD services with .NET 8 / ABP Framework and Spring Boot, async workflows, RBAC security, and 500+ xUnit automated tests.',
-        tags: [
-          '.NET 8',
-          'ABP Framework',
-          'xUnit',
-          'Java 21',
-          'Spring Boot 3',
-          'Spring Security',
-          'RESTful APIs',
-        ],
-      },
-      {
         id: 'frontend',
-        title: 'Modern Frontend',
-        subtitle: 'Web & Mobile',
+        title: 'Frontend & UI',
+        subtitle: 'Modern Web Interfaces',
         description:
-          'Building high-performance React, Next.js, and React Native interfaces with TypeScript, dark glassmorphic UIs, and WebGL/Three.js.',
+          'Crafting responsive, accessible interfaces with strong state management, clean component architecture, and consistent loading/error/validation states.',
         tags: [
-          'React',
-          'React Native',
+          'HTML5',
+          'CSS3',
+          'JavaScript (ES6+)',
           'TypeScript',
+          'React',
           'Next.js',
           'Tailwind CSS',
-          'SignalR',
-          'Three.js / OGL',
+          'Ant Design',
+          'Vue 3 (Familiar)',
+          'Responsive UI',
         ],
       },
       {
-        id: 'ai',
-        title: 'AI & Integrations',
-        subtitle: 'Multimodal & Vectors',
+        id: 'backend',
+        title: 'Backend & AI',
+        subtitle: 'APIs & Multimodal AI',
         description:
-          'Integrating Google Gemini Multimodal APIs for computer vision and smart recommendations, in-memory Vector Search, and Cosine Similarity.',
+          'Designing modular RESTful APIs on Java Spring Boot and .NET 8 / ABP Framework, paired with Google Gemini Multimodal APIs and Vector Embeddings.',
         tags: [
-          'Gemini Multimodal API',
-          'Vector Embeddings',
-          'In-memory Vector Search',
-          'Cosine Similarity',
+          'Java (Spring Boot)',
+          'C# (.NET 8 / ASP.NET Core)',
+          'ABP Framework',
+          'RESTful APIs',
+          'Google Gemini Multimodal APIs',
+          'Vector Embeddings (Cosine Similarity)',
+        ],
+      },
+      {
+        id: 'testing',
+        title: 'Testing & Quality',
+        subtitle: 'Automation & Reliability',
+        description:
+          'Engineering reliable releases with end-to-end Playwright suites, 500+ xUnit automated tests, API contract checks, and systematic root-cause analysis.',
+        tags: [
+          'Playwright',
+          'xUnit (500+ automated tests)',
+          'Postman',
+          'Axios',
+          'Root-Cause Analysis',
+          'Regression & Exploratory Testing',
         ],
       },
       {
         id: 'devops',
-        title: 'DevOps & Database',
-        subtitle: 'Deploy & Modeling',
+        title: 'Database, DevOps & Workflow',
+        subtitle: 'Data & Team Delivery',
         description:
-          'ERD & domain modeling, relational query optimization, multi-service Docker containerization, and Linux VPS deployment.',
-        tags: ['SQL Server', 'PostgreSQL', 'MySQL', 'Docker', 'VPS Deploy', 'Linux'],
+          'Relational schema design, containerized deployments, daily GitHub PR reviews, Taiga sprint tracking, and structured BA documentation.',
+        tags: [
+          'SQL Server',
+          'PostgreSQL',
+          'Firebase',
+          'Docker',
+          'Git/GitHub (PR Reviews)',
+          'Taiga',
+          'Technical Documentation & BA',
+        ],
       },
     ],
   },
@@ -104,7 +117,8 @@ export const en: PortfolioDictionary = {
     enterpriseHeader: {
       badge: 'Enterprise Case Studies · Private · NDA',
       title: 'Production Enterprise Case Studies',
-      subtitle: 'Private commercial engagements under NDA — focused on architecture, domain modeling, and measurable impact.',
+      subtitle:
+        'Private commercial engagements under NDA — focused on architecture, domain modeling, and measurable impact.',
     },
     solutionLabel: 'Architecture & Solution:',
     keyMetricsLabel: 'Key Metrics',
@@ -149,7 +163,7 @@ export const en: PortfolioDictionary = {
           { value: '3 Roles', label: 'RBAC Permissions', accent: 'light' },
           { value: 'Passed', label: 'Fresher Evaluation', accent: 'emerald' },
         ],
-        repoUrl: 'https://github.com/khackhoan0103',
+        repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'View Repository',
         archivedNote: 'Live VPS archived after evaluation',
         mediaSlots: [
@@ -195,7 +209,7 @@ export const en: PortfolioDictionary = {
           { value: '< 100ms', label: 'SignalR Realtime', accent: 'light' },
           { value: 'Passed', label: 'Internship Evaluation', accent: 'emerald' },
         ],
-        repoUrl: 'https://github.com/khackhoan0103',
+        repoUrl: 'https://github.com/khackhoan123/cinema-management-system',
         repoLabel: 'View Repository',
         archivedNote: 'Live VPS archived after evaluation',
       },
@@ -206,27 +220,27 @@ export const en: PortfolioDictionary = {
         code: 'CASE STUDY 01',
         ndaBadge: 'Enterprise · NDA',
         domainBadge: 'Sports Court Booking & Mobile',
-        title: 'PickCourt — Multi-Tenant Court Booking & Operations Platform',
-        tags: ['.NET 8', 'ABP Framework', 'React Native', 'xUnit', 'PostgreSQL'],
+        title: 'PickCourt Platform — Multi-Tenant Court Booking & Operations',
+        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub PR Reviews', 'Taiga'],
         problemLabel: 'Business Problem',
         problem:
-          'Court operators needed a reliable multi-tenant booking engine capable of enforcing complex time-slot, pricing, cancellation, and recurring reservation rules across web and mobile without double-bookings.',
+          'Court operators needed a reliable multi-tenant booking engine capable of enforcing complex scheduling conflicts, pricing, cancellation, and recurring reservation rules without double-bookings or UI regressions.',
         roleLabel: 'My Role',
-        role: 'Full-Stack Developer Intern, BA & Team Lead — led a 5-person team, authored domain models/acceptance criteria, and owned core .NET 8 backend modules & React Native mobile flows.',
+        role: 'Software Engineering Intern — built production features paired with 500+ automated tests (xUnit & frontend validation) and collaborated daily via GitHub PR reviews and Taiga.',
         solutionLabel: 'Technical Solution',
         solution:
-          'Implemented modular DDD services on .NET 8 & ABP Framework with strict domain invariants, built React Native booking & schedule screens, and engineered a comprehensive automated regression suite.',
+          'Implemented modular DDD services on .NET 8 & ABP Framework with strict domain invariants, frontend validation guards, and automated test coverage for scheduling conflicts and edge cases.',
         impactLabel: 'Measurable Impact',
         impact:
-          '500+ xUnit automated tests covering complex booking rules and edge cases, cutting regression bugs to near zero and accelerating sprint sign-offs.',
+          '500+ automated tests (xUnit & frontend validation) covering scheduling conflicts, business rules, and UI edge cases — strengthening root-cause tracking and release reliability.',
         metrics: [
-          { value: '500+', label: 'xUnit Automated Tests', accent: 'amber' },
-          { value: '5-Person', label: 'Team Led', accent: 'light' },
+          { value: '500+', label: 'Automated Tests', accent: 'amber' },
+          { value: 'PR + Taiga', label: 'Daily QA Workflow', accent: 'light' },
           { value: 'NDA', label: 'Private Enterprise', accent: 'emerald' },
         ],
         diagramSlot: {
           title: 'Sanitized Draw.io Architecture Diagram',
-          subtitle: 'PickCourt DDD bounded contexts & booking state flow (NDA-safe placeholder)',
+          subtitle: 'PickCourt Platform DDD bounded contexts & booking state flow (NDA-safe)',
         },
       },
       {
@@ -235,26 +249,26 @@ export const en: PortfolioDictionary = {
         ndaBadge: 'Enterprise · NDA',
         domainBadge: 'Cold-Chain & Mini-WMS',
         title: 'FreshLink Mini-WMS — Inventory & Fulfillment Management',
-        tags: ['.NET 8', 'ABP Framework', 'ERD & Domain Modeling', 'React Native', 'BA'],
+        tags: ['Team Lead & BA', '.NET 8', 'ABP Framework', 'System Workflows', 'Acceptance Criteria'],
         problemLabel: 'Business Problem',
         problem:
-          'Fresh-goods fulfillment lacked real-time stock lot traceability, batch expiry tracking, and standardized inbound/outbound workflows across warehouse staff.',
+          'Fresh-goods fulfillment lacked standardized inbound/outbound system workflows, clear test scenarios, and unambiguous acceptance criteria across warehouse operations.',
         roleLabel: 'My Role',
-        role: 'Business Analyst, Domain Architect & Team Lead — translated stakeholder operations into ERD schemas, domain boundaries, and sprint acceptance criteria for a 5-person engineering team.',
+        role: 'Team Leader & BA — translated operational requirements into system workflows, test scenarios, and acceptance criteria for a 5-member engineering team.',
         solutionLabel: 'Technical Solution',
         solution:
-          'Designed normalized ERD & ABP Framework domain entities for batch/lot inventory movements, paired with mobile-friendly receiving/picking workflows and role-based audit trails.',
+          'Defined normalized ERD & ABP Framework domain workflows for batch/lot inventory movements, paired with structured test scenarios and role-based operational checkpoints.',
         impactLabel: 'Measurable Impact',
         impact:
-          'Delivered unambiguous ERD, domain modeling, and acceptance criteria that aligned a 5-person team from day one, eliminating scope rework across warehouse modules.',
+          'Aligned a 5-member team from day one with clear system workflows, test scenarios, and acceptance criteria, eliminating scope ambiguity and rework.',
         metrics: [
-          { value: 'ERD + DDD', label: 'Domain Architecture', accent: 'amber' },
-          { value: '5-Person', label: 'Team Alignment', accent: 'light' },
+          { value: '5-Member', label: 'Team Led', accent: 'amber' },
+          { value: 'BA + QA', label: 'Workflows & Criteria', accent: 'light' },
           { value: 'NDA', label: 'Private Enterprise', accent: 'emerald' },
         ],
         diagramSlot: {
           title: 'Sanitized Draw.io Architecture Diagram',
-          subtitle: 'FreshLink Mini-WMS ERD & warehouse state transitions (NDA-safe placeholder)',
+          subtitle: 'FreshLink Mini-WMS ERD & warehouse state transitions (NDA-safe)',
         },
       },
     ],
@@ -263,67 +277,60 @@ export const en: PortfolioDictionary = {
     eyebrow: 'Career & Academic Journey',
     title: 'Experience & Education',
     subtitle:
-      'Production team leadership, enterprise full-stack training, and bilingual Korean-English bridge capabilities.',
+      'Production engineering, automated quality assurance, team leadership, and Korean-English communication.',
     milestones: [
       {
-        period: '09/2026 – Present',
-        title: 'Full-Stack Developer Intern, BA & Team Lead',
-        organization: 'LAZTAR Co., Ltd.',
+        period: 'Sep 2026 – Present',
+        title: 'Software Engineering Intern',
+        organization: 'LAZTAR (Enterprise Projects: PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Leading a 5-person engineering team building enterprise platforms on .NET 8 (ABP Framework) and React Native. Authored ERD, domain models, and acceptance criteria, delivered core backend APIs & mobile features, and wrote 500+ xUnit automated tests for complex business rules.',
+          'Built production features for PickCourt paired with 500+ automated tests (xUnit & frontend validation) covering scheduling conflicts, business rules, and UI edge cases. Collaborated daily via GitHub PR reviews and Taiga for root-cause bug tracking and release reliability. Served as Team Leader & BA for FreshLink Mini-WMS, translating operational requirements into system workflows, test scenarios, and acceptance criteria for a 5-member team.',
         highlight: true,
       },
       {
-        period: '01/2026 – 07/2026',
-        title: 'Java Full-stack Fresher Training',
+        period: 'Dec 2024 – Apr 2025 & Jan 2026 – Jul 2026',
+        title: 'Software Engineering Trainee / Intern',
         organization: 'FPT Software Academy',
         description:
-          'Intensive Java Enterprise fresher program covering Java 21, Spring Boot 3, Spring Security, microservices architecture, and Agile/Scrum delivery workflows. Passed Fresher Evaluation with CosMate.',
-      },
-      {
-        period: '12/2024 – 04/2025',
-        title: '.NET & React Internship',
-        organization: 'FPT Software Academy',
-        description:
-          'Software Engineering Intern contributing to CineManage System with .NET Core Web API, React TypeScript UI, SignalR real-time synchronization, and VNPAY integration. Passed Internship Evaluation.',
+          'Built responsive web interfaces and integrated RESTful APIs using React, TypeScript, Tailwind CSS, Java (Spring Boot), and ASP.NET Core. Delivered reusable UI components with consistent loading, validation, authentication, and API error-handling states.',
       },
       {
         period: '2022 – 2026',
-        title: 'B.S. in Software Engineering',
-        organization: 'FPT University — Korean Bridge System Engineer (BrSE) Track',
+        title: 'Bachelor of Software Engineering',
+        organization: 'FPT University — Korean BrSE Track',
         description:
-          'Bachelor of Software Engineering with strong foundations in computer science, data structures & algorithms, OOP, design patterns, and Korean BrSE specialization.',
+          'Graduated in Software Engineering with strong foundations in computer science, data structures & algorithms, OOP, design patterns, and Korean Bridge System Engineer (BrSE) specialization.',
       },
     ],
     languages: {
       title: 'Language Proficiency',
       description:
-        'Strong bilingual communication foundation for Bridge System Engineer (BrSE) and international engineering teams.',
+        'Clear technical communication in English and intermediate Korean for international and Bridge SE collaboration.',
       items: [
         {
-          name: 'Korean',
-          badge: 'TOPIK Level 3',
+          name: 'English',
+          badge: 'Professional Working Proficiency',
           badgeVariant: 'gold',
           description:
-            'Direct communication, reading Software Requirements Specifications (SRS), technical translation, and business alignment with Korean stakeholders.',
+            'Clear written & technical communication — reading RFCs/API specs, writing technical documentation, PR reviews, and cross-team collaboration.',
         },
         {
-          name: 'English',
-          badge: 'Upper-Intermediate (IELTS 6.0 Equiv.)',
+          name: 'Korean',
+          badge: 'TOPIK Level 3 (Intermediate)',
           badgeVariant: 'neutral',
           description:
-            'Reading technical RFCs and international API documentation, fluent written technical reports, and cross-team collaboration.',
+            'Intermediate Korean communication, Software Requirements Specification (SRS) comprehension, and Korean BrSE track foundation.',
         },
       ],
       readyBanner:
-        'Open to Full-Stack Engineer or Korean BrSE roles in Ho Chi Minh City & Remote.',
+        'Open to Full-Stack & Frontend Software Engineer roles in Ho Chi Minh City (UTC+7) & Remote.',
     },
   },
   footer: {
     eyebrow: 'Direct Contact',
     title: 'Ready to Collaborate & Deliver',
     subtitle:
-      'Reach out to discuss software engineering opportunities, full-stack projects, or Korean Bridge System Engineer (BrSE) roles.',
+      'Reach out to discuss Frontend, Full-Stack Software Engineering, or QA-oriented engineering opportunities.',
     downloadCvBtn: 'View & Download CV',
     sendEmailBtn: 'Send Email',
     emailLabel: 'DIRECT EMAIL',
@@ -333,8 +340,8 @@ export const en: PortfolioDictionary = {
     phoneHint: 'Click to copy',
     phoneCopiedHint: 'Phone number copied',
     locationLabel: 'LOCATION',
-    locationValue: 'Thu Duc City, HCMC',
-    locationSub: 'Vietnam // On-site & Hybrid',
+    locationValue: 'Ho Chi Minh City, Vietnam (UTC+7)',
+    locationSub: 'On-site, Hybrid & Remote',
     githubLabel: 'GITHUB PROFILE',
     githubSub: 'Repositories & Source Code',
     copyright:
@@ -344,44 +351,47 @@ export const en: PortfolioDictionary = {
   cvModal: {
     title: 'Engineer Resume — Ta Khac Khoan',
     downloadPdfBtn: 'Download Official PDF (English CV)',
+    downloadPdfFallbackBtn: 'Download Official PDF (English CV)',
     printBtn: 'Print Resume',
     closeBtn: 'Close',
     headerName: 'TA KHAC KHOAN',
-    headerRole: 'Full-Stack Software Engineer & Korean Bridge System Engineer (BrSE)',
-    headerLocation: 'Thu Duc City, HCMC',
+    headerRole: 'Full-Stack & Frontend Software Engineer',
+    headerLocation: 'Ho Chi Minh City, Vietnam (UTC+7)',
     summaryTitle: 'PROFESSIONAL SUMMARY',
     summaryText:
-      'Software Engineering graduate from FPT University and Full-Stack Developer / BA & Team Lead with hands-on experience in .NET 8 (ABP Framework), Java 21 (Spring Boot 3), React, Next.js, React Native, 500+ xUnit automated tests, and multimodal AI. Equipped with Korean (TOPIK 3) and Upper-Intermediate English for Full-Stack or Korean BrSE roles.',
+      'Software Engineering graduate (FPT University) specializing in Frontend Development (TypeScript, React, Next.js, Tailwind CSS), Full-Stack APIs (Java Spring Boot, ASP.NET Core / .NET 8), automated testing (Playwright, 500+ xUnit tests), and AI integration (Google Gemini Multimodal APIs).',
     skillsTitle: 'TECHNICAL SKILLS',
     skillsList: [
       {
-        label: 'Backend:',
+        label: 'Frontend & UI:',
         value:
-          '.NET 8, ABP Framework, xUnit, Java 21, Spring Boot 3, Spring Security, ASP.NET Core Web API, RESTful APIs.',
+          'HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, Ant Design, Vue 3 (Familiar), Responsive UI.',
       },
       {
-        label: 'Frontend & Mobile:',
-        value: 'React, React Native, TypeScript, Next.js, Tailwind CSS, SignalR, Three.js / OGL.',
-      },
-      {
-        label: 'AI & Algorithms:',
+        label: 'Backend & AI:',
         value:
-          'Google Gemini Multimodal API, In-memory Vector Search, Vector Embeddings, Cosine Similarity.',
+          'Java (Spring Boot), C# (.NET 8 / ASP.NET Core, ABP Framework), RESTful APIs, Google Gemini Multimodal APIs, Vector Embeddings (Cosine Similarity).',
       },
       {
-        label: 'DevOps & DB:',
-        value: 'SQL Server, PostgreSQL, MySQL, Docker, Linux VPS Deployment, Git, Firebase.',
+        label: 'Testing & Quality:',
+        value:
+          'Playwright, xUnit (500+ automated tests), Postman, Axios, Root-Cause Analysis, Regression & Exploratory Testing.',
+      },
+      {
+        label: 'DB, DevOps & Workflow:',
+        value:
+          'SQL Server, PostgreSQL, Firebase, Docker, Git/GitHub (PR Reviews), Taiga, Technical Documentation & BA.',
       },
     ],
     projectsTitle: 'FEATURED PROJECTS',
     projectsList: [
       {
-        name: 'PickCourt & FreshLink Mini-WMS',
-        stack: '.NET 8, ABP Framework, React Native, xUnit, ERD/DDD',
-        badge: 'Enterprise · NDA (LAZTAR Co., Ltd.)',
+        name: 'PickCourt Platform & FreshLink Mini-WMS',
+        stack: '.NET 8, ABP Framework, xUnit, GitHub PR Reviews, Taiga, BA',
+        badge: 'Enterprise · NDA (LAZTAR)',
         bullets: [
-          'Led a 5-person team; authored ERD, domain modeling, and sprint acceptance criteria.',
-          'Built core .NET 8 / ABP Framework backend APIs, React Native mobile features, and 500+ xUnit automated tests.',
+          'Built production features for PickCourt paired with 500+ automated tests (xUnit & frontend validation) covering scheduling conflicts, business rules, and UI edge cases.',
+          'Served as Team Leader & BA for FreshLink Mini-WMS, authoring system workflows, test scenarios, and acceptance criteria for a 5-member team.',
         ],
       },
       {
@@ -406,37 +416,30 @@ export const en: PortfolioDictionary = {
     experienceTitle: 'EXPERIENCE & EDUCATION',
     experienceList: [
       {
-        organization: 'LAZTAR Co., Ltd.',
-        role: 'Full-Stack Developer Intern, BA & Team Lead (.NET 8, ABP, React Native, 500+ xUnit tests)',
-        period: '09/2026 – Present',
+        organization: 'LAZTAR',
+        role: 'Software Engineering Intern (PickCourt Platform & FreshLink Mini-WMS)',
+        period: 'Sep 2026 – Present',
       },
       {
         organization: 'FPT Software Academy',
-        role: 'Java Full-stack Fresher Training',
-        period: '01/2026 – 07/2026',
-      },
-      {
-        organization: 'FPT Software Academy',
-        role: '.NET & React Internship',
-        period: '12/2024 – 04/2025',
+        role: 'Software Engineering Trainee / Intern (React, TypeScript, Spring Boot, ASP.NET Core)',
+        period: 'Dec 2024 – Apr 2025 & Jan 2026 – Jul 2026',
       },
       {
         organization: 'FPT University',
-        role: 'B.S. in Software Engineering — Korean BrSE Track',
+        role: 'Bachelor of Software Engineering (Korean BrSE track)',
         period: '2022 – 2026',
       },
     ],
     languagesTitle: 'LANGUAGES',
     languagesList: [
       {
-        label: 'Korean:',
-        detail:
-          'TOPIK Level 3 — Direct communication, SRS comprehension, and technical alignment with Korean partners.',
+        label: 'English:',
+        detail: 'Professional Working Proficiency — clear written & technical communication.',
       },
       {
-        label: 'English:',
-        detail:
-          'Upper-Intermediate (IELTS 6.0 Equiv.) — Reading RFC/API documentation, fluent technical writing and communication.',
+        label: 'Korean:',
+        detail: 'TOPIK Level 3 (Intermediate) — SRS comprehension and BrSE foundation.',
       },
     ],
     footerNote: 'Ta Khac Khoan • Engineering Resume 2026',

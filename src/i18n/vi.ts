@@ -6,83 +6,96 @@ export const vi: PortfolioDictionary = {
     intro: 'Giới Thiệu',
     skills: 'Kỹ Năng',
     projects: 'Dự Án',
-    experience: 'Học Vấn & KN',
+    experience: 'Kinh Nghiệm',
     cvPdf: 'CV (PDF)',
+    cvPdfFallbackTooltip: 'Tải CV (Bản tiếng Anh)',
     toggleLanguageAria: 'Chuyển đổi ngôn ngữ giữa Tiếng Anh và Tiếng Việt',
   },
   hero: {
-    statusBadge: 'OPEN TO WORK • FULL-STACK / BRSE (TP.HCM)',
+    statusBadge: 'OPEN TO WORK • FULL-STACK / FRONTEND ENGINEER (TP.HCM)',
     name: 'TẠ KHẮC KHOAN',
-    role: 'Full-Stack Software Engineer & Korean Bridge System Engineer (BrSE)',
+    role: 'Full-Stack & Frontend Software Engineer',
     summary:
-      'Kỹ sư Kỹ thuật phần mềm tốt nghiệp Đại học FPT với kinh nghiệm phát triển Backend (.NET 8 / Spring Boot), Web (React / Next.js), Mobile (React Native), hơn 500+ xUnit automated tests và tích hợp AI đa phương thức.',
+      'Cử nhân Kỹ thuật Phần mềm (Đại học FPT) chuyên sâu về Phát triển Frontend (TypeScript, React, Next.js, Tailwind CSS), Full-Stack APIs (Java Spring Boot, ASP.NET Core / .NET 8), kiểm thử tự động (Playwright, 500+ xUnit tests) và tích hợp AI (Google Gemini Multimodal APIs).',
     downloadCvBtn: 'Xem & Tải CV',
     githubBtn: 'GitHub',
     emailBtn: 'Email',
     emailCopied: 'Đã chép!',
     profileName: 'Tạ Khắc Khoan',
-    profileRole: 'Software Engineer / BrSE',
-    location: 'TP. Thủ Đức, TP.HCM',
-    avatarAlt: 'Tạ Khắc Khoan — Kỹ sư phần mềm Full-Stack & Korean BrSE',
+    profileRole: 'Full-Stack & Frontend Engineer',
+    location: 'TP. Hồ Chí Minh, Việt Nam (UTC+7)',
+    avatarAlt: 'Tạ Khắc Khoan — Kỹ sư Phần mềm Full-Stack & Frontend',
   },
   skills: {
     eyebrow: 'Năng lực công nghệ & Chuyên môn',
     title: 'Technical Arsenal',
     subtitle:
-      'Kiến trúc phân tầng từ lõi Backend .NET/Java, kiểm thử tự động đến React/React Native và AI đa phương thức.',
+      'Năng lực cân bằng từ giao diện Frontend hiện đại, lõi Backend .NET/Java đến kiểm thử tự động và quy trình triển khai.',
     categories: [
       {
-        id: 'backend',
-        title: 'Backend & Arch',
-        subtitle: 'Enterprise Core',
-        description:
-          'Thiết kế Clean Architecture & DDD với .NET 8 / ABP Framework và Spring Boot, xử lý bất đồng bộ, bảo mật RBAC và hơn 500+ xUnit automated tests.',
-        tags: [
-          '.NET 8',
-          'ABP Framework',
-          'xUnit',
-          'Java 21',
-          'Spring Boot 3',
-          'Spring Security',
-          'RESTful APIs',
-        ],
-      },
-      {
         id: 'frontend',
-        title: 'Modern Frontend',
-        subtitle: 'Web & Mobile',
+        title: 'Frontend & UI',
+        subtitle: 'Giao diện Web Hiện đại',
         description:
-          'Xây dựng giao diện React, Next.js và React Native hiệu năng cao với TypeScript, UI Dark Glassmorphism và WebGL/Three.js.',
+          'Xây dựng giao diện đáp ứng đa thiết bị với quản lý trạng thái chặt chẽ, kiến trúc component tái sử dụng và xử lý đồng nhất loading, validation, error states.',
         tags: [
-          'React',
-          'React Native',
+          'HTML5',
+          'CSS3',
+          'JavaScript (ES6+)',
           'TypeScript',
+          'React',
           'Next.js',
           'Tailwind CSS',
-          'SignalR',
-          'Three.js / OGL',
+          'Ant Design',
+          'Vue 3 (Cơ bản)',
+          'Responsive UI',
         ],
       },
       {
-        id: 'ai',
-        title: 'AI & Integrations',
-        subtitle: 'Multimodal & Vectors',
+        id: 'backend',
+        title: 'Backend & AI',
+        subtitle: 'APIs & AI Đa phương thức',
         description:
-          'Tích hợp Google Gemini Multimodal API cho thị giác máy tính và gợi ý thông minh, In-memory Vector Search và Cosine Similarity.',
+          'Thiết kế RESTful APIs module hóa trên Java Spring Boot và .NET 8 / ABP Framework, kết hợp Google Gemini Multimodal APIs và Vector Embeddings.',
         tags: [
-          'Gemini Multimodal API',
-          'Vector Embeddings',
-          'In-memory Vector Search',
-          'Cosine Similarity',
+          'Java (Spring Boot)',
+          'C# (.NET 8 / ASP.NET Core)',
+          'ABP Framework',
+          'RESTful APIs',
+          'Google Gemini Multimodal APIs',
+          'Vector Embeddings (Cosine Similarity)',
+        ],
+      },
+      {
+        id: 'testing',
+        title: 'Testing & Quality',
+        subtitle: 'Kiểm thử & Độ tin cậy',
+        description:
+          'Đảm bảo chất lượng phát hành với Playwright E2E, 500+ xUnit automated tests, kiểm thử API bằng Postman/Axios và phân tích nguyên nhân gốc (RCA).',
+        tags: [
+          'Playwright',
+          'xUnit (500+ automated tests)',
+          'Postman',
+          'Axios',
+          'Root-Cause Analysis',
+          'Regression & Exploratory Testing',
         ],
       },
       {
         id: 'devops',
-        title: 'DevOps & Database',
-        subtitle: 'Deploy & Modeling',
+        title: 'Database, DevOps & Workflow',
+        subtitle: 'Dữ liệu & Vận hành Team',
         description:
-          'Thiết kế ERD & Domain Modeling, tối ưu truy vấn cơ sở dữ liệu quan hệ, đóng gói Docker đa dịch vụ và triển khai Linux VPS.',
-        tags: ['SQL Server', 'PostgreSQL', 'MySQL', 'Docker', 'VPS Deploy', 'Linux'],
+          'Thiết kế cơ sở dữ liệu quan hệ, đóng gói Docker, review PR hằng ngày trên GitHub, quản lý sprint qua Taiga và viết tài liệu kỹ thuật / BA.',
+        tags: [
+          'SQL Server',
+          'PostgreSQL',
+          'Firebase',
+          'Docker',
+          'Git/GitHub (PR Reviews)',
+          'Taiga',
+          'Technical Documentation & BA',
+        ],
       },
     ],
   },
@@ -104,7 +117,8 @@ export const vi: PortfolioDictionary = {
     enterpriseHeader: {
       badge: 'Enterprise Case Studies · Private · NDA',
       title: 'Case Study Doanh Nghiệp Thực Tế (NDA)',
-      subtitle: 'Các dự án thương mại bảo mật NDA — tập trung vào kiến trúc, domain modeling và tác động đo lường được.',
+      subtitle:
+        'Các dự án thương mại bảo mật NDA — tập trung vào kiến trúc, domain modeling và tác động đo lường được.',
     },
     solutionLabel: 'Mô Tả & Kiến Trúc Giải Pháp:',
     keyMetricsLabel: 'Chỉ số nổi bật',
@@ -149,7 +163,7 @@ export const vi: PortfolioDictionary = {
           { value: '3 Roles', label: 'RBAC Permissions', accent: 'light' },
           { value: 'Passed', label: 'Fresher Evaluation', accent: 'emerald' },
         ],
-        repoUrl: 'https://github.com/khackhoan0103',
+        repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'Xem Repository',
         archivedNote: 'Live VPS đã lưu trữ sau đánh giá',
         mediaSlots: [
@@ -195,7 +209,7 @@ export const vi: PortfolioDictionary = {
           { value: '< 100ms', label: 'SignalR Realtime', accent: 'light' },
           { value: 'Passed', label: 'Internship Evaluation', accent: 'emerald' },
         ],
-        repoUrl: 'https://github.com/khackhoan0103',
+        repoUrl: 'https://github.com/khackhoan123/cinema-management-system',
         repoLabel: 'Xem Repository',
         archivedNote: 'Live VPS đã lưu trữ sau đánh giá',
       },
@@ -205,28 +219,28 @@ export const vi: PortfolioDictionary = {
         id: 'pickcourt',
         code: 'CASE STUDY 01',
         ndaBadge: 'Enterprise · NDA',
-        domainBadge: 'Đặt Sân Thể Thao & Mobile',
-        title: 'PickCourt — Nền Tảng Đặt Sân & Vận Hành Đa Chi Nhánh',
-        tags: ['.NET 8', 'ABP Framework', 'React Native', 'xUnit', 'PostgreSQL'],
+        domainBadge: 'Đặt Sân Thể Thao & Vận Hành',
+        title: 'PickCourt Platform — Nền Tảng Đặt Sân & Vận Hành Đa Chi Nhánh',
+        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub PR Reviews', 'Taiga'],
         problemLabel: 'Bài Toán Nghiệp Vụ',
         problem:
-          'Đơn vị vận hành sân cần hệ thống đặt sân đa chi nhánh xử lý các quy tắc phức tạp về khung giờ, bảng giá, hủy lịch và đặt định kỳ trên cả Web và Mobile mà không bị trùng lịch.',
+          'Đơn vị vận hành sân cần hệ thống đặt sân đa chi nhánh xử lý chặt chẽ xung đột lịch, quy tắc giá, hủy lịch và đặt định kỳ mà không phát sinh trùng lịch hay lỗi hồi quy UI.',
         roleLabel: 'Vai Trò Của Tôi',
-        role: 'Full-Stack Developer Intern, BA & Team Lead — dẫn dắt team 5 người, thiết kế domain model/acceptance criteria và trực tiếp phát triển lõi .NET 8 cùng các tính năng React Native.',
+        role: 'Software Engineering Intern — xây dựng các tính năng production đi kèm hơn 500+ automated tests (xUnit & kiểm tra validation frontend) và phối hợp hằng ngày qua GitHub PR reviews & Taiga.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
-          'Xây dựng các service DDD module hóa trên .NET 8 & ABP Framework với ràng buộc nghiệp vụ chặt chẽ, phát triển màn hình đặt sân React Native và bộ kiểm thử hồi quy tự động.',
+          'Triển khai các service DDD module hóa trên .NET 8 & ABP Framework cùng ràng buộc nghiệp vụ, validation frontend và bộ kiểm thử tự động bao phủ xung đột lịch và edge cases.',
         impactLabel: 'Kết Quả Đo Lường',
         impact:
-          '500+ xUnit automated tests bao phủ các quy tắc đặt sân phức tạp, giảm thiểu lỗi hồi quy xuống mức tối đa và tăng tốc nghiệm thu từng sprint.',
+          '500+ automated tests (xUnit & frontend validation) bao phủ xung đột lịch, quy tắc nghiệp vụ và UI edge cases — nâng cao độ tin cậy phát hành và truy vết lỗi gốc.',
         metrics: [
-          { value: '500+', label: 'xUnit Automated Tests', accent: 'amber' },
-          { value: '5 Người', label: 'Quy mô Team dẫn dắt', accent: 'light' },
+          { value: '500+', label: 'Automated Tests', accent: 'amber' },
+          { value: 'PR + Taiga', label: 'Quy trình QA hằng ngày', accent: 'light' },
           { value: 'NDA', label: 'Dự án Doanh nghiệp', accent: 'emerald' },
         ],
         diagramSlot: {
           title: 'Sơ Đồ Kiến Trúc Draw.io (Đã ẩn thông tin nhạy cảm)',
-          subtitle: 'PickCourt DDD bounded contexts & luồng trạng thái đặt sân (NDA-safe)',
+          subtitle: 'PickCourt Platform DDD bounded contexts & luồng trạng thái đặt sân (NDA-safe)',
         },
       },
       {
@@ -235,21 +249,21 @@ export const vi: PortfolioDictionary = {
         ndaBadge: 'Enterprise · NDA',
         domainBadge: 'Kho Lạnh & Mini-WMS',
         title: 'FreshLink Mini-WMS — Quản Lý Tồn Kho & Điều Phối Đơn Hàng',
-        tags: ['.NET 8', 'ABP Framework', 'ERD & Domain Modeling', 'React Native', 'BA'],
+        tags: ['Team Lead & BA', '.NET 8', 'ABP Framework', 'System Workflows', 'Acceptance Criteria'],
         problemLabel: 'Bài Toán Nghiệp Vụ',
         problem:
-          'Quy trình xử lý hàng tươi sống thiếu khả năng truy xuất lô hàng theo thời gian thực, theo dõi hạn sử dụng và chuẩn hóa thao tác nhập/xuất kho.',
+          'Quy trình xử lý hàng tươi sống thiếu luồng hệ thống chuẩn hóa cho nhập/xuất kho, kịch bản kiểm thử và tiêu chí nghiệm thu rõ ràng cho đội ngũ phát triển.',
         roleLabel: 'Vai Trò Của Tôi',
-        role: 'Business Analyst, Domain Architect & Team Lead — chuyển hóa quy trình vận hành thành sơ đồ ERD, domain boundaries và acceptance criteria cho đội ngũ 5 kỹ sư.',
+        role: 'Team Leader & BA — chuyển hóa yêu cầu vận hành thành system workflows, kịch bản kiểm thử (test scenarios) và acceptance criteria cho đội ngũ 5 thành viên.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
-          'Thiết kế lược đồ ERD chuẩn hóa và các thực thể ABP Framework cho biến động tồn kho theo lô, kết hợp luồng nhập/soạn hàng trên mobile và nhật ký kiểm toán phân quyền.',
+          'Thiết kế lược đồ ERD chuẩn hóa và luồng nghiệp vụ ABP Framework cho biến động tồn kho theo lô, kết hợp kịch bản kiểm thử và điểm kiểm soát phân quyền.',
         impactLabel: 'Kết Quả Đo Lường',
         impact:
-          'Hoàn thiện bộ ERD, domain modeling và acceptance criteria rõ ràng ngay từ đầu, giúp team 5 người triển khai đồng bộ và loại bỏ việc làm lại do lệch nghiệp vụ.',
+          'Đồng bộ hóa đội ngũ 5 thành viên ngay từ đầu với system workflows, test scenarios và acceptance criteria rõ ràng, loại bỏ sai lệch nghiệp vụ.',
         metrics: [
-          { value: 'ERD + DDD', label: 'Kiến trúc Domain', accent: 'amber' },
-          { value: '5 Người', label: 'Đồng bộ Team', accent: 'light' },
+          { value: '5 Thành Viên', label: 'Team Dẫn Dắt', accent: 'amber' },
+          { value: 'BA + QA', label: 'Workflows & Criteria', accent: 'light' },
           { value: 'NDA', label: 'Dự án Doanh nghiệp', accent: 'emerald' },
         ],
         diagramSlot: {
@@ -263,67 +277,60 @@ export const vi: PortfolioDictionary = {
     eyebrow: 'Hành trình học vấn & Kinh nghiệm',
     title: 'Experience & Education',
     subtitle:
-      'Kinh nghiệm dẫn dắt đội ngũ, đào tạo Full-Stack doanh nghiệp và năng lực ngoại ngữ cầu nối Hàn - Anh.',
+      'Kinh nghiệm phát triển sản phẩm thực tế, kiểm thử tự động, dẫn dắt đội ngũ và nền tảng cầu nối Hàn - Anh.',
     milestones: [
       {
         period: '09/2026 – Hiện tại',
-        title: 'Full-Stack Developer Intern, BA & Team Lead',
-        organization: 'LAZTAR Co., Ltd.',
+        title: 'Software Engineering Intern',
+        organization: 'LAZTAR (Dự án Doanh nghiệp: PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Dẫn dắt đội ngũ 5 thành viên phát triển hệ thống doanh nghiệp trên .NET 8 (ABP Framework) và React Native. Thiết kế ERD, domain modeling, acceptance criteria; trực tiếp phát triển API backend, tính năng mobile và viết hơn 500+ xUnit automated tests.',
+          'Phát triển tính năng production cho PickCourt cùng 500+ automated tests (xUnit & validation frontend) bao phủ xung đột lịch, quy tắc nghiệp vụ và UI edge cases. Phối hợp hằng ngày qua GitHub PR reviews và Taiga để truy vết lỗi gốc và đảm bảo độ tin cậy phát hành. Đảm nhận vai trò Team Leader & BA cho FreshLink Mini-WMS, chuyển hóa yêu cầu vận hành thành system workflows, test scenarios và acceptance criteria cho team 5 người.',
         highlight: true,
       },
       {
-        period: '01/2026 – 07/2026',
-        title: 'Java Full-stack Fresher Training',
+        period: '12/2024 – 04/2025 & 01/2026 – 07/2026',
+        title: 'Software Engineering Trainee / Intern',
         organization: 'FPT Software Academy',
         description:
-          'Chương trình đào tạo Fresher chuyên sâu về Java 21, Spring Boot 3, Spring Security, kiến trúc microservices và quy trình Agile/Scrum. Hoàn thành xuất sắc đánh giá với dự án CosMate.',
-      },
-      {
-        period: '12/2024 – 04/2025',
-        title: '.NET & React Internship',
-        organization: 'FPT Software Academy',
-        description:
-          'Thực tập sinh kỹ thuật phần mềm, tham gia phát triển CineManage System với .NET Core Web API, React TypeScript, SignalR thời gian thực và tích hợp VNPAY. Đạt đánh giá tốt nghiệp thực tập.',
+          'Xây dựng giao diện web đáp ứng và tích hợp RESTful APIs bằng React, TypeScript, Tailwind CSS, Java (Spring Boot) và ASP.NET Core. Phát triển các UI components tái sử dụng với xử lý nhất quán các trạng thái loading, validation, xác thực và lỗi API.',
       },
       {
         period: '2022 – 2026',
         title: 'Cử nhân Kỹ thuật Phần mềm (Software Engineering)',
-        organization: 'Đại học FPT — Định hướng Kỹ sư Cầu nối tiếng Hàn (BrSE)',
+        organization: 'Đại học FPT — Định hướng Kỹ sư Cầu nối tiếng Hàn (Korean BrSE)',
         description:
-          'Tốt nghiệp cử nhân Kỹ thuật Phần mềm chính quy với nền tảng khoa học máy tính, cấu trúc dữ liệu & giải thuật, OOP, Design Patterns và chuyên ngành Korean BrSE.',
+          'Tốt nghiệp Kỹ thuật Phần mềm chính quy với nền tảng khoa học máy tính, cấu trúc dữ liệu & giải thuật, OOP, Design Patterns và chuyên ngành Korean BrSE.',
       },
     ],
     languages: {
       title: 'Năng Lực Ngôn Ngữ',
       description:
-        'Nền tảng ngoại ngữ vững chắc sẵn sàng đáp ứng vai trò Kỹ sư cầu nối (BrSE) hoặc làm việc trong môi trường dự án công nghệ quốc tế.',
+        'Giao tiếp kỹ thuật rõ ràng bằng tiếng Anh và tiếng Hàn trung cấp cho môi trường quốc tế & BrSE.',
       items: [
         {
-          name: 'Tiếng Hàn (Korean)',
-          badge: 'TOPIK Level 3',
+          name: 'Tiếng Anh (English)',
+          badge: 'Professional Working Proficiency',
           badgeVariant: 'gold',
           description:
-            'Khả năng giao tiếp trực tiếp, đọc hiểu tài liệu đặc tả yêu cầu phần mềm (SRS), dịch thuật tài liệu kỹ thuật và trao đổi nghiệp vụ với khách hàng Hàn Quốc.',
+            'Giao tiếp và viết tài liệu kỹ thuật rõ ràng — đọc hiểu RFC/API specs, review PR và phối hợp hiệu quả trong đội ngũ kỹ thuật.',
         },
         {
-          name: 'Tiếng Anh (English)',
-          badge: 'Upper-Intermediate (IELTS 6.0 Equiv.)',
+          name: 'Tiếng Hàn (Korean)',
+          badge: 'TOPIK Level 3 (Intermediate)',
           badgeVariant: 'neutral',
           description:
-            'Nghiên cứu tài liệu công nghệ chuyên sâu, RFC, tài liệu API chuẩn hóa quốc tế, giao tiếp và viết báo cáo kỹ thuật trôi chảy.',
+            'Giao tiếp tiếng Hàn trình độ trung cấp, đọc hiểu tài liệu đặc tả yêu cầu phần mềm (SRS) và nền tảng Korean BrSE.',
         },
       ],
       readyBanner:
-        'Sẵn sàng tiếp nhận vị trí Full-stack Engineer hoặc Korean BrSE tại TP.HCM & Remote.',
+        'Sẵn sàng tiếp nhận vị trí Full-Stack & Frontend Software Engineer tại TP.HCM (UTC+7) & Remote.',
     },
   },
   footer: {
     eyebrow: 'Kênh liên lạc trực tiếp',
     title: 'Sẵn Sàng Hợp Tác & Cống Hiến',
     subtitle:
-      'Hãy kết nối với tôi để trao đổi về cơ hội nghề nghiệp, dự án phần mềm hoặc các vị trí Kỹ sư cầu nối công nghệ (BrSE).',
+      'Hãy kết nối với tôi để trao đổi về cơ hội nghề nghiệp Frontend, Full-Stack Software Engineer hoặc các dự án phần mềm.',
     downloadCvBtn: 'Xem & Tải CV',
     sendEmailBtn: 'Gửi Thư Điện Tử',
     emailLabel: 'EMAIL TRỰC TIẾP',
@@ -333,8 +340,8 @@ export const vi: PortfolioDictionary = {
     phoneHint: 'Bấm để sao chép',
     phoneCopiedHint: 'Đã sao chép số',
     locationLabel: 'KHU VỰC LÀM VIỆC',
-    locationValue: 'TP. Thủ Đức, TP.HCM',
-    locationSub: 'Việt Nam // On-site & Hybrid',
+    locationValue: 'TP. Hồ Chí Minh, Việt Nam (UTC+7)',
+    locationSub: 'On-site, Hybrid & Remote',
     githubLabel: 'GITHUB PROFILE',
     githubSub: 'Repositories & Mã nguồn',
     copyright:
@@ -343,45 +350,48 @@ export const vi: PortfolioDictionary = {
   },
   cvModal: {
     title: 'Hồ Sơ Kỹ Sư — Tạ Khắc Khoan',
-    downloadPdfBtn: 'Tải PDF chính thức (English CV)',
+    downloadPdfBtn: 'Tải PDF chính thức (Tiếng Việt)',
+    downloadPdfFallbackBtn: 'Tải CV (Bản tiếng Anh)',
     printBtn: 'In hồ sơ (Print)',
     closeBtn: 'Đóng',
     headerName: 'TẠ KHẮC KHOAN',
-    headerRole: 'Full-Stack Software Engineer & Korean Bridge System Engineer (BrSE)',
-    headerLocation: 'TP. Thủ Đức, TP.HCM',
+    headerRole: 'Full-Stack & Frontend Software Engineer',
+    headerLocation: 'TP. Hồ Chí Minh, Việt Nam (UTC+7)',
     summaryTitle: 'TÓM TẮT NĂNG LỰC',
     summaryText:
-      'Kỹ sư Kỹ thuật phần mềm tốt nghiệp Đại học FPT và Full-Stack Developer / BA & Team Lead với kinh nghiệm thực chiến .NET 8 (ABP Framework), Java 21 (Spring Boot 3), React, Next.js, React Native, 500+ xUnit automated tests và AI đa phương thức. Năng lực tiếng Hàn (TOPIK 3) và tiếng Anh (Upper-Intermediate) sẵn sàng cho vị trí Full-Stack hoặc Korean BrSE.',
+      'Cử nhân Kỹ thuật Phần mềm (Đại học FPT) chuyên sâu về Phát triển Frontend (TypeScript, React, Next.js, Tailwind CSS), Full-Stack APIs (Java Spring Boot, ASP.NET Core / .NET 8), kiểm thử tự động (Playwright, 500+ xUnit tests) và tích hợp AI (Google Gemini Multimodal APIs).',
     skillsTitle: 'KỸ NĂNG CÔNG NGHỆ',
     skillsList: [
       {
-        label: 'Backend:',
+        label: 'Frontend & UI:',
         value:
-          '.NET 8, ABP Framework, xUnit, Java 21, Spring Boot 3, Spring Security, ASP.NET Core Web API, RESTful APIs.',
+          'HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, Ant Design, Vue 3 (Cơ bản), Responsive UI.',
       },
       {
-        label: 'Frontend & Mobile:',
-        value: 'React, React Native, TypeScript, Next.js, Tailwind CSS, SignalR, Three.js / OGL.',
-      },
-      {
-        label: 'AI & Algorithms:',
+        label: 'Backend & AI:',
         value:
-          'Google Gemini Multimodal API, In-memory Vector Search, Vector Embeddings, Cosine Similarity.',
+          'Java (Spring Boot), C# (.NET 8 / ASP.NET Core, ABP Framework), RESTful APIs, Google Gemini Multimodal APIs, Vector Embeddings (Cosine Similarity).',
       },
       {
-        label: 'DevOps & DB:',
-        value: 'SQL Server, PostgreSQL, MySQL, Docker, Linux VPS Deployment, Git, Firebase.',
+        label: 'Testing & Quality:',
+        value:
+          'Playwright, xUnit (500+ automated tests), Postman, Axios, Root-Cause Analysis, Regression & Exploratory Testing.',
+      },
+      {
+        label: 'DB, DevOps & Workflow:',
+        value:
+          'SQL Server, PostgreSQL, Firebase, Docker, Git/GitHub (PR Reviews), Taiga, Technical Documentation & BA.',
       },
     ],
     projectsTitle: 'DỰ ÁN TIÊU BIỂU',
     projectsList: [
       {
-        name: 'PickCourt & FreshLink Mini-WMS',
-        stack: '.NET 8, ABP Framework, React Native, xUnit, ERD/DDD',
-        badge: 'Enterprise · NDA (LAZTAR Co., Ltd.)',
+        name: 'PickCourt Platform & FreshLink Mini-WMS',
+        stack: '.NET 8, ABP Framework, xUnit, GitHub PR Reviews, Taiga, BA',
+        badge: 'Enterprise · NDA (LAZTAR)',
         bullets: [
-          'Dẫn dắt team 5 người; thiết kế ERD, domain modeling và acceptance criteria.',
-          'Phát triển lõi .NET 8 / ABP Framework, tính năng React Native và 500+ xUnit automated tests.',
+          'Phát triển tính năng production cho PickCourt cùng 500+ automated tests (xUnit & validation frontend) bao phủ xung đột lịch, quy tắc nghiệp vụ và UI edge cases.',
+          'Đảm nhận Team Leader & BA cho FreshLink Mini-WMS, xây dựng system workflows, test scenarios và acceptance criteria cho team 5 người.',
         ],
       },
       {
@@ -406,19 +416,14 @@ export const vi: PortfolioDictionary = {
     experienceTitle: 'KINH NGHIỆM & HỌC VẤN',
     experienceList: [
       {
-        organization: 'LAZTAR Co., Ltd.',
-        role: 'Full-Stack Developer Intern, BA & Team Lead (.NET 8, ABP, React Native, 500+ xUnit tests)',
+        organization: 'LAZTAR',
+        role: 'Software Engineering Intern (PickCourt Platform & FreshLink Mini-WMS)',
         period: '09/2026 – Hiện tại',
       },
       {
         organization: 'FPT Software Academy',
-        role: 'Java Full-stack Fresher Training',
-        period: '01/2026 – 07/2026',
-      },
-      {
-        organization: 'FPT Software Academy',
-        role: '.NET & React Internship',
-        period: '12/2024 – 04/2025',
+        role: 'Software Engineering Trainee / Intern (React, TypeScript, Spring Boot, ASP.NET Core)',
+        period: '12/2024 – 04/2025 & 01/2026 – 07/2026',
       },
       {
         organization: 'Đại học FPT',
@@ -429,18 +434,16 @@ export const vi: PortfolioDictionary = {
     languagesTitle: 'NĂNG LỰC NGOẠI NGỮ',
     languagesList: [
       {
-        label: 'Tiếng Hàn (Korean):',
-        detail:
-          'TOPIK Level 3 — Giao tiếp, đọc hiểu tài liệu SRS và trao đổi kỹ thuật với đối tác Hàn Quốc.',
+        label: 'Tiếng Anh (English):',
+        detail: 'Professional Working Proficiency — giao tiếp và viết tài liệu kỹ thuật rõ ràng.',
       },
       {
-        label: 'Tiếng Anh (English):',
-        detail:
-          'Upper-Intermediate (IELTS 6.0 Equiv.) — Nghiên cứu tài liệu RFC/API, giao tiếp và viết báo cáo chuyên môn.',
+        label: 'Tiếng Hàn (Korean):',
+        detail: 'TOPIK Level 3 (Intermediate) — đọc hiểu SRS và nền tảng Korean BrSE.',
       },
     ],
     footerNote: 'Hồ sơ kỹ sư Tạ Khắc Khoan • Bản cập nhật 2026',
     printBtnShort: 'In Hồ Sơ (Print)',
-    downloadPdfShort: 'Tải PDF Chính Thức',
+    downloadPdfShort: 'Tải CV (Bản tiếng Anh)',
   },
 };

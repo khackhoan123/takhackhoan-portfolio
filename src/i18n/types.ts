@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'vi';
 
 export interface SkillCategory {
-  id: 'backend' | 'frontend' | 'ai' | 'devops';
+  id: 'frontend' | 'backend' | 'testing' | 'devops';
   title: string;
   subtitle: string;
   description: string;
@@ -81,6 +81,7 @@ export interface PortfolioDictionary {
     projects: string;
     experience: string;
     cvPdf: string;
+    cvPdfFallbackTooltip: string;
     toggleLanguageAria: string;
   };
   hero: {
@@ -162,6 +163,7 @@ export interface PortfolioDictionary {
   cvModal: {
     title: string;
     downloadPdfBtn: string;
+    downloadPdfFallbackBtn: string;
     printBtn: string;
     closeBtn: string;
     headerName: string;

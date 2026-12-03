@@ -10,7 +10,7 @@ import {
   Download,
   Copy,
   Check,
-  Sparkles,
+  ShieldCheck,
   Cpu,
   Server,
   Layout,
@@ -30,6 +30,7 @@ import {
   PlayCircle,
 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { getCvDownloadInfo } from '@/config/cv';
 import type { SkillCategory, ProjectMetric } from '@/i18n/types';
 
 function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
@@ -45,11 +46,14 @@ function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 const SKILL_ICONS: Record<SkillCategory['id'], React.ReactNode> = {
-  backend: <Server className="w-4 h-4" />,
   frontend: <Layout className="w-4 h-4" />,
-  ai: <Sparkles className="w-4 h-4" />,
+  backend: <Server className="w-4 h-4" />,
+  testing: <ShieldCheck className="w-4 h-4" />,
   devops: <Cloud className="w-4 h-4" />,
 };
+
+const NAV_SECTIONS = ['hero', 'skills', 'projects', 'experience'] as const;
+type NavSectionId = (typeof NAV_SECTIONS)[number];
 
 const METRIC_COLOR: Record<NonNullable<ProjectMetric['accent']>, string> = {
   amber: 'text-amber-300',
@@ -70,11 +74,13 @@ const GlowCursor = dynamic(() => import('@/components/ui/GlowCursor'), {
 
 export default function PortfolioPage() {
   const { locale, t, setLocale } = useLanguage();
+  const cvInfo = getCvDownloadInfo(locale);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
   const [copiedPhone, setCopiedPhone] = useState<boolean>(false);
   const [isCvModalOpen, setIsCvModalOpen] = useState<boolean>(false);
   const [projectTab, setProjectTab] = useState<'all' | 'public' | 'enterprise'>('all');
+  const [activeSection, setActiveSection] = useState<NavSectionId>('hero');
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 
   // Respect prefers-reduced-motion media query
@@ -100,7 +106,7 @@ export default function PortfolioPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isCvModalOpen]);
 
-  // Track scroll progress for background wave dynamics
+  // Track scroll progress for background wave dynamics & edge-case ScrollSpy bounds
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
@@ -109,11 +115,57 @@ export default function PortfolioPage() {
         const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
         setScrollProgress(progress);
       }
+
+      if (scrollY < 80) {
+        setActiveSection('hero');
+      } else if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection('experience');
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // IntersectionObserver ScrollSpy for active navbar indicator
+  useEffect(() => {
+    const elements = NAV_SECTIONS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const scrollY = window.scrollY || window.pageYOffset;
+        if (scrollY < 80) {
+          setActiveSection('hero');
+          return;
+        }
+        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveSection('experience');
+          return;
+        }
+
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          const id = visible[0].target.id as NavSectionId;
+          if (NAV_SECTIONS.includes(id)) {
+            setActiveSection(id);
+          }
+        }
+      },
+      {
+        rootMargin: '-22% 0px -55% 0px',
+        threshold: [0, 0.15, 0.4, 0.7],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const handleCopyEmail = (e?: React.MouseEvent) => {
@@ -185,39 +237,42 @@ export default function PortfolioPage() {
             <span className="hidden sm:inline font-light tracking-widest font-sans">{t.nav.brandName}</span>
           </a>
 
-          {/* Center: In-page Anchor Links Menu */}
+          {/* Center: In-page Anchor Links Menu with ScrollSpy */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-6 px-6 py-2 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
           >
-            <a
-              href="#hero"
-              onClick={(e) => scrollToSection(e, 'hero')}
-              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              {t.nav.intro}
-            </a>
-            <a
-              href="#skills"
-              onClick={(e) => scrollToSection(e, 'skills')}
-              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              {t.nav.skills}
-            </a>
-            <a
-              href="#projects"
-              onClick={(e) => scrollToSection(e, 'projects')}
-              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              {t.nav.projects}
-            </a>
-            <a
-              href="#experience"
-              onClick={(e) => scrollToSection(e, 'experience')}
-              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-            >
-              {t.nav.experience}
-            </a>
+            {(
+              [
+                { id: 'hero', label: t.nav.intro },
+                { id: 'skills', label: t.nav.skills },
+                { id: 'projects', label: t.nav.projects },
+                { id: 'experience', label: t.nav.experience },
+              ] as const
+            ).map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => scrollToSection(e, item.id)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs uppercase tracking-widest transition-all cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                    isActive
+                      ? 'text-amber-300 bg-amber-400/10 border border-amber-400/30 shadow-[0_0_12px_rgba(200,138,53,0.18)]'
+                      : 'text-neutral-400 hover:text-amber-200 border border-transparent'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full bg-amber-400"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Actions: EN | VI Toggle + Download Official PDF CV */}
@@ -256,9 +311,10 @@ export default function PortfolioPage() {
             </div>
 
             <a
-              href="/Ta-Khac-Khoan-CV.pdf"
-              download="Ta-Khac-Khoan-CV.pdf"
-              aria-label={t.nav.cvPdf}
+              href={cvInfo.href}
+              download={cvInfo.filename}
+              title={cvInfo.isFallbackToEn ? t.nav.cvPdfFallbackTooltip : t.nav.cvPdf}
+              aria-label={cvInfo.isFallbackToEn ? t.nav.cvPdfFallbackTooltip : t.nav.cvPdf}
               className="text-xs font-semibold px-3 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black shadow-[0_2px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-1.5 font-sans shrink-0 min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <Download className="w-3.5 h-3.5" />
@@ -312,7 +368,7 @@ export default function PortfolioPage() {
                   </button>
 
                   <a
-                    href="https://github.com/khackhoan0103"
+                    href="https://github.com/khackhoan123"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub profile of Ta Khac Khoan"
@@ -943,7 +999,7 @@ export default function PortfolioPage() {
               </div>
 
               <a
-                href="https://github.com/khackhoan0103"
+                href="https://github.com/khackhoan123"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -953,7 +1009,7 @@ export default function PortfolioPage() {
                   <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-300" />
                 </div>
                 <div className="text-sm font-medium text-[#FFF6ED] group-hover:text-amber-300 transition-colors">
-                  @khackhoan0103
+                  @khackhoan123
                 </div>
                 <div className="text-[10px] text-neutral-400 mt-1">{t.footer.githubSub}</div>
               </a>
@@ -997,12 +1053,15 @@ export default function PortfolioPage() {
 
               <div className="flex flex-wrap items-center gap-2">
                 <a
-                  href="/Ta-Khac-Khoan-CV.pdf"
-                  download="Ta-Khac-Khoan-CV.pdf"
+                  href={cvInfo.href}
+                  download={cvInfo.filename}
+                  title={cvInfo.isFallbackToEn ? t.nav.cvPdfFallbackTooltip : t.cvModal.downloadPdfBtn}
                   className="rounded-full px-4 py-2 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black text-xs font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>{t.cvModal.downloadPdfBtn}</span>
+                  <span>
+                    {cvInfo.isFallbackToEn ? t.cvModal.downloadPdfFallbackBtn : t.cvModal.downloadPdfBtn}
+                  </span>
                 </a>
 
                 <button
@@ -1040,7 +1099,7 @@ export default function PortfolioPage() {
                   <span className="text-white/30 print:text-black">•</span>
                   <span>0944 183 376</span>
                   <span className="text-white/30 print:text-black">•</span>
-                  <span>github.com/khackhoan0103</span>
+                  <span>github.com/khackhoan123</span>
                   <span className="text-white/30 print:text-black">•</span>
                   <span>{t.cvModal.headerLocation}</span>
                 </div>
@@ -1147,8 +1206,9 @@ export default function PortfolioPage() {
                   <span>{t.cvModal.printBtnShort}</span>
                 </button>
                 <a
-                  href="/Ta-Khac-Khoan-CV.pdf"
-                  download="Ta-Khac-Khoan-CV.pdf"
+                  href={cvInfo.href}
+                  download={cvInfo.filename}
+                  title={cvInfo.isFallbackToEn ? t.nav.cvPdfFallbackTooltip : t.cvModal.downloadPdfShort}
                   className="rounded-full px-4 py-1.5 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black text-xs font-semibold shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   <Download className="w-3.5 h-3.5" />
