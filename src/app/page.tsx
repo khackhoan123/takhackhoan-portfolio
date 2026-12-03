@@ -2,188 +2,105 @@
 
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import Image from 'next/image';
 import {
+  Mail,
+  Phone,
   MapPin,
-  Maximize2,
-  X,
+  Download,
+  Copy,
+  Check,
+  Sparkles,
+  Cpu,
+  Server,
+  Layout,
+  Cloud,
+  GraduationCap,
+  Briefcase,
+  Languages,
   CheckCircle2,
-  Send,
+  ExternalLink,
+  ChevronUp,
+  FileText,
+  Printer,
+  X,
+  Lock,
+  Archive,
   Layers,
-  ArrowRight,
-  AlertCircle
+  PlayCircle,
 } from 'lucide-react';
-import GlowCursor from '@/components/ui/GlowCursor';
+import { useLanguage } from '@/i18n/LanguageContext';
+import type { SkillCategory, ProjectMetric } from '@/i18n/types';
 
-// Dynamic import with ssr: false for 3D Scene
-const LaztarScene = dynamic(
-  () => import('@/components/3d/LaztarScene'),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="fixed inset-0 bg-[#000000] flex flex-col items-center justify-center z-50">
-        <div className="w-14 h-14 rounded-full border-2 border-amber-500/20 border-t-amber-400 animate-spin" />
-        <span className="mt-4 font-sans text-sm tracking-[0.3em] text-white/90 uppercase font-light">
-          LAZTAR
-        </span>
-        <span className="text-[10px] tracking-widest text-amber-400/70 uppercase mt-1">
-          Khởi tạo không gian 3D...
-        </span>
-      </div>
-    ),
-  }
-);
-
-interface ProjectItem {
-  id: string;
-  title: string;
-  location: string;
-  scale: string;
-  type: string;
-  solution: string;
-  investment: string;
-  year: string;
-  image: string;
+function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
 }
 
-const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'villa',
-    title: 'Biệt Thự Đồi Sapphire',
-    location: 'Đà Lạt, Lâm Đồng',
-    scale: '1.200 m² sàn • 3 Tầng',
-    type: 'Biệt Thự Sinh Thái Nghỉ Dưỡng',
-    solution: 'Kết cấu bê tông cốt thép dự ứng lực & Kính Low-E cản nhiệt',
-    investment: '45+ Tỷ VNĐ',
-    year: '2025 - 2026',
-    image: '/images/projects/villa.jpg',
-  },
-  {
-    id: 'tower',
-    title: 'Laztar Innovation Tower',
-    location: 'Cầu Giấy, Hà Nội',
-    scale: '85.000 m² sàn • 45 Tầng',
-    type: 'Tòa Nhà Văn Phòng & Khách Sạn',
-    solution: 'Mặt dựng Unitized đúc sẵn tiêu chuẩn LEED Platinum & Cốt thép cường độ cao',
-    investment: '1.200+ Tỷ VNĐ',
-    year: '2024 - 2026',
-    image: '/images/projects/tower.jpg',
-  },
-  {
-    id: 'eco',
-    title: 'Khu Đô Thị Eco-Haven',
-    location: 'Bến Cát, Bình Dương',
-    scale: '50 Hecta • 1.500 Căn Biệt Thự',
-    type: 'Đại Đô Thị Sinh Thái Thông Minh',
-    solution: 'Hạ tầng ngầm kỹ thuật số, hồ cảnh quan điều hòa & Năng lượng mặt trời tập trung',
-    investment: '3.500+ Tỷ VNĐ',
-    year: '2025 - 2028',
-    image: '/images/projects/eco.jpg',
-  },
-];
+const SKILL_ICONS: Record<SkillCategory['id'], React.ReactNode> = {
+  backend: <Server className="w-4 h-4" />,
+  frontend: <Layout className="w-4 h-4" />,
+  ai: <Sparkles className="w-4 h-4" />,
+  devops: <Cloud className="w-4 h-4" />,
+};
 
-interface FormErrors {
-  fullName?: string;
-  phoneNumber?: string;
-  email?: string;
-}
+const METRIC_COLOR: Record<NonNullable<ProjectMetric['accent']>, string> = {
+  amber: 'text-amber-300',
+  light: 'text-[#FFF6ED]',
+  emerald: 'text-emerald-400',
+};
 
-export default function HomePage() {
+// Dynamically import 3D ambient background & glow cursor without SSR
+const AmbientScene = dynamic(() => import('@/components/3d/AmbientScene'), {
+  ssr: false,
+  loading: () => null,
+});
+
+const GlowCursor = dynamic(() => import('@/components/ui/GlowCursor'), {
+  ssr: false,
+  loading: () => null,
+});
+
+export default function PortfolioPage() {
+  const { locale, t, setLocale } = useLanguage();
   const [scrollProgress, setScrollProgress] = useState<number>(0);
-  const [activeSlide, setActiveSlide] = useState<number>(1);
+  const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const [copiedPhone, setCopiedPhone] = useState<boolean>(false);
+  const [isCvModalOpen, setIsCvModalOpen] = useState<boolean>(false);
+  const [projectTab, setProjectTab] = useState<'all' | 'public' | 'enterprise'>('all');
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 
-  // Modal States
-  const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
-  const [contactSubmitted, setContactSubmitted] = useState<boolean>(false);
-  const [activeDetailProject, setActiveDetailProject] = useState<ProjectItem | null>(null);
+  // Respect prefers-reduced-motion media query
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const onChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
 
-  // Form State & Validation
-  const [formData, setFormData] = useState({
-    fullName: '',
-    phoneNumber: '',
-    email: '',
-    message: '',
-  });
-  const [formErrors, setFormErrors] = useState<FormErrors>({});
-  const [touchedFields, setTouchedFields] = useState<{ [key: string]: boolean }>({});
-
-  // Validation rules
-  const validateField = (name: string, value: string): string => {
-    if (name === 'fullName') {
-      if (!value.trim()) return 'Vui lòng nhập họ và tên của bạn';
-      if (value.trim().length < 2) return 'Họ và tên tối thiểu 2 ký tự';
-    }
-    if (name === 'phoneNumber') {
-      if (!value.trim()) return 'Vui lòng nhập số điện thoại liên hệ';
-      const clean = value.replace(/[\s.-]/g, '');
-      const vnPhoneRegex = /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/;
-      if (!vnPhoneRegex.test(clean)) {
-        return 'Số điện thoại không hợp lệ (10 số, bắt đầu bằng 03, 05, 07, 08, 09 hoặc +84)';
+  // Close CV modal on Escape key
+  useEffect(() => {
+    if (!isCvModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsCvModalOpen(false);
       }
-    }
-    if (name === 'email') {
-      if (!value.trim()) return 'Vui lòng nhập địa chỉ email';
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(value.trim())) {
-        return 'Email không hợp lệ (VD: contact@laztar.vn)';
-      }
-    }
-    return '';
-  };
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCvModalOpen]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (formErrors[name as keyof FormErrors]) {
-      const err = validateField(name, value);
-      setFormErrors(prev => ({ ...prev, [name]: err }));
-    }
-  };
-
-  const handleInputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setTouchedFields(prev => ({ ...prev, [name]: true }));
-    const err = validateField(name, value);
-    setFormErrors(prev => ({ ...prev, [name]: err }));
-  };
-
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nameErr = validateField('fullName', formData.fullName);
-    const phoneErr = validateField('phoneNumber', formData.phoneNumber);
-    const emailErr = validateField('email', formData.email);
-
-    if (nameErr || phoneErr || emailErr) {
-      setFormErrors({
-        fullName: nameErr,
-        phoneNumber: phoneErr,
-        email: emailErr,
-      });
-      setTouchedFields({
-        fullName: true,
-        phoneNumber: true,
-        email: true,
-      });
-      return;
-    }
-
-    setFormErrors({});
-    setContactSubmitted(true);
-    setTimeout(() => {
-      setIsContactOpen(false);
-      setContactSubmitted(false);
-      setFormData({
-        fullName: '',
-        phoneNumber: '',
-        email: '',
-        message: '',
-      });
-      setTouchedFields({});
-    }, 2500);
-  };
-
-  // Track scroll smoothly
+  // Track scroll progress for background wave dynamics
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
@@ -191,16 +108,6 @@ export default function HomePage() {
       if (maxScroll > 0) {
         const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
         setScrollProgress(progress);
-
-        if (progress < 0.25) {
-          setActiveSlide(1);
-        } else if (progress >= 0.25 && progress < 0.50) {
-          setActiveSlide(2);
-        } else if (progress >= 0.50 && progress < 0.78) {
-          setActiveSlide(3);
-        } else {
-          setActiveSlide(4);
-        }
       }
     };
 
@@ -209,568 +116,1049 @@ export default function HomePage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Navigation jump
-  const scrollToSlide = (slideIndex: number) => {
-    const targetScrolls = [0.0, 0.35, 0.64, 0.95];
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const targetY = maxScroll * (targetScrolls[slideIndex - 1] ?? 0);
-    window.scrollTo({
-      top: targetY,
-      behavior: 'smooth',
-    });
+  const handleCopyEmail = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    navigator.clipboard.writeText('takhackhoan@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
   };
 
-  const getDashFill = (index: number) => {
-    const start = (index - 1) * 0.25;
-    const end = index * 0.25;
-    const p = Math.max(0, Math.min(1, (scrollProgress - start) / (end - start)));
-    return `${p * 100}%`;
+  const handleCopyPhone = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    navigator.clipboard.writeText('0944183376');
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 2200);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    const el = document.getElementById(sectionId);
+    if (el) {
+      const yOffset = -80;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   };
 
   return (
-    <div className="relative w-full max-w-full overflow-x-hidden min-h-[500vh] bg-black select-none font-sans">
-      {/* ========================================================
-          1. LUMINOUS GLOW CURSOR (OGL WebGL Shader)
-      ======================================================== */}
-      <GlowCursor
-        color="#C88A35"
-        secondaryColor="#FFF6ED"
-        trailWidth={6}
-        trailLength={36}
-        glowIntensity={1.8}
-        blendMode="screen"
-        idleFade={true}
-      />
+    <div
+      id="portfolio-page"
+      className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-black text-[#FFF6ED] font-sans selection:bg-[#C88A35]/30 selection:text-[#FFF6ED] tabular-nums lining-nums"
+    >
+      {/* 1. Ambient Liquid Bronze Background & Forge Sparks (disabled when reduced motion is preferred) */}
+      {!prefersReducedMotion && <AmbientScene scrollProgress={scrollProgress} />}
+
+      {/* 2. Luminous Glow Cursor (disabled when reduced motion is preferred) */}
+      {!prefersReducedMotion && (
+        <GlowCursor
+          color="#C88A35"
+          secondaryColor="#FFF6ED"
+          trailWidth={6}
+          trailLength={36}
+          glowIntensity={1.8}
+          blendMode="screen"
+          idleFade={true}
+        />
+      )}
+
+      {/* Subtle Ambient Vignette Overlay */}
+      <div className="fixed inset-0 pointer-events-none z-[2] bg-radial-[circle_at_center,transparent_40%,rgba(0,0,0,0.85)_100%]" />
 
       {/* ========================================================
-          FIXED 3D WEBGL BACKGROUND (Canvas + Fluid Waves + 3D Building)
-          Preserved 100% intact
+          NAVBAR WITH SMOOTH ANCHOR MENU, EN|VI TOGGLE & CV ACTION
       ======================================================== */}
-      <div className="fixed inset-0 w-full h-full z-1 pointer-events-auto">
-        <LaztarScene scrollProgress={scrollProgress} />
-      </div>
+      <header className="fixed top-0 left-0 right-0 z-40 px-4 py-3 sm:px-8 backdrop-blur-md bg-black/45 border-b border-white/10 transition-all print:hidden">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+          {/* Left Action: Personal Monogram & Brand */}
+          <a
+            href="#hero"
+            onClick={(e) => scrollToSection(e, 'hero')}
+            className="group flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-[#FFF6ED]/90 hover:text-amber-200 transition-colors shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            <div className="w-8 h-8 rounded-full bg-white/5 border border-amber-500/30 flex items-center justify-center group-hover:border-amber-400 group-hover:scale-105 transition-all">
+              <span className="font-heading font-bold text-xs tracking-wider text-amber-300">TK</span>
+            </div>
+            <span className="hidden sm:inline font-light tracking-widest font-sans">{t.nav.brandName}</span>
+          </a>
 
-      {/* ========================================================
-          EDITORIAL STRUCTURAL GRID OVERLAY
-      ======================================================== */}
-      <div className="grid-horizontal-line" />
-      <div className="grid-lines">
-        <div className="grid-line">
-          <div className="grid-dot" style={{ top: `${((scrollProgress * 120 + 20) % 80) + 10}%` }} />
-        </div>
-        <div className="grid-line">
-          <div className="grid-dot" style={{ top: `${((scrollProgress * -150 + 60) % 80 + 80) % 80 + 10}%` }} />
-        </div>
-        <div className="grid-line">
-          <div className="grid-dot" style={{ top: `${((scrollProgress * 140 + 40) % 80) + 10}%` }} />
-        </div>
-        <div className="grid-line">
-          <div className="grid-dot" style={{ top: `${((scrollProgress * -110 + 75) % 80 + 80) % 80 + 10}%` }} />
-        </div>
-        <div className="grid-line relative">
-          <div className="grid-dot" style={{ top: `${((scrollProgress * 180 + 15) % 80) + 10}%` }} />
+          {/* Center: In-page Anchor Links Menu */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-6 px-6 py-2 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]"
+          >
+            <a
+              href="#hero"
+              onClick={(e) => scrollToSection(e, 'hero')}
+              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              {t.nav.intro}
+            </a>
+            <a
+              href="#skills"
+              onClick={(e) => scrollToSection(e, 'skills')}
+              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              {t.nav.skills}
+            </a>
+            <a
+              href="#projects"
+              onClick={(e) => scrollToSection(e, 'projects')}
+              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              {t.nav.projects}
+            </a>
+            <a
+              href="#experience"
+              onClick={(e) => scrollToSection(e, 'experience')}
+              className="text-xs uppercase tracking-widest text-neutral-400 hover:text-amber-200 transition-colors cursor-pointer font-sans rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              {t.nav.experience}
+            </a>
+          </nav>
 
-          <div className="story-dashes">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="story-dash">
-                <div
-                  className="story-dash-fill"
-                  style={{ height: getDashFill(i) }}
-                />
+          {/* Right Actions: EN | VI Toggle + Download Official PDF CV */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div
+              role="group"
+              aria-label={t.nav.toggleLanguageAria}
+              className="inline-flex items-center rounded-full p-0.5 bg-white/[0.06] border border-white/15 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                onClick={() => setLocale('en')}
+                aria-pressed={locale === 'en'}
+                aria-label="Switch to English"
+                className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  locale === 'en'
+                    ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40 shadow-sm'
+                    : 'text-neutral-400 hover:text-white border border-transparent'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale('vi')}
+                aria-pressed={locale === 'vi'}
+                aria-label="Chuyển sang Tiếng Việt"
+                className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  locale === 'vi'
+                    ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40 shadow-sm'
+                    : 'text-neutral-400 hover:text-white border border-transparent'
+                }`}
+              >
+                VI
+              </button>
+            </div>
+
+            <a
+              href="/Ta-Khac-Khoan-CV.pdf"
+              download="Ta-Khac-Khoan-CV.pdf"
+              aria-label={t.nav.cvPdf}
+              className="text-xs font-semibold px-3 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black shadow-[0_2px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-1.5 font-sans shrink-0 min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>{t.nav.cvPdf}</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Container */}
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 sm:pb-20 flex flex-col gap-14 sm:gap-20 print:hidden w-full overflow-x-hidden">
+        {/* ========================================================
+            SECTION 1: HERO & PROFILE SHOWCASE (#hero)
+        ======================================================== */}
+        <section id="hero" className="relative w-full pt-2 sm:pt-4 pb-2 scroll-mt-24 sm:scroll-mt-28">
+          <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-8 lg:p-12 relative overflow-hidden">
+            <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-amber-500/15 to-transparent blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-gradient-to-tr from-amber-600/10 to-transparent blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 sm:gap-10">
+              <div className="flex-1 space-y-5 sm:space-y-6 w-full text-center lg:text-left">
+                <div className="flex justify-center lg:justify-start">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] sm:text-[11px] font-medium tracking-wider text-emerald-400 uppercase max-w-full leading-snug">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span>{t.hero.statusBadge}</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#FFF6ED] leading-tight mb-2 sm:mb-3">
+                    {t.hero.name}
+                  </h1>
+                  <h2 className="text-sm sm:text-lg lg:text-xl font-medium font-sans tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-[#FFF6ED] to-amber-400 tabular-nums lining-nums">
+                    {t.hero.role}
+                  </h2>
+                </div>
+
+                <p className="text-neutral-200 text-xs sm:text-base lg:text-lg leading-relaxed max-w-2xl font-light font-sans tabular-nums lining-nums mx-auto lg:mx-0">
+                  {t.hero.summary}
+                </p>
+
+                <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsCvModalOpen(true)}
+                    aria-label={t.hero.downloadCvBtn}
+                    className="col-span-2 sm:col-auto rounded-full px-5 py-2.5 min-h-[44px] bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold text-xs sm:text-sm shadow-[0_3px_10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <Download className="w-4 h-4 text-black shrink-0" />
+                    <span>{t.hero.downloadCvBtn}</span>
+                  </button>
+
+                  <a
+                    href="https://github.com/khackhoan0103"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile of Ta Khac Khoan"
+                    className="rounded-full px-3.5 py-2.5 min-h-[44px] bg-white/5 border border-white/10 text-xs sm:text-sm text-neutral-200 hover:text-white hover:bg-white/10 hover:border-amber-400/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2 group font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    <GithubIcon className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform shrink-0" />
+                    <span>{t.hero.githubBtn}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address takhackhoan@gmail.com"
+                    className="rounded-full px-3.5 py-2.5 min-h-[44px] bg-white/5 border border-white/10 text-xs sm:text-sm text-neutral-200 hover:text-white hover:bg-white/10 hover:border-amber-400/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <span className="text-emerald-300 text-[11px] sm:text-xs">{t.hero.emailCopied}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Mail className="w-4 h-4 text-amber-300 shrink-0" />
+                        <span>{t.hero.emailBtn}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Profile Card with Real Avatar */}
+              <div className="flex flex-col items-center p-3.5 sm:p-5 rounded-2xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.15)] mx-auto lg:mx-0 self-center shrink-0 group">
+                <div className="relative w-36 h-44 sm:w-48 sm:h-60 rounded-2xl overflow-hidden border border-white/15 shadow-[0_8px_30px_rgba(0,0,0,0.6)] group-hover:border-amber-400/50 transition-all duration-500">
+                  <Image
+                    src="/images/avatar.jpg"
+                    alt={t.hero.avatarAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 144px, 192px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                </div>
+
+                <div className="text-center mt-3 sm:mt-4 space-y-1 w-full">
+                  <h3 className="font-sans text-lg sm:text-xl font-bold text-[#FFF6ED] tracking-wide tabular-nums lining-nums">
+                    {t.hero.profileName}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs font-mono text-amber-300 tracking-wider font-medium">
+                    {t.hero.profileRole}
+                  </p>
+                  <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] text-neutral-300 pt-0.5 sm:pt-1 font-sans">
+                    <MapPin className="w-3 h-3 text-amber-400/80" />
+                    <span>{t.hero.location}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================
+            SECTION 2: TECHNICAL ARSENAL (#skills)
+        ======================================================== */}
+        <section id="skills" className="space-y-6 scroll-mt-28">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-widest text-amber-400 mb-2">
+                <Cpu className="w-4 h-4" />
+                <span>{t.skills.eyebrow}</span>
+              </div>
+              <h2 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[#FFF6ED] tabular-nums lining-nums">
+                {t.skills.title}
+              </h2>
+            </div>
+            <p className="text-xs text-neutral-300 max-w-sm font-sans">{t.skills.subtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {t.skills.categories.map((cat) => (
+              <div
+                key={cat.id}
+                className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-6 hover:border-amber-400/40 transition-all duration-300 group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-3.5">
+                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform shrink-0">
+                      {SKILL_ICONS[cat.id]}
+                    </div>
+                    <div>
+                      <h3 className="font-sans text-lg font-bold text-[#FFF6ED] tabular-nums lining-nums">
+                        {cat.title}
+                      </h3>
+                      <span className="text-[10px] text-amber-400/80 uppercase tracking-widest font-mono">
+                        {cat.subtitle}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-neutral-200 leading-relaxed mb-4 font-light font-sans tabular-nums lining-nums">
+                    {cat.description}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {cat.tags.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full px-2.5 py-0.5 bg-white/[0.07] border border-white/15 text-[10px] sm:text-[11px] text-[#FFF6ED] font-medium backdrop-blur-sm group-hover:border-amber-400/40 transition-colors font-sans tabular-nums lining-nums"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          CINEMATIC FIXED CONTAINER (Navbar + Skeuomorphic Stages)
-      ======================================================== */}
-      <div className="fixed inset-0 w-full h-full z-10 pointer-events-none flex flex-col justify-between px-4 sm:px-12 lg:px-16 py-3.5 sm:py-5 box-border">
+        </section>
 
         {/* ========================================================
-            CLEAN NAVBAR (Logo + 4 Scroll Anchors + Tactile CTA)
+            SECTION 3: FEATURED PROJECTS (#projects)
         ======================================================== */}
-        <header className="w-full flex items-center justify-between pointer-events-auto z-20 gap-2">
-          {/* Logo & Brand Identity */}
-          <div
-            onClick={() => scrollToSlide(1)}
-            className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0"
-          >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden bg-[#161412]/85 border border-white/15 p-1 flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_8px_20px_rgba(0,0,0,0.7)] group-hover:border-amber-400/50 transition-all">
-              <Image
-                src="/images/logo.png"
-                alt="Laztar Logo"
-                width={36}
-                height={36}
-                className="w-full h-full object-contain"
-                priority
-              />
-            </div>
+        <section id="projects" className="space-y-8 scroll-mt-28">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="font-sans text-sm sm:text-base tracking-[0.2em] text-white block leading-none group-hover:text-amber-300 transition-colors font-semibold">
-                LAZTAR
-              </span>
-              <span className="text-[8px] sm:text-[9px] tracking-[0.25em] text-[#C88A35] uppercase font-medium">
-                CONSTRUCTION
-              </span>
+              <div className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-widest text-amber-400 mb-2">
+                <Briefcase className="w-4 h-4" />
+                <span>{t.projects.eyebrow}</span>
+              </div>
+              <h2 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[#FFF6ED] tabular-nums lining-nums">
+                {t.projects.title}
+              </h2>
+              <p className="text-xs text-neutral-300 max-w-lg font-sans mt-2">{t.projects.subtitle}</p>
             </div>
-          </div>
 
-          {/* 4 Scroll Anchors + Portfolio Link + Tactile Pill CTA */}
-          <div className="flex items-center gap-2 sm:gap-4">
-            <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-[#161412]/80 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.6)] text-xs uppercase tracking-[2px]">
-              {[
-                { name: 'Kiến Trúc', slide: 1 },
-                { name: 'Cảnh Quan', slide: 2 },
-                { name: 'Showroom', slide: 3 },
-                { name: 'Dự Án', slide: 4 },
-              ].map((item) => (
+            {/* Category Filter Tabs */}
+            <div
+              role="tablist"
+              aria-label="Project categories"
+              className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-white/[0.05] border border-white/15 backdrop-blur-md self-start md:self-auto"
+            >
+              {(
+                [
+                  { id: 'all', label: t.projects.tabs.all },
+                  { id: 'public', label: t.projects.tabs.public },
+                  { id: 'enterprise', label: t.projects.tabs.enterprise },
+                ] as const
+              ).map((tab) => (
                 <button
-                  key={item.slide}
-                  onClick={() => scrollToSlide(item.slide)}
-                  className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${activeSlide === item.slide
-                    ? 'bg-white/10 text-[#FFF6ED] font-medium shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] border border-white/10'
-                    : 'text-white/60 hover:text-white'
-                    }`}
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={projectTab === tab.id}
+                  onClick={() => setProjectTab(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                    projectTab === tab.id
+                      ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40 shadow-sm'
+                      : 'text-neutral-400 hover:text-white border border-transparent'
+                  }`}
                 >
-                  {item.name}
+                  {tab.label}
                 </button>
               ))}
-            </nav>
-
-            {/* Quick Switch to /portfolio */}
-            <Link
-              href="/portfolio"
-              className="rounded-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-amber-500/10 border border-amber-500/30 text-amber-200 hover:bg-amber-500/20 hover:border-amber-400 text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold transition-all inline-flex items-center gap-1 sm:gap-1.5 font-sans min-h-[34px] sm:min-h-[38px] shrink-0"
-              title="Xem Hồ Sơ Cá Nhân"
-            >
-              <span>Portfolio</span>
-              <ArrowRight className="w-3 h-3 text-amber-300" />
-            </Link>
-
-            {/* Tactile Button: CTA Liên Hệ */}
-            <button
-              onClick={() => setIsContactOpen(true)}
-              className="rounded-full px-3.5 py-1.5 sm:px-6 sm:py-2.5 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-[0_3px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 min-h-[34px] sm:min-h-[38px] shrink-0"
-            >
-              <span>Liên Hệ</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-black/80" />
-            </button>
-          </div>
-        </header>
-
-        {/* ========================================================
-            STAGE 1: HERO - TOÀN CẢNH KIẾN TRÚC
-        ======================================================== */}
-        <div
-          className={`absolute bottom-[9%] sm:bottom-[11%] left-4 sm:left-12 lg:left-16 right-4 sm:right-auto transition-all duration-700 pointer-events-auto ${activeSlide === 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
-            }`}
-        >
-          <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-4 sm:p-6 lg:p-8 w-full sm:max-w-lg">
-            {/* Micro-Badge: 01 // SHOWCASE KIẾN TRÚC */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-sm text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#FFF6ED]/80 uppercase mb-2 sm:mb-3 font-body">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-              <span>01. SHOWCASE KIẾN TRÚC</span>
             </div>
-
-            {/* Title with White-to-Metallic Gradient */}
-            <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-normal tracking-wider text-[#FFF6ED] mb-2 sm:mb-3">
-              <span className="block bg-clip-text text-transparent bg-gradient-to-b from-[#FFF6ED] via-[#f7eee4] to-[#C8B8A6]">
-                Kiến Trúc &amp; Tầm Vóc
-              </span>
-            </h1>
-
-            {/* Contrast-Rich Description */}
-            <p className="font-body font-light text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
-              Khởi sinh từ tư duy quy hoạch chuẩn mực và kỹ nghệ thi công tinh xảo của Laztar. Mỗi công trình là một biểu tượng trường tồn, dung hòa tuyệt đối giữa công năng hiện đại và thẩm mỹ vị lai.
-            </p>
           </div>
-        </div>
 
-        {/* ========================================================
-            STAGE 2: CẬN CẢNH & TIẾN VÀO SHOWROOM NỘI BỘ
-        ======================================================== */}
-        <div
-          className={`absolute bottom-[9%] sm:bottom-[11%] left-4 sm:left-12 lg:left-16 right-4 sm:right-auto transition-all duration-700 pointer-events-auto ${activeSlide === 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
-            }`}
-        >
-          <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-4 sm:p-6 lg:p-8 w-full sm:max-w-lg">
-            {/* Micro-Badge: 02 // KHÔNG GIAN NỘI KHU */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-sm text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#FFF6ED]/80 uppercase mb-2 sm:mb-3 font-body">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-              <span>02. KHÔNG GIAN NỘI KHU</span>
-            </div>
-
-            <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-normal tracking-wider text-[#FFF6ED] mb-2 sm:mb-3">
-              <span className="block bg-clip-text text-transparent bg-gradient-to-b from-[#FFF6ED] via-[#f7eee4] to-[#C8B8A6]">
-                Quy Hoạch &amp; Cảnh Quan
-              </span>
-            </h2>
-
-            <p className="font-body font-light text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
-              Bước qua lớp kính tràn viền vào không gian triển lãm nội khu. Nơi hội tụ các giải pháp kết cấu vượt nhịp, mặt nước sinh thái và nghệ thuật hoàn thiện bề mặt tiêu chuẩn quốc tế.
-            </p>
-          </div>
-        </div>
-
-        {/* ========================================================
-            STAGE 3: SHOWROOM TRIỂN LÃM 3 DỰ ÁN TIÊU BIỂU
-        ======================================================== */}
-        <div
-          className={`absolute bottom-[8%] sm:bottom-[7%] left-4 sm:left-12 lg:left-16 right-4 sm:right-12 lg:right-16 transition-all duration-700 ${activeSlide === 3 ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'
-            }`}
-        >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-5">
-            {/* Left Description Card */}
-            <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-4 sm:p-5 lg:p-6 w-full lg:max-w-md">
-              {/* Micro-Badge: 03 // SHOWROOM TRIỂN LÃM */}
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-sm text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#FFF6ED]/80 uppercase mb-2 sm:mb-3 font-body">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                <span>03. SHOWROOM TRIỂN LÃM</span>
+          {/* CATEGORY 1: PUBLIC · FPT SOFTWARE MENTORED & EVALUATED */}
+          {(projectTab === 'all' || projectTab === 'public') && (
+            <div className="space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-full px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono font-semibold text-emerald-300">
+                    {t.projects.publicHeader.badge}
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-400 font-sans">{t.projects.publicHeader.subtitle}</p>
               </div>
 
-              <h2 className="font-heading text-xl sm:text-3xl lg:text-4xl font-normal tracking-wider text-[#FFF6ED] mb-1.5 sm:mb-2">
-                <span className="block bg-clip-text text-transparent bg-gradient-to-b from-[#FFF6ED] via-[#f7eee4] to-[#C8B8A6]">
-                  Kiệt Tác Tiêu Biểu
-                </span>
-              </h2>
+              <div className="flex flex-col gap-6 sm:gap-8">
+                {t.projects.publicItems.map((project) => (
+                  <div
+                    key={project.id}
+                    className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-8 lg:p-10 hover:border-amber-400/40 hover:shadow-[0_0_35px_rgba(200,138,53,0.15)] transition-all duration-300 relative overflow-hidden group"
+                  >
+                    <div className="flex flex-col lg:flex-row items-start justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-white/10">
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-mono font-bold text-amber-400 tracking-wider">
+                            {project.code}
+                          </span>
+                          <span className="text-white/30">•</span>
+                          <span className="rounded-full px-2.5 py-0.5 bg-emerald-500/15 border border-emerald-500/30 text-[10px] sm:text-[11px] text-emerald-300 font-medium font-sans">
+                            {project.evaluationBadge}
+                          </span>
+                          <span className="rounded-full px-2.5 py-0.5 bg-white/5 border border-white/10 text-[10px] sm:text-[11px] text-neutral-300 font-sans">
+                            {project.contextBadge}
+                          </span>
+                        </div>
+                        <h3 className="font-sans text-xl sm:text-2xl lg:text-3xl font-bold text-[#FFF6ED] group-hover:text-amber-200 transition-colors tabular-nums lining-nums">
+                          {project.title}
+                        </h3>
+                      </div>
 
-              <p className="font-body font-light text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
-                Các dự án đại diện cho năng lực tổng thầu quy mô lớn của Laztar. Nhấp vào từng thẻ để xem chi tiết ảnh và thông số kỹ thuật.
-              </p>
-            </div>
-
-            {/* Right: 3 Tactile Showroom Cards (3 columns grid on mobile for compact height) */}
-            <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-2 sm:p-3 grid grid-cols-3 gap-2 sm:gap-3 w-full lg:max-w-2xl">
-              {PROJECTS_DATA.map((proj, idx) => (
-                <div
-                  key={proj.id}
-                  onClick={() => setActiveDetailProject(proj)}
-                  className="p-2 sm:p-3 rounded-xl border border-white/10 hover:border-[#C88A35]/80 bg-white/5 hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] hover:shadow-[0_8px_20px_rgba(200,138,53,0.2)] transition-all cursor-pointer group -translate-y-0 hover:-translate-y-1 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative w-full h-16 sm:h-24 rounded-lg overflow-hidden mb-1.5 sm:mb-2 bg-[#12100e]">
-                      <Image
-                        src={proj.image}
-                        alt={proj.title}
-                        fill
-                        sizes="(max-width: 640px) 100px, 200px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute top-1 left-1 sm:top-1.5 sm:left-1.5 px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/10 text-[8px] sm:text-[9px] font-mono text-[#FFF6ED] uppercase">
-                        0{idx + 1}
+                      <div className="flex flex-wrap gap-1.5 pt-1 lg:pt-0">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/[0.07] border border-white/15 text-[10px] sm:text-[11px] text-[#FFF6ED] backdrop-blur-sm font-sans tabular-nums lining-nums"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                       </div>
                     </div>
 
-                    <h3 className="font-heading text-[11px] sm:text-xs font-normal text-white truncate group-hover:text-[#FFF6ED] transition-colors tracking-wide">
-                      {proj.title}
-                    </h3>
-                  </div>
+                    <div className="pt-5 sm:pt-6 flex flex-col lg:flex-row items-stretch gap-6 lg:gap-8">
+                      <div className="flex-1 space-y-4">
+                        <h4 className="text-xs uppercase font-mono tracking-widest text-amber-300">
+                          {t.projects.solutionLabel}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-light font-sans tabular-nums lining-nums">
+                          {project.description}
+                        </p>
 
-                  <div>
-                    <div className="flex items-center gap-1 text-[9px] sm:text-[10px] text-neutral-400 mt-1 font-body">
-                      <MapPin className="w-2.5 h-2.5 text-[#C88A35] shrink-0" />
-                      <span className="truncate">{proj.location}</span>
-                    </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2">
+                          {project.highlights.map((item) => (
+                            <div
+                              key={item.title}
+                              className="flex items-start gap-2.5 text-xs text-neutral-100 font-sans tabular-nums lining-nums"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                              <span>
+                                <strong>{item.title}</strong> {item.detail}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
 
-                    <div className="hidden sm:flex items-center gap-1 text-[10px] text-neutral-500 mt-0.5 font-body">
-                      <Maximize2 className="w-2.5 h-2.5 text-neutral-500 shrink-0" />
-                      <span className="truncate">{proj.scale}</span>
+                        {/* Repo Link + Archived VPS Note */}
+                        <div className="pt-3 flex flex-wrap items-center gap-3">
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 bg-white/5 border border-white/15 hover:border-amber-400/50 hover:bg-white/10 text-xs font-medium text-[#FFF6ED] transition-all font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                          >
+                            <GithubIcon className="w-3.5 h-3.5 text-amber-300" />
+                            <span>{project.repoLabel}</span>
+                            <ExternalLink className="w-3 h-3 text-neutral-400" />
+                          </a>
+                          <span className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 italic font-sans">
+                            <Archive className="w-3.5 h-3.5 text-amber-400/70" />
+                            <span>{project.archivedNote}</span>
+                          </span>
+                        </div>
+
+                        {/* Media / Architecture Diagram & GIF Demo Slots (CosMate) */}
+                        {project.mediaSlots && project.mediaSlots.length > 0 && (
+                          <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {project.mediaSlots.map((slot, sIdx) => (
+                              <div
+                                key={slot.title}
+                                className="rounded-xl border border-dashed border-amber-500/30 bg-black/40 p-3.5 flex items-center gap-3"
+                              >
+                                <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-300 shrink-0">
+                                  {sIdx === 0 ? (
+                                    <Layers className="w-4 h-4" />
+                                  ) : (
+                                    <PlayCircle className="w-4 h-4" />
+                                  )}
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="text-xs font-semibold text-amber-200 truncate font-sans">
+                                    {slot.title}
+                                  </div>
+                                  <div className="text-[11px] text-neutral-400 font-sans">
+                                    {slot.subtitle}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="w-full lg:w-72 shrink-0 rounded-xl bg-black/50 border border-white/10 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                          <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400/80">
+                            {t.projects.keyMetricsLabel}
+                          </span>
+                          <div className="mt-3 grid grid-cols-3 lg:grid-cols-1 gap-3">
+                            {project.metrics.map((metric) => (
+                              <div key={metric.label}>
+                                <div
+                                  className={`font-sans font-bold text-xl sm:text-2xl tracking-tight lining-nums tabular-nums ${
+                                    METRIC_COLOR[metric.accent ?? 'light']
+                                  }`}
+                                >
+                                  {metric.value}
+                                </div>
+                                <div className="text-[11px] sm:text-xs text-neutral-400 font-sans">
+                                  {metric.label}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
+          )}
+
+          {/* CATEGORY 2: ENTERPRISE CASE STUDIES (PRIVATE · NDA) */}
+          {(projectTab === 'all' || projectTab === 'enterprise') && (
+            <div className="space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-amber-500/15 border border-amber-500/35 text-[11px] font-mono font-semibold text-amber-300">
+                    <Lock className="w-3 h-3" />
+                    <span>{t.projects.enterpriseHeader.badge}</span>
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-400 font-sans">
+                  {t.projects.enterpriseHeader.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                {t.projects.enterpriseItems.map((study) => (
+                  <div
+                    key={study.id}
+                    className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-7 hover:border-amber-400/40 hover:shadow-[0_0_35px_rgba(200,138,53,0.15)] transition-all duration-300 flex flex-col justify-between gap-5 group"
+                  >
+                    <div className="space-y-4">
+                      <div className="pb-4 border-b border-white/10 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-mono font-bold text-amber-400 tracking-wider">
+                              {study.code}
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 bg-amber-500/15 border border-amber-500/35 text-[10px] sm:text-[11px] text-amber-200 font-mono font-semibold">
+                              <Lock className="w-2.5 h-2.5" />
+                              <span>{study.ndaBadge}</span>
+                            </span>
+                          </div>
+                          <span className="rounded-full px-2.5 py-0.5 bg-white/5 border border-white/10 text-[10px] sm:text-[11px] text-neutral-300 font-sans">
+                            {study.domainBadge}
+                          </span>
+                        </div>
+                        <h3 className="font-sans text-lg sm:text-xl font-bold text-[#FFF6ED] group-hover:text-amber-200 transition-colors tabular-nums lining-nums">
+                          {study.title}
+                        </h3>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {study.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full px-2.5 py-0.5 bg-white/[0.07] border border-white/15 text-[10px] text-[#FFF6ED] font-sans"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Structured Case Study: Business Problem -> My Role -> Technical Solution -> Measurable Impact */}
+                      <div className="space-y-3 text-xs font-sans">
+                        <div>
+                          <span className="font-mono uppercase tracking-wider text-[10px] text-amber-400 block mb-0.5">
+                            {study.problemLabel}
+                          </span>
+                          <p className="text-neutral-200 leading-relaxed font-light">{study.problem}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono uppercase tracking-wider text-[10px] text-amber-400 block mb-0.5">
+                            {study.roleLabel}
+                          </span>
+                          <p className="text-neutral-200 leading-relaxed font-light">{study.role}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono uppercase tracking-wider text-[10px] text-amber-400 block mb-0.5">
+                            {study.solutionLabel}
+                          </span>
+                          <p className="text-neutral-200 leading-relaxed font-light">{study.solution}</p>
+                        </div>
+                        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                          <span className="font-mono uppercase tracking-wider text-[10px] text-emerald-300 block mb-0.5">
+                            {study.impactLabel}
+                          </span>
+                          <p className="text-emerald-100/90 leading-relaxed font-normal">{study.impact}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      {/* Metrics Row */}
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-black/50 border border-white/10 p-3.5">
+                        {study.metrics.map((metric) => (
+                          <div key={metric.label}>
+                            <div
+                              className={`font-sans font-bold text-base sm:text-lg tracking-tight lining-nums tabular-nums ${
+                                METRIC_COLOR[metric.accent ?? 'light']
+                              }`}
+                            >
+                              {metric.value}
+                            </div>
+                            <div className="text-[10px] sm:text-[11px] text-neutral-400 font-sans">
+                              {metric.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Sanitized Draw.io Diagram Placeholder */}
+                      <div className="rounded-xl border border-dashed border-amber-500/30 bg-black/40 p-3.5 flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-300 shrink-0">
+                          <Layers className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-amber-200 truncate font-sans">
+                            {study.diagramSlot.title}
+                          </div>
+                          <div className="text-[11px] text-neutral-400 font-sans">
+                            {study.diagramSlot.subtitle}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
 
         {/* ========================================================
-            STAGE 4: LIÊN HỆ & DỰ TOÁN BÁO GIÁ
+            SECTION 4: EXPERIENCE, EDUCATION & LANGUAGES (#experience)
         ======================================================== */}
-        <div
-          className={`absolute bottom-[9%] sm:bottom-[11%] left-4 sm:left-12 lg:left-16 right-4 sm:right-auto transition-all duration-700 pointer-events-auto ${activeSlide === 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
-            }`}
-        >
-          <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-4 sm:p-6 lg:p-8 w-full sm:max-w-lg">
-            {/* Micro-Badge: 04 // LIÊN HỆ & DỰ TOÁN */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-sm text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#FFF6ED]/80 uppercase mb-2 sm:mb-3 font-body">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-              <span>04. LIÊN HỆ &amp; DỰ TOÁN</span>
+        <section id="experience" className="space-y-6 scroll-mt-28">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-widest text-amber-400 mb-2">
+                <GraduationCap className="w-4 h-4" />
+                <span>{t.experience.eyebrow}</span>
+              </div>
+              <h2 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[#FFF6ED] tabular-nums lining-nums">
+                {t.experience.title}
+              </h2>
             </div>
-
-            <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-normal tracking-wider text-[#FFF6ED] mb-2 sm:mb-3">
-              <span className="block bg-clip-text text-transparent bg-gradient-to-b from-[#FFF6ED] via-[#f7eee4] to-[#C8B8A6]">
-                Khởi Tạo Biểu Tượng
-              </span>
-            </h2>
-
-            <p className="font-body font-light text-xs sm:text-sm text-[#d1d5db] leading-relaxed mb-4 sm:mb-6">
-              Đồng hành cùng chủ đầu tư hiện thực hóa những công trình thế kỷ. Nhận ngay hồ sơ năng lực thi công và bảng dự toán chi tiết từ kỹ sư trưởng Laztar.
-            </p>
-
-            {/* Tactile Button: Nhận Báo Giá */}
-            <button
-              onClick={() => setIsContactOpen(true)}
-              className="rounded-full px-5 py-2.5 min-h-[44px] bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold shadow-[0_3px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all cursor-pointer inline-flex items-center justify-center gap-2 text-xs uppercase tracking-wider w-full sm:w-auto"
-            >
-              <span>Nhận Báo Giá &amp; Bản Vẽ</span>
-              <Send className="w-3.5 h-3.5 shrink-0" />
-            </button>
+            <p className="text-xs text-neutral-300 max-w-sm font-sans">{t.experience.subtitle}</p>
           </div>
-        </div>
 
-        {/* FOOTER METRICS & PROGRESS INDICATOR */}
-        <footer className="w-full flex items-center justify-between text-[10px] sm:text-[11px] text-white/50 tracking-wider pointer-events-auto pt-2 sm:pt-3">
-          <div className="flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-1.5 rounded-full bg-[#161412]/80 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-            <span>© 2026 LAZTAR</span>
-            <span className="hidden sm:inline text-white/30">•</span>
-            <span className="hidden sm:inline text-[#FFF6ED]/80">NĂNG LỰC THI CÔNG HẠNG 1</span>
-          </div>
-          <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-1.5 rounded-full bg-[#161412]/80 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-            <span className="text-[#C88A35] font-mono">0{activeSlide}</span>
-            <div className="w-12 sm:w-16 h-[2px] bg-white/15 rounded-full relative overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#C88A35] to-[#FFF6ED] transition-all duration-300"
-                style={{ width: `${(activeSlide / 4) * 100}%` }}
-              />
-            </div>
-            <span className="text-white/40 font-mono">04</span>
-          </div>
-        </footer>
-      </div>
-
-      {/* ========================================================
-          PROJECT DETAIL INTERACTIVE MODAL (Click on Card)
-      ======================================================== */}
-      {activeDetailProject && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fadeIn pointer-events-auto"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setActiveDetailProject(null);
-          }}
-        >
-          <div className="relative w-full max-w-3xl bg-[#161412]/95 backdrop-blur-2xl border border-white/15 rounded-3xl overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_24px_50px_rgba(0,0,0,0.9)] flex flex-col md:flex-row max-h-[90vh]">
-            {/* Close Button */}
-            <button
-              onClick={() => setActiveDetailProject(null)}
-              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#161412]/80 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-[#C88A35] transition-all cursor-pointer shadow-md"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            {/* Left: Large Image Preview */}
-            <div className="relative w-full md:w-1/2 h-60 md:h-auto min-h-[260px] bg-neutral-900">
-              <Image
-                src={activeDetailProject.image}
-                alt={activeDetailProject.title}
-                fill
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#161412] via-transparent to-transparent md:hidden" />
-              <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#161412]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#FFF6ED] tracking-wider uppercase shadow-md">
-                CHI TIẾT DỰ ÁN
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            {/* Timeline: Experience & Education (2 Columns) */}
+            <div className="lg:col-span-2 bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-8">
+              <div className="relative border-l border-amber-500/30 pl-4 sm:pl-6 ml-2 sm:ml-3 space-y-6 sm:space-y-8">
+                {t.experience.milestones.map((item, idx) => (
+                  <div key={`${item.period}-${idx}`} className="relative group">
+                    <div
+                      className={`absolute -left-[23px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full ring-4 ring-[#161412] group-hover:scale-125 transition-transform ${
+                        item.highlight
+                          ? 'bg-amber-400 shadow-[0_0_10px_rgba(200,138,53,0.8)]'
+                          : idx === 1
+                            ? 'bg-amber-300 shadow-[0_0_10px_rgba(200,138,53,0.6)]'
+                            : 'bg-[#FFF6ED] shadow-[0_0_10px_rgba(255,246,237,0.5)]'
+                      }`}
+                    />
+                    <span
+                      className={`text-xs font-mono font-bold tracking-wider lining-nums tabular-nums ${
+                        item.highlight || idx === 1 ? 'text-amber-300' : 'text-neutral-400'
+                      }`}
+                    >
+                      {item.period}
+                    </span>
+                    <h3 className="font-sans text-lg sm:text-xl lg:text-2xl font-bold text-[#FFF6ED] mt-1 tabular-nums lining-nums">
+                      {item.title}
+                    </h3>
+                    <div
+                      className={`text-xs mb-2 font-sans ${
+                        idx === t.experience.milestones.length - 1
+                          ? 'text-amber-300 font-medium'
+                          : 'text-neutral-400'
+                      }`}
+                    >
+                      {item.organization}
+                    </div>
+                    <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-light font-sans tabular-nums lining-nums">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right: Technical Specifications */}
-            <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            {/* Languages & Bridge Capability (1 Column) */}
+            <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-8 flex flex-col justify-between space-y-6">
               <div>
-                <span className="text-[10px] font-mono tracking-widest text-[#C88A35] uppercase">
-                  {activeDetailProject.type}
-                </span>
+                <div className="flex items-center gap-2.5 text-amber-400 mb-4">
+                  <Languages className="w-5 h-5" />
+                  <h3 className="font-sans text-lg sm:text-xl font-bold text-[#FFF6ED] tabular-nums lining-nums">
+                    {t.experience.languages.title}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed mb-6 font-light font-sans tabular-nums lining-nums">
+                  {t.experience.languages.description}
+                </p>
 
-                <h3 className="font-heading text-xl sm:text-2xl font-normal tracking-wider text-[#FFF6ED] mt-1 mb-4">
-                  {activeDetailProject.title}
-                </h3>
-
-                {/* Specs Grid */}
-                <div className="space-y-3 text-xs">
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#C88A35] mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Vị Trí Công Trình</div>
-                      <div className="text-white font-medium">{activeDetailProject.location}</div>
+                <div className="space-y-4 sm:space-y-5">
+                  {t.experience.languages.items.map((lang) => (
+                    <div
+                      key={lang.name}
+                      className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-[#FFF6ED] font-sans">
+                          {lang.name}
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold border lining-nums tabular-nums ${
+                            lang.badgeVariant === 'gold'
+                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                              : 'bg-white/10 text-white border-white/15'
+                          }`}
+                        >
+                          {lang.badge}
+                        </span>
+                      </div>
+                      <p className="text-xs text-neutral-200 leading-relaxed font-light font-sans tabular-nums lining-nums">
+                        {lang.description}
+                      </p>
                     </div>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-start gap-2.5">
-                    <Maximize2 className="w-4 h-4 text-[#C88A35] mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Quy Mô Xây Dựng</div>
-                      <div className="text-white font-medium">{activeDetailProject.scale}</div>
-                    </div>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-start gap-2.5">
-                    <Layers className="w-4 h-4 text-[#C88A35] mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Giải Pháp Kỹ Thuật</div>
-                      <div className="text-neutral-300 leading-relaxed">{activeDetailProject.solution}</div>
-                    </div>
-                  </div>
-
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)] flex items-center justify-between">
-                    <div>
-                      <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Tổng Mức Đầu Tư</div>
-                      <div className="text-[#FFF6ED] font-medium">{activeDetailProject.investment}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] text-neutral-400 uppercase tracking-wider text-right">Tiến Độ</div>
-                      <div className="text-white font-mono text-right">{activeDetailProject.year}</div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Tactile Button: Yêu Cầu Báo Giá */}
+              <div className="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-amber-500/15 to-transparent border border-amber-500/20 text-xs text-amber-200 flex items-center gap-3 font-sans">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+                <span>{t.experience.languages.readyBanner}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ========================================================
+            SECTION 5: CONNECT FOOTER
+        ======================================================== */}
+        <footer className="w-full">
+          <div className="bg-[#161412]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_12px_32px_rgba(0,0,0,0.85)] p-5 sm:p-8 lg:p-12 relative overflow-hidden">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-white/10">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-widest text-amber-400">
+                  <Mail className="w-4 h-4" />
+                  <span>{t.footer.eyebrow}</span>
+                </div>
+                <h3 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FFF6ED] tabular-nums lining-nums">
+                  {t.footer.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-200 max-w-xl font-light font-sans">
+                  {t.footer.subtitle}
+                </p>
+              </div>
+
+              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsCvModalOpen(true)}
+                  className="rounded-full px-5 py-2.5 min-h-[44px] bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold text-xs sm:text-sm shadow-[0_3px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Download className="w-4 h-4 text-black shrink-0" />
+                  <span>{t.footer.downloadCvBtn}</span>
+                </button>
+
+                <a
+                  href="mailto:takhackhoan@gmail.com"
+                  className="rounded-full px-5 py-2.5 min-h-[44px] bg-white/5 border border-white/10 text-xs sm:text-sm text-neutral-100 hover:bg-white/10 hover:border-amber-400/40 backdrop-blur-sm transition-all flex items-center justify-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Mail className="w-4 h-4 text-amber-300 shrink-0" />
+                  <span>{t.footer.sendEmailBtn}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-sans">
               <button
-                onClick={() => {
-                  setActiveDetailProject(null);
-                  setIsContactOpen(true);
-                }}
-                className="mt-6 w-full rounded-full px-6 py-2.5 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold text-xs uppercase tracking-wider shadow-[0_3px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                type="button"
+                onClick={handleCopyEmail}
+                className="text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <span>Yêu Cầu Báo Giá Dự Án Này</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <div className="flex items-center justify-between text-xs text-neutral-400 mb-1">
+                  <span>{t.footer.emailLabel}</span>
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-300" />
+                  )}
+                </div>
+                <div className="text-sm font-medium text-[#FFF6ED] truncate">takhackhoan@gmail.com</div>
+                <div className="text-[10px] text-amber-400/90 mt-1">
+                  {copiedEmail ? t.footer.emailCopiedHint : t.footer.emailHint}
+                </div>
               </button>
+
+              <button
+                type="button"
+                onClick={handleCopyPhone}
+                className="text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <div className="flex items-center justify-between text-xs text-neutral-400 mb-1">
+                  <span>{t.footer.phoneLabel}</span>
+                  {copiedPhone ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Phone className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-300" />
+                  )}
+                </div>
+                <div className="text-sm font-medium text-[#FFF6ED] tabular-nums lining-nums">
+                  0944 183 376
+                </div>
+                <div className="text-[10px] text-amber-400/90 mt-1">
+                  {copiedPhone ? t.footer.phoneCopiedHint : t.footer.phoneHint}
+                </div>
+              </button>
+
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="text-xs text-neutral-400 mb-1">{t.footer.locationLabel}</div>
+                <div className="text-sm font-medium text-[#FFF6ED]">{t.footer.locationValue}</div>
+                <div className="text-[10px] text-neutral-400 mt-1">{t.footer.locationSub}</div>
+              </div>
+
+              <a
+                href="https://github.com/khackhoan0103"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <div className="flex items-center justify-between text-xs text-neutral-400 mb-1">
+                  <span>{t.footer.githubLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-amber-300" />
+                </div>
+                <div className="text-sm font-medium text-[#FFF6ED] group-hover:text-amber-300 transition-colors">
+                  @khackhoan0103
+                </div>
+                <div className="text-[10px] text-neutral-400 mt-1">{t.footer.githubSub}</div>
+              </a>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-sans">
+              <div>{t.footer.copyright}</div>
+
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label={t.footer.backToTop}
+                className="flex items-center gap-1.5 text-xs text-amber-300 hover:text-amber-200 transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <span>{t.footer.backToTop}</span>
+                <ChevronUp className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      {/* ========================================================
+          CV PREVIEW & DOWNLOAD MODAL (SKEUOMORPHIC + 1-PAGE A4 RESUME)
+      ======================================================== */}
+      {isCvModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.cvModal.title}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in cv-modal-overlay"
+        >
+          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#191613] border border-amber-500/30 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.95)] p-4 sm:p-6 lg:p-8 text-[#FFF6ED] cv-modal-card">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-white/10 gap-4 no-print">
+              <div className="flex items-center gap-2.5">
+                <FileText className="w-5 h-5 text-amber-400" />
+                <h3 className="font-sans text-xl font-bold text-[#FFF6ED] tabular-nums lining-nums">
+                  {t.cvModal.title}
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="/Ta-Khac-Khoan-CV.pdf"
+                  download="Ta-Khac-Khoan-CV.pdf"
+                  className="rounded-full px-4 py-2 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black text-xs font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t.cvModal.downloadPdfBtn}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  aria-label={t.cvModal.printBtn}
+                  className="rounded-full px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white transition-all flex items-center gap-1.5 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Printer className="w-3.5 h-3.5 text-amber-300" />
+                  <span>{t.cvModal.printBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsCvModalOpen(false)}
+                  aria-label={t.cvModal.closeBtn}
+                  className="rounded-full px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-neutral-300 hover:text-white transition-all flex items-center gap-1 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>{t.cvModal.closeBtn}</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="printable-cv" className="py-4 space-y-4 text-sm text-neutral-100 font-sans tabular-nums lining-nums">
+              <div className="cv-print-header text-center pb-2 border-b border-white/10 print:border-black print:pb-1">
+                <h1 className="font-sans text-2xl font-bold uppercase tracking-wide text-[#FFF6ED] print:text-black">
+                  {t.cvModal.headerName}
+                </h1>
+                <h2 className="text-amber-300 print:text-neutral-800 font-semibold text-xs sm:text-sm mt-0.5">
+                  {t.cvModal.headerRole}
+                </h2>
+                <div className="cv-print-contact text-xs text-neutral-300 print:text-neutral-700 font-mono mt-1 flex flex-wrap justify-center gap-2 sm:gap-3">
+                  <span>takhackhoan@gmail.com</span>
+                  <span className="text-white/30 print:text-black">•</span>
+                  <span>0944 183 376</span>
+                  <span className="text-white/30 print:text-black">•</span>
+                  <span>github.com/khackhoan0103</span>
+                  <span className="text-white/30 print:text-black">•</span>
+                  <span>{t.cvModal.headerLocation}</span>
+                </div>
+              </div>
+
+              <div className="cv-print-block">
+                <div className="cv-print-section-title font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 print:text-black border-b border-white/10 print:border-black pb-1 mb-2">
+                  {t.cvModal.summaryTitle}
+                </div>
+                <p className="text-xs leading-relaxed text-neutral-200 print:text-black font-light font-sans">
+                  {t.cvModal.summaryText}
+                </p>
+              </div>
+
+              <div className="cv-print-block">
+                <div className="cv-print-section-title font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 print:text-black border-b border-white/10 print:border-black pb-1 mb-2">
+                  {t.cvModal.skillsTitle}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans">
+                  {t.cvModal.skillsList.map((skill) => (
+                    <div key={skill.label}>
+                      <span className="font-bold text-[#FFF6ED] print:text-black">{skill.label}</span>{' '}
+                      {skill.value}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="cv-print-block">
+                <div className="cv-print-section-title font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 print:text-black border-b border-white/10 print:border-black pb-1 mb-2">
+                  {t.cvModal.projectsTitle}
+                </div>
+                <div className="space-y-3 text-xs font-sans">
+                  {t.cvModal.projectsList.map((proj) => (
+                    <div key={proj.name} className="cv-print-item">
+                      <div className="flex flex-wrap items-baseline justify-between gap-1">
+                        <div>
+                          <strong className="text-[#FFF6ED] print:text-black text-xs sm:text-sm">
+                            {proj.name}
+                          </strong>
+                          <span className="text-neutral-400 print:text-neutral-700 ml-1.5">
+                            | <em>{proj.stack}</em>
+                          </span>
+                        </div>
+                        <span className="font-mono text-amber-300 print:text-black text-[11px]">
+                          {proj.badge}
+                        </span>
+                      </div>
+                      <ul className="cv-print-bullets text-neutral-200 print:text-black font-light mt-1 space-y-0.5">
+                        {proj.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx}>• {bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="cv-print-block">
+                <div className="cv-print-section-title font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 print:text-black border-b border-white/10 print:border-black pb-1 mb-2">
+                  {t.cvModal.experienceTitle}
+                </div>
+                <div className="space-y-1.5 text-xs font-sans">
+                  {t.cvModal.experienceList.map((exp, idx) => (
+                    <div
+                      key={`${exp.organization}-${idx}`}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between"
+                    >
+                      <div>
+                        <strong className="text-[#FFF6ED] print:text-black">{exp.organization}</strong> —{' '}
+                        {exp.role}
+                      </div>
+                      <span className="font-mono text-neutral-400 print:text-black text-[11px]">
+                        {exp.period}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="cv-print-block">
+                <div className="cv-print-section-title font-sans text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400 print:text-black border-b border-white/10 print:border-black pb-1 mb-2">
+                  {t.cvModal.languagesTitle}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans">
+                  {t.cvModal.languagesList.map((lang) => (
+                    <div key={lang.label}>
+                      <strong className="text-[#FFF6ED] print:text-black">{lang.label}</strong> {lang.detail}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 no-print">
+              <span className="text-xs text-neutral-400 font-sans">{t.cvModal.footerNote}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="rounded-full px-4 py-1.5 bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors cursor-pointer flex items-center gap-1.5 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Printer className="w-3.5 h-3.5 text-amber-300" />
+                  <span>{t.cvModal.printBtnShort}</span>
+                </button>
+                <a
+                  href="/Ta-Khac-Khoan-CV.pdf"
+                  download="Ta-Khac-Khoan-CV.pdf"
+                  className="rounded-full px-4 py-1.5 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black text-xs font-semibold shadow-sm hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t.cvModal.downloadPdfShort}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       )}
-
-      {/* ========================================================
-          LUXURY SKEUOMORPHIC CONSULTATION MODAL (Unified Validation)
-      ======================================================== */}
-      <div
-        id="contact-modal"
-        className={`${isContactOpen ? 'open' : ''} pointer-events-auto`}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setIsContactOpen(false);
-        }}
-      >
-        <div className="bg-[#161412]/90 backdrop-blur-2xl border border-white/15 rounded-3xl p-5 sm:p-8 lg:p-10 max-w-lg w-[94%] sm:w-full relative shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_24px_50px_rgba(0,0,0,0.9)] transition-all max-h-[90vh] overflow-y-auto">
-          <button
-            onClick={() => setIsContactOpen(false)}
-            className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-[#C88A35] transition-colors cursor-pointer text-lg"
-          >
-            &times;
-          </button>
-
-          {contactSubmitted ? (
-            <div className="text-center py-8 space-y-3 animate-fadeIn">
-              <CheckCircle2 className="w-12 h-12 text-[#C88A35] mx-auto animate-bounce" />
-              <h4 className="font-heading text-2xl text-white font-normal tracking-wide">
-                Yêu Cầu Đã Gửi Thành Công
-              </h4>
-              <p className="font-body text-xs text-neutral-300 leading-relaxed font-light">
-                Kỹ sư trưởng bộ phận đấu thầu của Laztar sẽ liên hệ với bạn trong vòng 10 phút.
-              </p>
-            </div>
-          ) : (
-            <>
-              <h3 className="font-heading text-2xl sm:text-3xl text-[#FFF6ED] mb-1.5 font-normal tracking-wider">
-                Tư Vấn &amp; Dự Toán Dự Án
-              </h3>
-              <p className="font-body text-xs text-[#d1d5db] mb-6 font-light leading-relaxed">
-                Nhận hồ sơ năng lực, báo giá trọn gói và phương án kiến trúc 3D dành riêng cho công trình của bạn.
-              </p>
-
-              <form onSubmit={handleContactSubmit} className="space-y-3.5">
-                {/* Full Name Field */}
-                <div>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    onBlur={handleInputBlur}
-                    placeholder="HỌ VÀ TÊN CỦA BẠN *"
-                    required
-                    className={`w-full px-4 py-3 rounded-xl bg-white/5 border text-white text-xs placeholder:text-neutral-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] focus:outline-none transition-colors ${formErrors.fullName && touchedFields.fullName
-                      ? 'border-red-400/50 focus:border-red-400'
-                      : 'border-white/10 focus:border-amber-500/50'
-                      }`}
-                  />
-                  {formErrors.fullName && touchedFields.fullName && (
-                    <p className="text-xs text-red-400/90 mt-1 flex items-center gap-1 font-body">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{formErrors.fullName}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Phone Number Field */}
-                <div>
-                  <input
-                    type="tel"
-                    name="phoneNumber"
-                    value={formData.phoneNumber}
-                    onChange={handleInputChange}
-                    onBlur={handleInputBlur}
-                    placeholder="SỐ ĐIỆN THOẠI LIÊN HỆ (VD: 0912 345 678) *"
-                    required
-                    className={`w-full px-4 py-3 rounded-xl bg-white/5 border text-white text-xs placeholder:text-neutral-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] focus:outline-none transition-colors ${formErrors.phoneNumber && touchedFields.phoneNumber
-                      ? 'border-red-400/50 focus:border-red-400'
-                      : 'border-white/10 focus:border-amber-500/50'
-                      }`}
-                  />
-                  {formErrors.phoneNumber && touchedFields.phoneNumber && (
-                    <p className="text-xs text-red-400/90 mt-1 flex items-center gap-1 font-body">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{formErrors.phoneNumber}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Email Field */}
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    onBlur={handleInputBlur}
-                    placeholder="ĐỊA CHỈ EMAIL (VD: contact@laztar.vn) *"
-                    required
-                    className={`w-full px-4 py-3 rounded-xl bg-white/5 border text-white text-xs placeholder:text-neutral-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] focus:outline-none transition-colors ${formErrors.email && touchedFields.email
-                      ? 'border-red-400/50 focus:border-red-400'
-                      : 'border-white/10 focus:border-amber-500/50'
-                      }`}
-                  />
-                  {formErrors.email && touchedFields.email && (
-                    <p className="text-xs text-red-400/90 mt-1 flex items-center gap-1 font-body">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{formErrors.email}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Project Details / Message */}
-                <div>
-                  <textarea
-                    name="message"
-                    rows={3}
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    placeholder="THÔNG TIN CÔNG TRÌNH (Địa điểm, diện tích, quy mô...)"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-xs placeholder:text-neutral-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] focus:border-amber-500/50 focus:outline-none transition-colors resize-none"
-                  />
-                </div>
-
-                {/* Tactile Button: Gửi Yêu Cầu */}
-                <button
-                  type="submit"
-                  className="w-full rounded-full px-6 py-3 bg-gradient-to-b from-[#FFF6ED] to-[#E2D5C5] text-black font-semibold shadow-[0_3px_8px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,1)] hover:brightness-105 active:scale-95 transition-all cursor-pointer uppercase tracking-widest text-xs mt-2"
-                >
-                  Gửi Yêu Cầu Tư Vấn
-                </button>
-              </form>
-            </>
-          )}
-        </div>
-      </div>
     </div>
   );
 }
