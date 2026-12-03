@@ -11,12 +11,7 @@ const fontBody = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : "https://takhackhoan-portfolio.vercel.app")
-  ),
+  metadataBase: new URL("https://takhackhoan-portfolio.vercel.app"),
   title: "Ta Khac Khoan — Full-Stack Software Engineer",
   description:
     "Personal portfolio of Ta Khac Khoan — Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Tailwind CSS, Java Spring Boot, .NET 8, automated testing, and AI integration.",
@@ -45,21 +40,12 @@ export const metadata: Metadata = {
     description:
       "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing (Playwright, xUnit), and AI integration.",
     siteName: "Ta Khac Khoan — Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Ta Khac Khoan — Full-Stack Software Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ta Khac Khoan — Full-Stack Software Engineer",
     description:
       "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing, and AI integration.",
-    images: ["/og-image.png"],
     creator: "@khackhoan123",
   },
 };
