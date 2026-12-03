@@ -3,7 +3,6 @@ export type Locale = 'en' | 'vi';
 export interface SkillCategory {
   id: 'frontend' | 'backend' | 'testing' | 'devops';
   title: string;
-  subtitle: string;
   description: string;
   tags: string[];
 }
@@ -11,7 +10,6 @@ export interface SkillCategory {
 export interface ProjectMetric {
   value: string;
   label: string;
-  accent?: 'amber' | 'light' | 'emerald';
 }
 
 export interface PublicProjectItem {
@@ -63,13 +61,12 @@ export interface ExperienceItem {
   title: string;
   organization: string;
   description: string;
-  highlight?: boolean;
+  current?: boolean;
 }
 
 export interface LanguageProficiency {
   name: string;
   badge: string;
-  badgeVariant: 'gold' | 'neutral';
   description: string;
 }
 
@@ -80,8 +77,12 @@ export interface PortfolioDictionary {
     skills: string;
     projects: string;
     experience: string;
-    cvPdf: string;
-    cvPdfFallbackTooltip: string;
+    copyEmailBtn: string;
+    emailCopied: string;
+    copyFailed: string;
+    commandBtnLabel: string;
+    openMenuLabel: string;
+    closeMenuLabel: string;
     toggleLanguageAria: string;
   };
   hero: {
@@ -89,10 +90,10 @@ export interface PortfolioDictionary {
     name: string;
     role: string;
     summary: string;
-    downloadCvBtn: string;
-    githubBtn: string;
-    emailBtn: string;
+    copyEmailBtn: string;
     emailCopied: string;
+    copyFailed: string;
+    githubBtn: string;
     profileName: string;
     profileRole: string;
     location: string;
@@ -101,7 +102,6 @@ export interface PortfolioDictionary {
   skills: {
     eyebrow: string;
     title: string;
-    subtitle: string;
     categories: SkillCategory[];
   };
   projects: {
@@ -115,12 +115,10 @@ export interface PortfolioDictionary {
     };
     publicHeader: {
       badge: string;
-      title: string;
       subtitle: string;
     };
     enterpriseHeader: {
       badge: string;
-      title: string;
       subtitle: string;
     };
     solutionLabel: string;
@@ -144,7 +142,7 @@ export interface PortfolioDictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
-    downloadCvBtn: string;
+    copyEmailBtn: string;
     sendEmailBtn: string;
     emailLabel: string;
     emailHint: string;
@@ -160,39 +158,26 @@ export interface PortfolioDictionary {
     copyright: string;
     backToTop: string;
   };
-  cvModal: {
+  commandPalette: {
     title: string;
-    downloadPdfBtn: string;
-    downloadPdfFallbackBtn: string;
-    printBtn: string;
-    closeBtn: string;
-    headerName: string;
-    headerRole: string;
-    headerLocation: string;
-    summaryTitle: string;
-    summaryText: string;
-    skillsTitle: string;
-    skillsList: Array<{ label: string; value: string }>;
-    projectsTitle: string;
-    projectsList: Array<{
-      name: string;
-      stack: string;
-      badge: string;
-      bullets: string[];
-    }>;
-    experienceTitle: string;
-    experienceList: Array<{
-      organization: string;
-      role: string;
-      period: string;
-    }>;
-    languagesTitle: string;
-    languagesList: Array<{
-      label: string;
-      detail: string;
-    }>;
-    footerNote: string;
-    printBtnShort: string;
-    downloadPdfShort: string;
+    placeholder: string;
+    emptyState: string;
+    closeLabel: string;
+    groups: {
+      navigation: string;
+      projects: string;
+      actions: string;
+    };
+    actions: {
+      goAbout: string;
+      goSkills: string;
+      goProjects: string;
+      goExperience: string;
+      filterAll: string;
+      filterPublic: string;
+      filterEnterprise: string;
+      toggleLanguage: string;
+      copyEmail: string;
+    };
   };
 }
