@@ -75,7 +75,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`dark antialiased selection:bg-white/20 selection:text-zinc-100 ${fontBody.variable}`}
     >
-      <body className="min-h-screen bg-[#09090B] text-zinc-100 font-sans">
+      <body className="min-h-screen bg-[#06060A] text-zinc-100 font-sans">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

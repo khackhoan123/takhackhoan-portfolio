@@ -23,13 +23,13 @@ export default function Experience() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Timeline: Experience & Education */}
-        <div className="lg:col-span-2 bg-[#111113] border border-white/10 rounded-xl p-5 sm:p-7">
+        <div className="lg:col-span-2 bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-5 sm:p-7">
           <div className="relative border-l border-white/15 pl-5 ml-1.5 space-y-7">
             {t.experience.milestones.map((item, idx) => (
               <div key={`${item.period}-${idx}`} className="relative">
                 <div
                   aria-hidden="true"
-                  className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#111113] ${
+                  className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#0B0B10] ${
                     item.current ? 'bg-emerald-400' : 'bg-zinc-500'
                   }`}
                 />
@@ -47,7 +47,7 @@ export default function Experience() {
         </div>
 
         {/* Languages */}
-        <div className="bg-[#111113] border border-white/10 rounded-xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <div className="bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-zinc-100">
               <Languages className="w-4 h-4 text-zinc-300 shrink-0" aria-hidden="true" />

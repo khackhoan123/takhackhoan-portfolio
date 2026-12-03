@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --surface: #111113;
+  --background: #06060a;
+  --surface: #0b0b10;
   --foreground: #f4f4f5;
   --font-body-family: var(--font-body), system-ui, -apple-system, sans-serif;
 }
@@ -22,7 +22,7 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background-color: #09090b;
+  background-color: #06060a;
   color: #f4f4f5;
   font-family: var(--font-body-family);
   overflow-x: clip;

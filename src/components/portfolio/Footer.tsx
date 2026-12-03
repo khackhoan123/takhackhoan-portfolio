@@ -35,7 +35,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full">
-      <div className="bg-[#111113] border border-white/10 rounded-xl p-6 sm:p-8 lg:p-10">
+      <div className="bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-6 sm:p-8 lg:p-10">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
