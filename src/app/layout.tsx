@@ -14,13 +14,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://takhackhoan-portfolio.vercel.app"),
   title: "Ta Khac Khoan — Full-Stack Software Engineer",
   description:
-    "Personal portfolio of Ta Khac Khoan — Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Tailwind CSS, Java Spring Boot, .NET 8, automated testing, and AI integration.",
+    "Personal portfolio of Ta Khac Khoan — Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, Applied AI (RAG, Hybrid Search, Evals), and automated testing.",
   keywords: [
     "Ta Khac Khoan",
     "Tạ Khắc Khoan",
     "Full-Stack Software Engineer",
-    "Software Engineer",
-    "Korean BrSE",
+    "Applied AI Engineer",
+    "RAG",
+    "Hybrid Search",
+    "AI Evals",
     "Next.js",
     "React",
     "TypeScript",
@@ -38,14 +40,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "Ta Khac Khoan — Full-Stack Software Engineer",
     description:
-      "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing (Playwright, xUnit), and AI integration.",
+      "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, Applied AI (RAG, Hybrid Search, Evals), and automated testing.",
     siteName: "Ta Khac Khoan — Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Ta Khac Khoan — Full-Stack Software Engineer",
     description:
-      "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, automated testing, and AI integration.",
+      "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Java Spring Boot, .NET 8, Applied AI (RAG, Hybrid Search, Evals), and automated testing.",
     creator: "@khackhoan123",
   },
 };

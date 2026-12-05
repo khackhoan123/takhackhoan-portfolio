@@ -16,11 +16,11 @@ export const en: PortfolioDictionary = {
     toggleLanguageAria: 'Switch language between English and Vietnamese',
   },
   hero: {
-    statusBadge: 'Ho Chi Minh City · Open to Software & Game Engineering',
+    statusBadge: 'Ho Chi Minh City · Open to Full-Stack, Applied AI & Game Engineering',
     name: 'Ta Khac Khoan',
     role: 'Full-Stack Software Engineer',
     summary:
-      'Software Engineer focused on building fast, accessible web interfaces and reliable full-stack systems. Experienced with React, TypeScript, .NET/Spring Boot, and automated testing.',
+      'Software Engineer focused on fast web interfaces, reliable full-stack systems, and production Applied AI pipelines. Experienced with React, TypeScript, .NET/Spring Boot, RAG/Hybrid Search, and automated testing.',
     copyEmailBtn: 'takhackhoan@gmail.com',
     emailCopied: 'Copied!',
     copyFailed: 'Copy failed',
@@ -56,14 +56,17 @@ export const en: PortfolioDictionary = {
         id: 'backend',
         title: 'Backend & AI',
         description:
-          'Develop RESTful APIs with Spring Boot and .NET 8 / ABP Framework, plus Gemini Multimodal integration.',
+          'Develop RESTful APIs with Spring Boot and .NET 8 / ABP Framework, plus Applied AI (RAG, Hybrid Search, Evals).',
         tags: [
           'Java (Spring Boot)',
           'C# (.NET 8 / ASP.NET Core)',
           'ABP Framework',
           'RESTful APIs',
-          'Google Gemini Multimodal APIs',
-          'Vector Embeddings (Cosine Similarity)',
+          'Gemini APIs',
+          'Hybrid Search',
+          'RAG',
+          'Prompt Defense',
+          'AI Evals',
         ],
       },
       {
@@ -127,30 +130,40 @@ export const en: PortfolioDictionary = {
         tags: [
           'Java 21',
           'Spring Boot 3',
-          'React',
-          'Gemini Multimodal API',
-          'Cosine Similarity',
-          'Spring Async',
+          'React 19',
+          'Gemini API',
+          'Hybrid Search',
+          'RAG',
+          'Evals',
           'Docker',
         ],
         description:
-          'Multi-role rental platform with 80+ RESTful APIs, Gemini pose scoring, and Cosine Similarity search.',
+          'Multi-role rental platform with 80+ RESTful APIs, Hybrid Search, controlled RAG scoring, and Virtual Try-On.',
         highlights: [
           {
-            title: '80+ RESTful APIs:',
-            detail: 'Secured 3 user roles with Spring Security and JWT.',
+            title: 'Async AI & Cost Routing:',
+            detail:
+              'Decoupled @Async pipeline with retry, scheduled recovery, and Moderation/VLM model routing to cut latency and token costs.',
           },
           {
-            title: 'Gemini Multimodal:',
-            detail: 'Scored cosplay pose accuracy from uploaded user photos.',
+            title: 'Cross-Domain Hybrid Search:',
+            detail:
+              'In-memory Dual-Vector search (0.7 image / 0.3 text Cosine Similarity) with VLM preprocessing and lexical filtering for 2D-to-real matching.',
           },
           {
-            title: 'Vector Search:',
-            detail: 'Ranked outfit matches via in-memory Cosine Similarity.',
+            title: 'Controlled RAG & HITL:',
+            detail:
+              'Admin-configurable cosplay scoring with community RAG (50/50 weight cap) and Human-in-the-loop approval to prevent Data Poisoning and Rule Drift.',
           },
           {
-            title: 'Spring Async & Docker:',
-            detail: 'Offloaded AI jobs asynchronously and containerized deployment.',
+            title: 'AI Defense in Depth:',
+            detail:
+              'Mitigated text/image Prompt Injection via input isolation, strict Structured Outputs (JSON Schema), and RAG domain validation.',
+          },
+          {
+            title: 'Virtual Try-On & Evals:',
+            detail:
+              'Shipped VTO, deterministic Euclidean-distance character quiz, and quantitative Evals datasets to benchmark search accuracy and prompt drift.',
           },
         ],
         metrics: [

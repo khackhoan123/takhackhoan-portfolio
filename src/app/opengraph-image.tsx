@@ -123,12 +123,12 @@ export default function OpenGraphImage() {
         >
           <span
             style={{
-              fontSize: '20px',
+              fontSize: '19px',
               color: '#D4D4D8',
               letterSpacing: '0.01em',
             }}
           >
-            TypeScript · React · Next.js · .NET 8 · Java Spring Boot · Playwright
+            TypeScript · React · Next.js · .NET 8 · Spring Boot · Applied AI (RAG / Evals)
           </span>
 
           <div
