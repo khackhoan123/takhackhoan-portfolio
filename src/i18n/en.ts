@@ -39,7 +39,7 @@ export const en: PortfolioDictionary = {
         id: 'frontend',
         title: 'Frontend & UI',
         description:
-          'Build responsive React and Next.js interfaces with TypeScript, Tailwind CSS, and predictable state.',
+          'Build responsive React, Next.js, and React Native interfaces with TypeScript, Tailwind CSS, and predictable state.',
         tags: [
           'HTML5',
           'CSS3',
@@ -47,6 +47,7 @@ export const en: PortfolioDictionary = {
           'TypeScript',
           'React',
           'Next.js',
+          'React Native',
           'Tailwind CSS',
           'Ant Design',
           'Vue 3 (Familiar)',
@@ -243,7 +244,7 @@ export const en: PortfolioDictionary = {
         tags: [
           'Java 21',
           'Spring Boot 3',
-          'React 19',
+          'React 19 / React Native',
           'Gemini API',
           'Hybrid Search',
           'RAG',
@@ -338,15 +339,15 @@ export const en: PortfolioDictionary = {
         ndaBadge: 'Enterprise · NDA',
         domainBadge: 'Sports Court Booking',
         title: 'PickCourt Platform — Multi-Tenant Court Booking & Operations',
-        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub PR Reviews', 'Taiga'],
+        tags: ['.NET 8', 'ABP Framework', 'Next.js', 'React Native', 'xUnit', 'GitHub PR Reviews', 'Taiga'],
         problemLabel: 'Business Problem',
         problem:
           'Operators needed multi-tenant booking rules for conflicts, pricing, and cancellations without regressions.',
         roleLabel: 'My Role',
-        role: 'Built production features with 500+ automated tests and daily GitHub PR / Taiga reviews.',
+        role: 'Built production features across .NET 8, Next.js, and React Native with 500+ automated tests and daily GitHub PR / Taiga reviews.',
         solutionLabel: 'Technical Solution',
         solution:
-          'Implemented modular .NET 8 & ABP DDD services, frontend validation, and automated conflict tests.',
+          'Implemented modular .NET 8 & ABP DDD services, Next.js & React Native client flows, and automated conflict tests.',
         impactLabel: 'Measurable Impact',
         impact:
           '500+ automated tests (xUnit & UI validation) caught edge cases early and stabilized releases.',
@@ -392,7 +393,7 @@ export const en: PortfolioDictionary = {
         title: 'Software Engineering Intern',
         organization: 'LAZTAR (PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Operated in Agile/Scrum sprints: built PickCourt features with 500+ xUnit/UI tests, reviewed PRs in Taiga, and led a 5-member FreshLink Mini-WMS team as BA.',
+          'Operated in Agile/Scrum sprints: built PickCourt features (.NET 8, Next.js, React Native) with 500+ xUnit/UI tests, reviewed PRs in Taiga, and led a 5-member FreshLink Mini-WMS team as BA.',
       },
       {
         period: 'Dec 2024 – Apr 2025 & Jan 2026 – Jul 2026',

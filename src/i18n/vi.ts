@@ -39,7 +39,7 @@ export const vi: PortfolioDictionary = {
         id: 'frontend',
         title: 'Frontend & UI',
         description:
-          'Xây dựng giao diện React và Next.js đáp ứng đa thiết bị với TypeScript và Tailwind CSS.',
+          'Xây dựng giao diện React, Next.js và React Native đáp ứng đa thiết bị với TypeScript và Tailwind CSS.',
         tags: [
           'HTML5',
           'CSS3',
@@ -47,6 +47,7 @@ export const vi: PortfolioDictionary = {
           'TypeScript',
           'React',
           'Next.js',
+          'React Native',
           'Tailwind CSS',
           'Ant Design',
           'Vue 3 (Cơ bản)',
@@ -243,7 +244,7 @@ export const vi: PortfolioDictionary = {
         tags: [
           'Java 21',
           'Spring Boot 3',
-          'React 19',
+          'React 19 / React Native',
           'Gemini API',
           'Hybrid Search',
           'RAG',
@@ -338,15 +339,15 @@ export const vi: PortfolioDictionary = {
         ndaBadge: 'Doanh Nghiệp · NDA',
         domainBadge: 'Đặt Sân Thể Thao',
         title: 'PickCourt Platform — Nền Tảng Đặt Sân & Vận Hành Đa Chi Nhánh',
-        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub (Review PR)', 'Taiga'],
+        tags: ['.NET 8', 'ABP Framework', 'Next.js', 'React Native', 'xUnit', 'GitHub (Review PR)', 'Taiga'],
         problemLabel: 'Bài Toán Nghiệp Vụ',
         problem:
           'Cần hệ thống đặt sân đa chi nhánh xử lý xung đột lịch, giá và hủy lịch không lỗi hồi quy.',
         roleLabel: 'Vai Trò Của Tôi',
-        role: 'Phát triển tính năng vận hành thực tế cùng 500+ bài test tự động và review PR / Taiga hằng ngày.',
+        role: 'Phát triển tính năng vận hành thực tế trên .NET 8, Next.js và React Native cùng 500+ bài test tự động và review PR / Taiga hằng ngày.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
-          'Triển khai dịch vụ .NET 8 & ABP DDD, xác thực giao diện và bộ test tự động xung đột lịch.',
+          'Triển khai dịch vụ .NET 8 & ABP DDD, luồng giao diện Next.js & React Native và bộ test tự động xung đột lịch.',
         impactLabel: 'Kết Quả Đo Lường',
         impact:
           '500+ bài test tự động (xUnit & kiểm thử giao diện) phát hiện sớm các tình huống biên và ổn định phát hành.',
@@ -392,7 +393,7 @@ export const vi: PortfolioDictionary = {
         title: 'Thực tập sinh Kỹ thuật Phần mềm',
         organization: 'LAZTAR (PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Vận hành theo quy trình Agile Scrum: phát triển PickCourt với 500+ bài test xUnit/giao diện, review PR qua Taiga và dẫn dắt team 5 người FreshLink Mini-WMS với vai trò BA.',
+          'Vận hành theo quy trình Agile Scrum: phát triển PickCourt (.NET 8, Next.js, React Native) với 500+ bài test xUnit/giao diện, review PR qua Taiga và dẫn dắt team 5 người FreshLink Mini-WMS với vai trò BA.',
       },
       {
         period: '12/2024 – 04/2025 & 01/2026 – 07/2026',
