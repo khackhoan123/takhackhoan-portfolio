@@ -19,7 +19,7 @@ export default function PortfolioPage() {
         <CosmicBackground />
         <Navbar />
 
-        <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 flex flex-col gap-16 sm:gap-20">
+        <main className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 flex flex-col gap-20 sm:gap-24">
           <Hero />
           <Skills />
           <Projects />

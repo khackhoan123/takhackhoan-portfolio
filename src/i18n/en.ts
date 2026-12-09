@@ -98,6 +98,21 @@ export const en: PortfolioDictionary = {
           'Technical Documentation & BA',
         ],
       },
+      {
+        id: 'game',
+        title: 'Game & Prototyping',
+        description:
+          'Build decoupled Unity 2D gameplay loops, zero-GC object pools, WebGL builds, and automated NUnit test suites.',
+        tags: [
+          'Unity 6 / 2D',
+          'C#',
+          'URP 2D',
+          'WebGL',
+          'Phaser 3',
+          'NUnit',
+          'AI Coding Agents',
+        ],
+      },
     ],
   },
   projects: {
@@ -107,8 +122,13 @@ export const en: PortfolioDictionary = {
       'Public FPT Software-evaluated builds and private enterprise NDA case studies.',
     tabs: {
       all: 'All',
+      game: 'Game / Unity',
       public: 'Public · FSoft Evaluated',
       enterprise: 'Enterprise · NDA',
+    },
+    gameHeader: {
+      badge: 'Game / Unity · Playable WebGL & Prototypes',
+      subtitle: 'Decoupled C# gameplay architectures, zero-GC mobile feel, and server-authoritative sync.',
     },
     publicHeader: {
       badge: 'Public · FPT Software Mentored & Evaluated',
@@ -120,6 +140,91 @@ export const en: PortfolioDictionary = {
     },
     solutionLabel: 'Architecture & Implementation',
     keyMetricsLabel: 'Key Metrics',
+    gameItems: [
+      {
+        id: 'neon-sling',
+        code: 'GAME 01',
+        statusBadge: 'Public · Playable WebGL',
+        contextBadge: 'Unity 6 · Mobile 9:16',
+        title: 'Neon Sling — 2D Hybrid-Casual Arcade Launcher',
+        tags: [
+          'Unity 6',
+          'C#',
+          'URP 2D',
+          'WebGL',
+          'Object Pooling',
+          'NUnit',
+          'AI-Assisted Workflow',
+        ],
+        description:
+          '2D hybrid-casual arcade launcher built with a pure C# core, zero-GC object pooling, upgrade meta loop, and automated pre-build validation.',
+        highlights: [
+          {
+            title: 'Pure C# Core & FSM Architecture:',
+            detail:
+              'Decoupled 1-way assemblies (Game.Core with noEngineReferences: true ← Game.Runtime ← Game.Editor), driving a 3-state FSM (Aiming → Flying → ResultUpgrade) and data-driven ScriptableObject balance.',
+          },
+          {
+            title: 'Zero-GC Flight & Mobile 9:16 Feel:',
+            detail:
+              'Prewarmed UnityEngine.Pool.ObjectPool<T> for all runtime obstacles/pickups with custom Ground Settle Box2D physics, SafeAreaFitter, dynamic skin trails, and procedural SFX for smooth WebGL mobile play.',
+          },
+          {
+            title: 'Hybrid-Casual Meta & Ads Loop:',
+            detail:
+              'Built 4 exponential upgrade tracks (Power, Bounce, Boost, Income), an 8-skin shop (Balls & Slings), and simulated IAdsService / IAnalyticsService flows (x2 run coins & ad-unlock skins).',
+          },
+          {
+            title: 'AI-Assisted Workflow & Self-Verification:',
+            detail:
+              'Enforced architecture rules via AGENTS.md + CODEMAP.md and custom Editor Tools (ScenePatcher, UI/asset generators), backed by NUnit EditMode/PlayMode tests and an automated Pre-Build Validator.',
+          },
+        ],
+        metrics: [
+          { value: '3-State FSM', label: 'Pure C# Core' },
+          { value: 'Zero-GC', label: 'Prewarmed Pools' },
+          { value: 'WebGL', label: 'Playable 9:16 Build' },
+        ],
+        playUrl: 'https://khackhoan123.itch.io/neonsling',
+        playLabel: 'Play Prototype',
+        repoUrl: 'https://github.com/khackhoan123/NeonSling',
+        repoLabel: 'View C# Code',
+      },
+      {
+        id: 'casual-rpg-prototype',
+        code: 'GAME 02',
+        statusBadge: 'Private · In Development',
+        contextBadge: 'Unity 2D + .NET 8 Backend',
+        isPrivate: true,
+        title: '2D Casual RPG Prototype',
+        tags: ['Unity 2D', 'C#', '.NET 8', 'SignalR', 'PostgreSQL', 'AI-Assisted Workflow'],
+        description:
+          '2D casual RPG prototype pairing responsive Unity 2D gameplay mechanics with a server-authoritative .NET 8 and SignalR economy backend.',
+        highlights: [
+          {
+            title: 'Core Gameplay Systems:',
+            detail:
+              'Implemented modular Finite State Machine (FSM) and responsive hold-and-release input mechanics in Unity 2D & C#.',
+          },
+          {
+            title: 'Server-Authoritative Economy:',
+            detail:
+              'Architected real-time client-server sync with .NET 8, SignalR, and PostgreSQL to validate progression and prevent client-side tampering.',
+          },
+          {
+            title: 'Verification & Rapid Iteration:',
+            detail:
+              'Accelerated prototyping with AI coding workflows validated by 15 automated unit tests covering core state and economy edge cases.',
+          },
+        ],
+        metrics: [
+          { value: 'Unity 2D', label: 'Modular FSM' },
+          { value: 'SignalR', label: 'Authoritative Sync' },
+          { value: '15 Tests', label: 'State & Economy' },
+        ],
+        privateNote: 'Private repository · Gameplay details confidential',
+      },
+    ],
     publicItems: [
       {
         id: 'cosmate',
@@ -178,6 +283,8 @@ export const en: PortfolioDictionary = {
           {
             title: 'Architecture Diagram',
             subtitle: 'System flow & Spring Async + Gemini AI pipeline',
+            imageSrc: '/diagrams/cosmate-ai-architecture.svg',
+            imageAlt: 'CosMate Applied AI System Architecture diagram showing 3 trust zones, 9 components, and 12 data flows',
           },
           {
             title: 'Interactive Demo GIF',
@@ -307,6 +414,8 @@ export const en: PortfolioDictionary = {
         organization: 'FPT University — Korean BrSE Track',
         description:
           'Completed Software Engineering degree covering algorithms, OOP, design patterns, and Korean Bridge SE coursework.',
+        honors:
+          'Honors: 3rd Prize City Math Olympiad · 2nd Prize District Math · Bebras Computational Thinking (High Distinction)',
       },
     ],
     languages: {
@@ -365,6 +474,7 @@ export const en: PortfolioDictionary = {
       goProjects: 'Projects',
       goExperience: 'Experience & Education',
       filterAll: 'All Projects',
+      filterGame: 'Game / Unity Projects',
       filterPublic: 'Public Projects (FSoft)',
       filterEnterprise: 'Enterprise (NDA)',
       toggleLanguage: 'Switch Language',

@@ -98,6 +98,21 @@ export const vi: PortfolioDictionary = {
           'Technical Documentation & BA',
         ],
       },
+      {
+        id: 'game',
+        title: 'Game & Tạo Mẫu (Unity)',
+        description:
+          'Xây dựng gameplay Unity 2D tách lớp thuần C#, object pooling zero-GC, build WebGL và kiểm thử tự động NUnit.',
+        tags: [
+          'Unity 6 / 2D',
+          'C#',
+          'URP 2D',
+          'WebGL',
+          'Phaser 3',
+          'NUnit',
+          'AI Coding Agents',
+        ],
+      },
     ],
   },
   projects: {
@@ -106,8 +121,13 @@ export const vi: PortfolioDictionary = {
     subtitle: 'Các dự án công khai được FPT Software đánh giá và dự án doanh nghiệp bảo mật NDA.',
     tabs: {
       all: 'Tất Cả',
+      game: 'Game / Unity',
       public: 'Công Khai · FSoft Đánh Giá',
       enterprise: 'Doanh Nghiệp · NDA',
+    },
+    gameHeader: {
+      badge: 'Game / Unity · WebGL Chơi Thử & Prototype',
+      subtitle: 'Kiến trúc gameplay C# tách lớp, tối ưu zero-GC cho mobile và đồng bộ server-authoritative.',
     },
     publicHeader: {
       badge: 'Công Khai · FPT Software Hướng Dẫn & Đánh Giá',
@@ -119,6 +139,91 @@ export const vi: PortfolioDictionary = {
     },
     solutionLabel: 'Kiến Trúc & Triển Khai',
     keyMetricsLabel: 'Chỉ số nổi bật',
+    gameItems: [
+      {
+        id: 'neon-sling',
+        code: 'GAME 01',
+        statusBadge: 'Công Khai · Chơi Thử WebGL',
+        contextBadge: 'Unity 6 · Mobile 9:16',
+        title: 'Neon Sling — Game Bắn Arcade 2D Hybrid-Casual',
+        tags: [
+          'Unity 6',
+          'C#',
+          'URP 2D',
+          'WebGL',
+          'Object Pooling',
+          'NUnit',
+          'AI-Assisted Workflow',
+        ],
+        description:
+          'Game arcade 2D hybrid-casual xây dựng với lõi thuần C#, object pooling zero-GC, vòng lặp nâng cấp meta và kiểm duyệt tự động trước khi build.',
+        highlights: [
+          {
+            title: 'Lõi Thuần C# & Kiến Trúc FSM:',
+            detail:
+              'Tách lớp assembly 1 chiều (Game.Core với noEngineReferences: true ← Game.Runtime ← Game.Editor), vận hành FSM 3 trạng thái (Aiming → Flying → ResultUpgrade) và cân bằng dữ liệu bằng ScriptableObject.',
+          },
+          {
+            title: 'Chuyển Động Zero-GC & Trải Nghiệm Mobile 9:16:',
+            detail:
+              'Prewarm UnityEngine.Pool.ObjectPool<T> cho toàn bộ vật cản/vật phẩm runtime, tùy chỉnh vật lý Box2D Ground Settle, SafeAreaFitter, hiệu ứng vệt skin động và âm thanh SFX sinh tự động mượt trên WebGL mobile.',
+          },
+          {
+            title: 'Vòng Lặp Meta & Quảng Cáo Hybrid-Casual:',
+            detail:
+              'Xây dựng 4 nhánh nâng cấp tăng trưởng theo hàm mũ (Power, Bounce, Boost, Income), cửa hàng 8 skin (Balls & Slings) và mô phỏng luồng IAdsService / IAnalyticsService (x2 xu lượt chơi & mở khóa skin qua ads).',
+          },
+          {
+            title: 'Quy Trình AI-Assisted & Tự Kiểm Chứng:',
+            detail:
+              'Chuẩn hóa kiến trúc qua AGENTS.md + CODEMAP.md cùng bộ Editor Tools (ScenePatcher, tạo UI/asset tự động), kết hợp kiểm thử NUnit EditMode/PlayMode và Pre-Build Validator tự động.',
+          },
+        ],
+        metrics: [
+          { value: 'FSM 3 Trạng Thái', label: 'Lõi Thuần C#' },
+          { value: 'Zero-GC', label: 'Prewarmed Pools' },
+          { value: 'WebGL', label: 'Bản Chơi Thử 9:16' },
+        ],
+        playUrl: 'https://khackhoan123.itch.io/neonsling',
+        playLabel: 'Chơi Thử Prototype',
+        repoUrl: 'https://github.com/khackhoan123/NeonSling',
+        repoLabel: 'Xem Code C#',
+      },
+      {
+        id: 'casual-rpg-prototype',
+        code: 'GAME 02',
+        statusBadge: 'Riêng Tư · Đang Phát Triển',
+        contextBadge: 'Unity 2D + Backend .NET 8',
+        isPrivate: true,
+        title: '2D Casual RPG Prototype',
+        tags: ['Unity 2D', 'C#', '.NET 8', 'SignalR', 'PostgreSQL', 'AI-Assisted Workflow'],
+        description:
+          'Prototype RPG 2D kết hợp cơ chế gameplay mượt trên Unity 2D với hệ thống kinh tế xác thực phía server bằng .NET 8 và SignalR.',
+        highlights: [
+          {
+            title: 'Hệ Thống Gameplay Cốt Lõi:',
+            detail:
+              'Triển khai Finite State Machine (FSM) dạng module và cơ chế điều khiển nhấn-giữ-thả phản hồi nhanh trên Unity 2D & C#.',
+          },
+          {
+            title: 'Kinh Tế Xác Thực Phía Server:',
+            detail:
+              'Thiết kế đồng bộ client-server thời gian thực với .NET 8, SignalR và PostgreSQL để kiểm chứng tiến trình và chống gian lận phía client.',
+          },
+          {
+            title: 'Kiểm Chứng & Lặp Nhanh:',
+            detail:
+              'Tăng tốc dựng prototype bằng quy trình AI coding kết hợp 15 unit test tự động bao phủ các trường hợp biên của trạng thái và kinh tế game.',
+          },
+        ],
+        metrics: [
+          { value: 'Unity 2D', label: 'FSM Module' },
+          { value: 'SignalR', label: 'Đồng Bộ Server' },
+          { value: '15 Tests', label: 'State & Economy' },
+        ],
+        privateNote: 'Repository riêng tư · Chi tiết gameplay được bảo mật',
+      },
+    ],
     publicItems: [
       {
         id: 'cosmate',
@@ -177,6 +282,8 @@ export const vi: PortfolioDictionary = {
           {
             title: 'Sơ Đồ Kiến Trúc',
             subtitle: 'Luồng hệ thống & pipeline Spring Async + Gemini AI',
+            imageSrc: '/diagrams/cosmate-ai-architecture.svg',
+            imageAlt: 'Sơ đồ kiến trúc hệ thống AI ứng dụng CosMate gồm 3 vùng bảo mật, 9 thành phần và 12 luồng dữ liệu',
           },
           {
             title: 'GIF Demo Tương Tác',
@@ -306,6 +413,8 @@ export const vi: PortfolioDictionary = {
         organization: 'Đại học FPT — Định hướng Korean BrSE',
         description:
           'Hoàn thành chương trình Kỹ thuật Phần mềm về giải thuật, OOP, design patterns và chuyên ngành Korean BrSE.',
+        honors:
+          'Thành tích: Giải Ba HSG Toán cấp Thành phố · Giải Nhì cấp Quận · Bebras Tư duy Thuật toán (High Distinction)',
       },
     ],
     languages: {
@@ -363,6 +472,7 @@ export const vi: PortfolioDictionary = {
       goProjects: 'Dự Án',
       goExperience: 'Kinh Nghiệm & Học Vấn',
       filterAll: 'Tất Cả Dự Án',
+      filterGame: 'Dự Án Game / Unity',
       filterPublic: 'Dự Án Công Khai (FSoft)',
       filterEnterprise: 'Dự Án Doanh Nghiệp (NDA)',
       toggleLanguage: 'Đổi Ngôn Ngữ',

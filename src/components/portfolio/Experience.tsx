@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Languages } from 'lucide-react';
+import { Languages, Award } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function Experience() {
@@ -23,14 +23,14 @@ export default function Experience() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Timeline: Experience & Education */}
-        <div className="lg:col-span-2 bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-5 sm:p-7">
+        <div className="lg:col-span-2 bg-[#0B0B10]/75 backdrop-blur-md border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl p-5 sm:p-7">
           <div className="relative border-l border-white/15 pl-5 ml-1.5 space-y-7">
             {t.experience.milestones.map((item, idx) => (
               <div key={`${item.period}-${idx}`} className="relative">
                 <div
                   aria-hidden="true"
                   className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#0B0B10] ${
-                    item.current ? 'bg-emerald-400' : 'bg-zinc-500'
+                    item.current ? 'bg-emerald-400 shadow-[0_0_0_2px_rgba(52,211,153,0.25)]' : 'bg-zinc-400'
                   }`}
                 />
                 <span className="font-mono text-xs text-zinc-400 tabular-nums">{item.period}</span>
@@ -41,13 +41,22 @@ export default function Experience() {
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   {item.description}
                 </p>
+                {item.honors && (
+                  <div className="mt-2.5 flex items-start gap-2 rounded-lg bg-zinc-950/70 border border-white/10 px-3 py-2 text-xs text-zinc-200">
+                    <Award
+                      className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed">{item.honors}</span>
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </div>
 
         {/* Languages */}
-        <div className="bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <div className="bg-[#0B0B10]/75 backdrop-blur-md border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl p-5 sm:p-7 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-zinc-100">
               <Languages className="w-4 h-4 text-zinc-300 shrink-0" aria-hidden="true" />

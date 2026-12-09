@@ -35,7 +35,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full">
-      <div className="bg-[#0B0B10]/70 backdrop-blur-md border border-white/10 rounded-xl p-6 sm:p-8 lg:p-10">
+      <div className="bg-[#0B0B10]/75 backdrop-blur-md border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl p-6 sm:p-8 lg:p-10">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
@@ -134,14 +134,14 @@ export default function Footer() {
               : ''}
         </span>
 
-        <div className="mt-6 pt-5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
           <div>{t.footer.copyright}</div>
 
           <button
             type="button"
             onClick={scrollToTop}
             aria-label={t.footer.backToTop}
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-amber-400 transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-2 text-xs text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <span>{t.footer.backToTop}</span>
             <ChevronUp className="w-4 h-4" aria-hidden="true" />

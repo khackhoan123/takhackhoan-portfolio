@@ -6,6 +6,7 @@ import {
   CornerDownLeft,
   Compass,
   FolderGit2,
+  Gamepad2,
   Languages,
   Copy,
   X,
@@ -151,6 +152,16 @@ export default function CommandPalette() {
         icon: <FolderGit2 className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />,
         run: () => {
           setProjectTab('all');
+          jumpTo('projects');
+        },
+      },
+      {
+        id: 'filter-game',
+        group: 'projects',
+        label: t.commandPalette.actions.filterGame,
+        icon: <Gamepad2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+        run: () => {
+          setProjectTab('game');
           jumpTo('projects');
         },
       },

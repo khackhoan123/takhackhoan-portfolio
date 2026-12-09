@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
 :root {
   --background: #06060a;
   --surface: #0b0b10;
@@ -88,9 +92,10 @@ dialog::backdrop {
   opacity: 0;
   transition: opacity 200ms ease;
   background: radial-gradient(
-    420px circle at var(--x, -999px) var(--y, -999px),
-    rgba(255, 255, 255, 0.055),
-    transparent 65%
+    440px circle at var(--x, -999px) var(--y, -999px),
+    rgba(251, 191, 36, 0.045),
+    rgba(255, 255, 255, 0.025) 35%,
+    transparent 68%
   );
 }
 

@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'vi';
 
 export interface SkillCategory {
-  id: 'frontend' | 'backend' | 'testing' | 'devops';
+  id: 'frontend' | 'backend' | 'game' | 'testing' | 'devops';
   title: string;
   description: string;
   tags: string[];
@@ -31,6 +31,8 @@ export interface PublicProjectItem {
   mediaSlots?: Array<{
     title: string;
     subtitle: string;
+    imageSrc?: string;
+    imageAlt?: string;
   }>;
 }
 
@@ -56,11 +58,33 @@ export interface EnterpriseCaseStudyItem {
   };
 }
 
+export interface GameProjectItem {
+  id: string;
+  code: string;
+  statusBadge: string;
+  contextBadge: string;
+  isPrivate?: boolean;
+  title: string;
+  tags: string[];
+  description: string;
+  highlights: Array<{
+    title: string;
+    detail: string;
+  }>;
+  metrics: ProjectMetric[];
+  playUrl?: string;
+  playLabel?: string;
+  repoUrl?: string;
+  repoLabel?: string;
+  privateNote?: string;
+}
+
 export interface ExperienceItem {
   period: string;
   title: string;
   organization: string;
   description: string;
+  honors?: string;
   current?: boolean;
 }
 
@@ -110,8 +134,13 @@ export interface PortfolioDictionary {
     subtitle: string;
     tabs: {
       all: string;
+      game: string;
       public: string;
       enterprise: string;
+    };
+    gameHeader: {
+      badge: string;
+      subtitle: string;
     };
     publicHeader: {
       badge: string;
@@ -123,6 +152,7 @@ export interface PortfolioDictionary {
     };
     solutionLabel: string;
     keyMetricsLabel: string;
+    gameItems: GameProjectItem[];
     publicItems: PublicProjectItem[];
     enterpriseItems: EnterpriseCaseStudyItem[];
   };
@@ -174,6 +204,7 @@ export interface PortfolioDictionary {
       goProjects: string;
       goExperience: string;
       filterAll: string;
+      filterGame: string;
       filterPublic: string;
       filterEnterprise: string;
       toggleLanguage: string;

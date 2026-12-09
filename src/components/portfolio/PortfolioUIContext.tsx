@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
-export type ProjectTab = 'all' | 'public' | 'enterprise';
+export type ProjectTab = 'all' | 'game' | 'public' | 'enterprise';
 
 export const NAV_SECTIONS = ['hero', 'skills', 'projects', 'experience'] as const;
 export type NavSectionId = (typeof NAV_SECTIONS)[number];

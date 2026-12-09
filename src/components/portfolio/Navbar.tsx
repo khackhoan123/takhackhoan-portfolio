@@ -153,7 +153,7 @@ export default function Navbar() {
             onClick={openCommandPalette}
             aria-label={t.nav.commandBtnLabel}
             title={`${t.nav.commandBtnLabel} (${shortcutLabel})`}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 min-w-[40px] min-h-[40px] rounded-lg bg-[#111113] border border-white/10 text-[11px] font-mono text-zinc-400 hover:text-zinc-100 hover:border-white/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 min-w-[40px] min-h-[40px] rounded-lg bg-[#111113] border border-white/10 text-[11px] font-mono text-zinc-300 hover:text-zinc-100 hover:border-white/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">{shortcutLabel}</span>
