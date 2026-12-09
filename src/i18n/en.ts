@@ -407,8 +407,20 @@ export const en: PortfolioDictionary = {
         organization: 'FPT University — Korean BrSE Track',
         description:
           'Completed Software Engineering degree covering algorithms, OOP, design patterns, and Korean Bridge SE coursework.',
-        honors:
-          'Honors: 3rd Prize City Math Olympiad · 2nd Prize District Math · Bebras Computational Thinking (High Distinction)',
+        honors: [
+          {
+            medal: 'gold',
+            text: 'Bebras Computational Thinking — High Distinction',
+          },
+          {
+            medal: 'silver',
+            text: '2nd Prize — District Math Olympiad',
+          },
+          {
+            medal: 'bronze',
+            text: '3rd Prize — City Math Olympiad',
+          },
+        ],
       },
     ],
     languages: {

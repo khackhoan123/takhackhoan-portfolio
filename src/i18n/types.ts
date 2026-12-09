@@ -85,12 +85,17 @@ export interface GameProjectItem {
   };
 }
 
+export interface HonorItem {
+  medal: 'gold' | 'silver' | 'bronze';
+  text: string;
+}
+
 export interface ExperienceItem {
   period: string;
   title: string;
   organization: string;
   description: string;
-  honors?: string;
+  honors?: HonorItem[];
   current?: boolean;
 }
 

@@ -1,8 +1,15 @@
 'use client';
 
 import React from 'react';
-import { Languages, Award } from 'lucide-react';
+import { Languages, Medal } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import type { HonorItem } from '@/i18n/types';
+
+const MEDAL_STYLES: Record<HonorItem['medal'], string> = {
+  gold: 'text-amber-500 dark:text-amber-400',
+  silver: 'text-slate-400 dark:text-slate-300',
+  bronze: 'text-orange-700 dark:text-orange-400',
+};
 
 export default function Experience() {
   const { t } = useLanguage();
@@ -49,14 +56,18 @@ export default function Experience() {
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {item.description}
                 </p>
-                {item.honors && (
-                  <div className="mt-2.5 flex items-start gap-2 rounded-lg bg-orange-50/80 dark:bg-slate-900/70 border border-orange-200/80 dark:border-orange-400/25 px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
-                    <Award
-                      className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{item.honors}</span>
-                  </div>
+                {item.honors && item.honors.length > 0 && (
+                  <ul className="mt-2.5 space-y-1.5 rounded-lg bg-orange-50/70 dark:bg-slate-900/70 border border-orange-200/80 dark:border-orange-400/25 px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-200">
+                    {item.honors.map((honor) => (
+                      <li key={honor.text} className="flex items-center gap-2 leading-relaxed">
+                        <Medal
+                          className={`w-3.5 h-3.5 shrink-0 ${MEDAL_STYLES[honor.medal]}`}
+                          aria-hidden="true"
+                        />
+                        <span>{honor.text}</span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
             ))}

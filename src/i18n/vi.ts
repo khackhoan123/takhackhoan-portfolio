@@ -407,8 +407,20 @@ export const vi: PortfolioDictionary = {
         organization: 'Đại học FPT — Định hướng Korean BrSE',
         description:
           'Hoàn thành chương trình Kỹ thuật Phần mềm về giải thuật, OOP, design patterns và chuyên ngành Korean BrSE.',
-        honors:
-          'Thành tích: Giải Ba HSG Toán cấp Thành phố · Giải Nhì cấp Quận · Bebras Tư duy Thuật toán (High Distinction)',
+        honors: [
+          {
+            medal: 'gold',
+            text: 'Bebras Tư duy Thuật toán — High Distinction',
+          },
+          {
+            medal: 'silver',
+            text: 'Giải Nhì HSG Toán cấp Quận',
+          },
+          {
+            medal: 'bronze',
+            text: 'Giải Ba HSG Toán cấp Thành phố',
+          },
+        ],
       },
     ],
     languages: {
