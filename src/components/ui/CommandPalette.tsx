@@ -8,6 +8,7 @@ import {
   FolderGit2,
   Gamepad2,
   Languages,
+  SunMoon,
   Copy,
   X,
 } from 'lucide-react';
@@ -24,8 +25,14 @@ interface CommandItem {
 
 export default function CommandPalette() {
   const { t, toggleLocale } = useLanguage();
-  const { isCommandOpen, openCommandPalette, closeCommandPalette, setProjectTab, setActiveSection } =
-    usePortfolioUI();
+  const {
+    isCommandOpen,
+    openCommandPalette,
+    closeCommandPalette,
+    setProjectTab,
+    setActiveSection,
+    toggleTheme,
+  } = usePortfolioUI();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState<string>('');
@@ -189,9 +196,19 @@ export default function CommandPalette() {
         id: 'action-lang',
         group: 'actions',
         label: t.commandPalette.actions.toggleLanguage,
-        icon: <Languages className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />,
+        icon: <Languages className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300" aria-hidden="true" />,
         run: () => {
           toggleLocale();
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'action-theme',
+        group: 'actions',
+        label: t.commandPalette.actions.toggleTheme,
+        icon: <SunMoon className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400" aria-hidden="true" />,
+        run: () => {
+          toggleTheme();
           closeCommandPalette();
         },
       },

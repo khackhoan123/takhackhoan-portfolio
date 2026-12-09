@@ -27,7 +27,7 @@ export interface PublicProjectItem {
   metrics: ProjectMetric[];
   repoUrl: string;
   repoLabel: string;
-  archivedNote: string;
+  archivedNote?: string;
   mediaSlots?: Array<{
     title: string;
     subtitle: string;
@@ -52,7 +52,7 @@ export interface EnterpriseCaseStudyItem {
   impactLabel: string;
   impact: string;
   metrics: ProjectMetric[];
-  diagramSlot: {
+  diagramSlot?: {
     title: string;
     subtitle: string;
   };
@@ -77,6 +77,12 @@ export interface GameProjectItem {
   repoUrl?: string;
   repoLabel?: string;
   privateNote?: string;
+  diagram?: {
+    title: string;
+    subtitle: string;
+    imageSrc: string;
+    imageAlt: string;
+  };
 }
 
 export interface ExperienceItem {
@@ -108,6 +114,7 @@ export interface PortfolioDictionary {
     openMenuLabel: string;
     closeMenuLabel: string;
     toggleLanguageAria: string;
+    toggleThemeAria: string;
   };
   hero: {
     statusBadge: string;
@@ -208,6 +215,7 @@ export interface PortfolioDictionary {
       filterPublic: string;
       filterEnterprise: string;
       toggleLanguage: string;
+      toggleTheme: string;
       copyEmail: string;
     };
   };

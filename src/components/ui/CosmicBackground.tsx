@@ -179,40 +179,63 @@ export default function CosmicBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#06060A]"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#F8FAFC] dark:bg-[#0F172A] transition-colors duration-300"
     >
-      {/* Nebula Layer 1: Deep Indigo */}
-      <div
-        ref={nebulaIndigoRef}
-        className="absolute -top-44 -left-32 w-[760px] h-[540px] rounded-full blur-3xl will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(67, 56, 202, 0.12) 0%, rgba(49, 46, 129, 0.04) 48%, transparent 72%)',
-        }}
-      />
+      {/* Daylight Mesh Light Gradients (Hidden in Dark) */}
+      <div className="dark:hidden">
+        <div
+          ref={nebulaIndigoRef}
+          className="absolute -top-40 -left-24 w-[780px] h-[560px] rounded-full blur-3xl will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0.08) 48%, transparent 74%)',
+          }}
+        />
+        <div
+          ref={nebulaAmberRef}
+          className="absolute top-[18%] -right-32 w-[720px] h-[560px] rounded-full blur-3xl will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(249, 115, 22, 0.18) 0%, rgba(251, 191, 36, 0.09) 48%, transparent 74%)',
+          }}
+        />
+        <div
+          ref={nebulaSlateRef}
+          className="absolute -bottom-44 left-1/4 w-[800px] h-[520px] rounded-full blur-3xl will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(251, 146, 60, 0.12) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 75%)',
+          }}
+        />
+      </div>
 
-      {/* Nebula Layer 2: Restrained Warm Amber/Gold Glow */}
-      <div
-        ref={nebulaAmberRef}
-        className="absolute top-[28%] -right-40 w-[680px] h-[520px] rounded-full blur-3xl will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(245, 158, 11, 0.085) 0%, rgba(180, 83, 9, 0.025) 50%, transparent 74%)',
-        }}
-      />
+      {/* Aurora Slate-Navy Dark Gradients (Visible in Dark) */}
+      <div className="hidden dark:block">
+        <div
+          className="absolute -top-44 -left-32 w-[780px] h-[560px] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(56, 189, 248, 0.20) 0%, rgba(99, 102, 241, 0.10) 48%, transparent 74%)',
+          }}
+        />
+        <div
+          className="absolute top-[24%] -right-40 w-[720px] h-[540px] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(249, 115, 22, 0.16) 0%, rgba(245, 158, 11, 0.06) 50%, transparent 74%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-48 left-1/3 w-[800px] h-[520px] rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(99, 102, 241, 0.18) 0%, rgba(30, 41, 59, 0.08) 50%, transparent 74%)',
+          }}
+        />
+      </div>
 
-      {/* Nebula Layer 3: Deep Slate Horizon */}
-      <div
-        ref={nebulaSlateRef}
-        className="absolute -bottom-48 left-1/3 w-[780px] h-[500px] rounded-full blur-3xl will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(51, 65, 85, 0.13) 0%, rgba(30, 41, 59, 0.04) 50%, transparent 74%)',
-        }}
-      />
-
-      {/* 2D Starfield Canvas */}
-      <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
+      {/* 2D Starfield Canvas (Dark Aurora Mode Only) */}
+      <canvas ref={canvasRef} className="hidden dark:block absolute inset-0 w-full h-full opacity-80" />
     </div>
   );
 }

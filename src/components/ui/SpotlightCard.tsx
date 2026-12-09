@@ -29,7 +29,7 @@ export default function SpotlightCard({
     <Component
       ref={cardRef}
       onPointerMove={handlePointerMove}
-      className={`spotlight-card bg-[#0B0B10]/75 backdrop-blur-md border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl hover:border-white/20 transition-colors duration-200 ${className}`}
+      className={`spotlight-card bg-white/85 dark:bg-slate-800/75 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] rounded-xl hover:border-orange-500/35 dark:hover:border-orange-400/45 transition-colors duration-200 ${className}`}
     >
       {children}
     </Component>

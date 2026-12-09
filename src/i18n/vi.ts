@@ -14,9 +14,10 @@ export const vi: PortfolioDictionary = {
     openMenuLabel: 'Mở menu điều hướng',
     closeMenuLabel: 'Đóng menu điều hướng',
     toggleLanguageAria: 'Chuyển đổi ngôn ngữ giữa Tiếng Anh và Tiếng Việt',
+    toggleThemeAria: 'Chuyển giao diện Sáng / Tối',
   },
   hero: {
-    statusBadge: 'TP.HCM · Tìm kiếm cơ hội Full-Stack, Applied AI & Game Engineering',
+    statusBadge: 'TP.HCM · Mở cơ hội Kỹ sư Phần mềm (Full-Stack, Applied AI & Game)',
     name: 'Tạ Khắc Khoan',
     role: 'Kỹ Sư Phần Mềm Full-Stack',
     summary:
@@ -49,7 +50,7 @@ export const vi: PortfolioDictionary = {
           'Tailwind CSS',
           'Ant Design',
           'Vue 3 (Cơ bản)',
-          'Responsive UI',
+          'Giao diện đa thiết bị',
         ],
       },
       {
@@ -76,11 +77,11 @@ export const vi: PortfolioDictionary = {
           'Đảm bảo chất lượng phát hành qua Playwright E2E, 500+ xUnit tests, Postman và phân tích lỗi gốc.',
         tags: [
           'Playwright',
-          'xUnit (500+ automated tests)',
+          'xUnit (500+ test tự động)',
           'Postman',
           'Axios',
-          'Root-Cause Analysis',
-          'Regression & Exploratory Testing',
+          'Phân tích nguyên nhân gốc',
+          'Kiểm thử hồi quy & khám phá',
         ],
       },
       {
@@ -93,9 +94,9 @@ export const vi: PortfolioDictionary = {
           'PostgreSQL',
           'Firebase',
           'Docker',
-          'Git/GitHub (PR Reviews)',
+          'Git/GitHub (Review PR)',
           'Taiga',
-          'Technical Documentation & BA',
+          'Tài liệu kỹ thuật & BA',
         ],
       },
       {
@@ -118,12 +119,13 @@ export const vi: PortfolioDictionary = {
   projects: {
     eyebrow: 'Dự án tiêu biểu',
     title: 'Dự Án Tiêu Biểu',
-    subtitle: 'Các dự án công khai được FPT Software đánh giá và dự án doanh nghiệp bảo mật NDA.',
+    subtitle:
+      'Các prototype game Unity 2D, hệ thống Web/Applied AI công khai và dự án doanh nghiệp bảo mật NDA.',
     tabs: {
       all: 'Tất Cả',
       game: 'Game / Unity',
-      public: 'Công Khai · FSoft Đánh Giá',
-      enterprise: 'Doanh Nghiệp · NDA',
+      public: 'Công Khai',
+      enterprise: 'Doanh Nghiệp (NDA)',
     },
     gameHeader: {
       badge: 'Game / Unity · WebGL Chơi Thử & Prototype',
@@ -187,7 +189,14 @@ export const vi: PortfolioDictionary = {
         playUrl: 'https://khackhoan123.itch.io/neonsling',
         playLabel: 'Chơi Thử Prototype',
         repoUrl: 'https://github.com/khackhoan123/NeonSling',
-        repoLabel: 'Xem Code C#',
+        repoLabel: 'Xem Repository',
+        diagram: {
+          title: 'Sơ Đồ Kiến Trúc & Core Loop',
+          subtitle: 'Assembly C# 1 chiều, FSM 3 trạng thái, Zero-GC ObjectPool & QA Gate',
+          imageSrc: '/diagrams/neon-sling-architecture.svg',
+          imageAlt:
+            'Sơ đồ kiến trúc và vòng lặp cốt lõi Unity 6 của Neon Sling gồm Game.Core thuần C#, Game.Runtime zero-GC và Game.Editor QA',
+        },
       },
       {
         id: 'casual-rpg-prototype',
@@ -277,17 +286,12 @@ export const vi: PortfolioDictionary = {
         ],
         repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'Xem Repository',
-        archivedNote: 'Live VPS đã lưu trữ sau đánh giá',
         mediaSlots: [
           {
             title: 'Sơ Đồ Kiến Trúc',
             subtitle: 'Luồng hệ thống & pipeline Spring Async + Gemini AI',
             imageSrc: '/diagrams/cosmate-ai-architecture.svg',
             imageAlt: 'Sơ đồ kiến trúc hệ thống AI ứng dụng CosMate gồm 3 vùng bảo mật, 9 thành phần và 12 luồng dữ liệu',
-          },
-          {
-            title: 'GIF Demo Tương Tác',
-            subtitle: 'Chấm điểm dáng AI & tìm kiếm vector',
           },
         ],
       },
@@ -325,50 +329,45 @@ export const vi: PortfolioDictionary = {
         ],
         repoUrl: 'https://github.com/khackhoan123/cinema-management-system',
         repoLabel: 'Xem Repository',
-        archivedNote: 'Live VPS đã lưu trữ sau đánh giá',
       },
     ],
     enterpriseItems: [
       {
         id: 'pickcourt',
-        code: 'CASE STUDY 01',
+        code: 'DỰ ÁN THỰC TẾ 01',
         ndaBadge: 'Doanh Nghiệp · NDA',
         domainBadge: 'Đặt Sân Thể Thao',
         title: 'PickCourt Platform — Nền Tảng Đặt Sân & Vận Hành Đa Chi Nhánh',
-        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub PR Reviews', 'Taiga'],
+        tags: ['.NET 8', 'ABP Framework', 'xUnit', 'GitHub (Review PR)', 'Taiga'],
         problemLabel: 'Bài Toán Nghiệp Vụ',
         problem:
           'Cần hệ thống đặt sân đa chi nhánh xử lý xung đột lịch, giá và hủy lịch không lỗi hồi quy.',
         roleLabel: 'Vai Trò Của Tôi',
-        role: 'Phát triển tính năng production cùng 500+ automated tests và review PR / Taiga hằng ngày.',
+        role: 'Phát triển tính năng vận hành thực tế cùng 500+ bài test tự động và review PR / Taiga hằng ngày.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
-          'Triển khai .NET 8 & ABP DDD services, validation frontend và bộ test tự động xung đột lịch.',
+          'Triển khai dịch vụ .NET 8 & ABP DDD, xác thực giao diện và bộ test tự động xung đột lịch.',
         impactLabel: 'Kết Quả Đo Lường',
         impact:
-          '500+ automated tests (xUnit & UI validation) phát hiện sớm edge cases và ổn định phát hành.',
+          '500+ bài test tự động (xUnit & kiểm thử giao diện) phát hiện sớm các tình huống biên và ổn định phát hành.',
         metrics: [
-          { value: '500+', label: 'Automated Tests' },
+          { value: '500+', label: 'Bài Test Tự Động' },
           { value: 'PR + Taiga', label: 'Quy trình QA hằng ngày' },
           { value: 'NDA', label: 'Dự án Doanh nghiệp' },
         ],
-        diagramSlot: {
-          title: 'Sơ Đồ Kiến Trúc Draw.io (Đã ẩn thông tin nhạy cảm)',
-          subtitle: 'PickCourt Platform DDD bounded contexts & luồng đặt sân (NDA-safe)',
-        },
       },
       {
         id: 'freshlink-wms',
-        code: 'CASE STUDY 02',
+        code: 'DỰ ÁN THỰC TẾ 02',
         ndaBadge: 'Doanh Nghiệp · NDA',
         domainBadge: 'Kho Lạnh & Mini-WMS',
         title: 'FreshLink Mini-WMS — Quản Lý Tồn Kho & Điều Phối Đơn Hàng',
-        tags: ['Team Lead & BA', '.NET 8', 'ABP Framework', 'System Workflows', 'Acceptance Criteria'],
+        tags: ['Team Lead & BA', '.NET 8', 'ABP Framework', 'Luồng Nghiệp Vụ', 'Tiêu Chí Nghiệm Thu'],
         problemLabel: 'Bài Toán Nghiệp Vụ',
         problem:
           'Quy trình kho thiếu luồng nhập/xuất chuẩn hóa và kịch bản kiểm thử rõ ràng.',
         roleLabel: 'Vai Trò Của Tôi',
-        role: 'Team Leader & BA chuyển hóa nghiệp vụ thành workflows, test scenarios và acceptance criteria.',
+        role: 'Team Leader & BA chuyển hóa nghiệp vụ thành luồng quy trình, kịch bản kiểm thử và tiêu chí nghiệm thu.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
           'Thiết kế ERD và luồng nghiệp vụ ABP cho biến động tồn kho theo lô và phân quyền.',
@@ -377,13 +376,9 @@ export const vi: PortfolioDictionary = {
           'Đồng bộ team 5 thành viên ngay từ đầu, loại bỏ sai lệch nghiệp vụ và việc làm lại.',
         metrics: [
           { value: '5 Thành Viên', label: 'Team Dẫn Dắt' },
-          { value: 'BA + QA', label: 'Workflows & Criteria' },
+          { value: 'BA + QA', label: 'Luồng & Tiêu Chí' },
           { value: 'NDA', label: 'Dự án Doanh nghiệp' },
         ],
-        diagramSlot: {
-          title: 'Sơ Đồ Kiến Trúc Draw.io (Đã ẩn thông tin nhạy cảm)',
-          subtitle: 'FreshLink Mini-WMS ERD & luồng trạng thái kho (NDA-safe)',
-        },
       },
     ],
   },
@@ -393,19 +388,18 @@ export const vi: PortfolioDictionary = {
     subtitle: 'Thực tập doanh nghiệp, kiểm thử tự động, dẫn dắt đội ngũ và nền tảng học thuật.',
     milestones: [
       {
-        period: '09/2026 – Hiện tại',
-        title: 'Software Engineering Intern',
+        period: '09/2026 – 12/2026',
+        title: 'Thực tập sinh Kỹ thuật Phần mềm',
         organization: 'LAZTAR (PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Phát triển PickCourt với 500+ xUnit/UI tests, review PR qua Taiga và dẫn dắt team 5 người FreshLink Mini-WMS với vai trò BA.',
-        current: true,
+          'Vận hành theo quy trình Agile Scrum: phát triển PickCourt với 500+ bài test xUnit/giao diện, review PR qua Taiga và dẫn dắt team 5 người FreshLink Mini-WMS với vai trò BA.',
       },
       {
         period: '12/2024 – 04/2025 & 01/2026 – 07/2026',
-        title: 'Software Engineering Trainee / Intern',
+        title: 'Học viên / Thực tập sinh Kỹ thuật Phần mềm',
         organization: 'FPT Software Academy',
         description:
-          'Xây dựng giao diện React/TypeScript và API Spring Boot / ASP.NET Core với đầy đủ trạng thái loading, validation và xử lý lỗi.',
+          'Vận hành theo Agile Scrum: xây dựng giao diện React/TypeScript và API Spring Boot / ASP.NET Core với đầy đủ trạng thái tải, xác thực dữ liệu và xử lý lỗi.',
       },
       {
         period: '2022 – 2026',
@@ -423,23 +417,23 @@ export const vi: PortfolioDictionary = {
       items: [
         {
           name: 'Tiếng Anh (English)',
-          badge: 'Professional Working Proficiency',
+          badge: 'Thành thạo trong môi trường làm việc',
           description: 'Viết tài liệu kỹ thuật rõ ràng, đọc hiểu RFC/API và review PR.',
         },
         {
           name: 'Tiếng Hàn (Korean)',
-          badge: 'TOPIK Level 3 (Intermediate)',
+          badge: 'TOPIK cấp 3 (Trung cấp)',
           description: 'Giao tiếp trung cấp, đọc hiểu tài liệu SRS và nền tảng Korean BrSE.',
         },
       ],
       readyBanner:
-        'Sẵn sàng cho vị trí Full-Stack & Frontend tại TP.HCM (UTC+7) & Remote.',
+        'Sẵn sàng cho vị trí Full-Stack, Applied AI & Game (Unity) tại TP.HCM (UTC+7) & từ xa.',
     },
   },
   footer: {
     eyebrow: 'Liên hệ',
     title: 'Kết Nối & Trao Đổi',
-    subtitle: 'Sẵn sàng trao đổi về cơ hội Frontend và Full-Stack Software Engineer.',
+    subtitle: 'Sẵn sàng trao đổi về cơ hội Full-Stack, Applied AI & Game Engineering.',
     copyEmailBtn: 'takhackhoan@gmail.com',
     sendEmailBtn: 'Gửi Email',
     emailLabel: 'EMAIL',
@@ -450,9 +444,9 @@ export const vi: PortfolioDictionary = {
     phoneCopiedHint: 'Đã sao chép số',
     locationLabel: 'KHU VỰC LÀM VIỆC',
     locationValue: 'TP. Hồ Chí Minh, Việt Nam (UTC+7)',
-    locationSub: 'On-site, Hybrid & Remote',
+    locationSub: 'Trực tiếp, kết hợp hoặc từ xa',
     githubLabel: 'GITHUB',
-    githubSub: 'Repositories & Mã nguồn',
+    githubSub: 'Kho mã nguồn',
     copyright: '© 2026 Tạ Khắc Khoan. Xây dựng với Next.js, TypeScript và Tailwind CSS.',
     backToTop: 'Về đầu trang',
   },
@@ -476,6 +470,7 @@ export const vi: PortfolioDictionary = {
       filterPublic: 'Dự Án Công Khai (FSoft)',
       filterEnterprise: 'Dự Án Doanh Nghiệp (NDA)',
       toggleLanguage: 'Đổi Ngôn Ngữ',
+      toggleTheme: 'Đổi Giao Diện Sáng / Tối',
       copyEmail: 'Sao Chép Email',
     },
   },

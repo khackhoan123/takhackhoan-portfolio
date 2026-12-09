@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="neonsling-arch-title neonsling-arch-desc">
+  <title id="neonsling-arch-title">Neon Sling Unity 6 Architecture and Core Loop</title>
+  <desc id="neonsling-arch-desc">Three-assembly architecture for Neon Sling showing Game.Core pure C# 3-state FSM and meta economy decoupled from Game.Runtime Unity 6 mobile 9:16 input, Box2D flight physics, prewarmed zero-GC ObjectPool, and Ads/Analytics services, verified by Game.Editor AI tools and NUnit pre-build checks.</desc>
+
+  <defs>
+    <marker id="ns-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+    </marker>
+    <marker id="ns-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#fb923c"/>
+    </marker>
+    <marker id="ns-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Canvas Background (Slate-Navy Editorial Paper) -->
+  <rect width="1280" height="720" fill="#0f172a"/>
+
+  <!-- 2. Header -->
+  <text x="24" y="34" fill="#fb923c" font-size="9" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.18em">NEON SLING · UNITY 6 ARCHITECTURE &amp; CORE LOOP</text>
+  <text x="24" y="60" fill="#f8fafc" font-size="20" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" letter-spacing="-0.02em">1-Way C# Assemblies, Zero-GC Mobile 9:16 Flight &amp; AI-Verified Pipeline</text>
+  <text x="1256" y="60" fill="#94a3b8" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="0.08em">8 NODES · 10 FLOWS · 3 ASSEMBLIES</text>
+
+  <!-- 3. Flat Assembly Zones -->
+  <!-- Zone 1: Game.Core -->
+  <rect x="24" y="84" width="308" height="444" rx="8" fill="rgba(248,250,252,0.025)" stroke="rgba(251,146,60,0.28)" stroke-width="0.9"/>
+  <rect x="40" y="88" width="212" height="14" rx="2" fill="#0f172a"/>
+  <text x="146" y="98" fill="#fb923c" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.12em">GAME.CORE · PURE C# (NO ENGINE)</text>
+
+  <!-- Zone 2: Game.Runtime -->
+  <rect x="412" y="84" width="476" height="444" rx="8" fill="rgba(248,250,252,0.025)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+  <rect x="428" y="88" width="208" height="14" rx="2" fill="#0f172a"/>
+  <text x="532" y="98" fill="#94a3b8" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.12em">GAME.RUNTIME · UNITY 6 &amp; ZERO-GC</text>
+
+  <!-- Zone 3: Game.Editor -->
+  <rect x="968" y="84" width="288" height="444" rx="8" fill="rgba(248,250,252,0.025)" stroke="rgba(56,189,248,0.28)" stroke-width="0.9" stroke-dasharray="5,4"/>
+  <rect x="984" y="88" width="188" height="14" rx="2" fill="#0f172a"/>
+  <text x="1078" y="98" fill="#38bdf8" font-size="7.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.12em">GAME.EDITOR · AI &amp; QA GATE</text>
+
+  <!-- 4. Orthogonal Connectors & Masked Labels -->
+  <!-- Flow 1: 9:16 Input & UI -> 3-State FSM (Headline) -->
+  <line x1="432" y1="172" x2="314" y2="172" stroke="#fb923c" stroke-width="1.4" marker-end="url(#ns-arrow-accent)"/>
+  <rect x="330" y="150" width="84" height="14" rx="2" fill="#0f172a"/>
+  <text x="372" y="160" fill="#fb923c" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">AIM &amp; LAUNCH</text>
+
+  <!-- Flow 2: 3-State FSM -> 9:16 Input & UI (Async Event) -->
+  <line x1="312" y1="204" x2="430" y2="204" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#ns-arrow)"/>
+  <rect x="330" y="212" width="84" height="14" rx="2" fill="#0f172a"/>
+  <text x="372" y="222" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">STATE EVENTS</text>
+
+  <!-- Flow 3: 3-State FSM -> Meta & Economy Core (Headline) -->
+  <line x1="178" y1="236" x2="178" y2="342" stroke="#fb923c" stroke-width="1.4" marker-end="url(#ns-arrow-accent)"/>
+  <rect x="186" y="282" width="80" height="14" rx="2" fill="#0f172a"/>
+  <text x="226" y="292" fill="#fb923c" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RUN REWARDS</text>
+
+  <!-- Flow 4: Meta & Economy Core -> Ads & Analytics SDK (SDK) -->
+  <line x1="312" y1="376" x2="430" y2="376" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#ns-arrow-link)"/>
+  <rect x="330" y="354" width="84" height="14" rx="2" fill="#0f172a"/>
+  <text x="372" y="364" fill="#38bdf8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ADS / EVENTS</text>
+
+  <!-- Flow 5: Ads & Analytics SDK -> Meta & Economy Core (Callback) -->
+  <line x1="432" y1="408" x2="314" y2="408" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#ns-arrow-link)"/>
+  <rect x="332" y="416" width="80" height="14" rx="2" fill="#0f172a"/>
+  <text x="372" y="426" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">X2 / UNLOCK</text>
+
+  <!-- Flow 6: 9:16 Input & UI -> Box2D Flight Physics (Headline) -->
+  <line x1="616" y1="188" x2="682" y2="188" stroke="#fb923c" stroke-width="1.4" marker-end="url(#ns-arrow-accent)"/>
+  <rect x="622" y="166" width="56" height="14" rx="2" fill="#0f172a"/>
+  <text x="650" y="176" fill="#fb923c" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">IMPULSE</text>
+
+  <!-- Flow 7: Box2D Flight Physics -> Zero-GC ObjectPool<T> -->
+  <line x1="776" y1="236" x2="776" y2="342" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ns-arrow)"/>
+  <rect x="678" y="282" width="90" height="14" rx="2" fill="#0f172a"/>
+  <text x="723" y="292" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">SPAWN / REUSE</text>
+
+  <!-- Flow 8: AI Rules & Editor Tools -> Box2D Flight Physics (Editor Patch) -->
+  <line x1="988" y1="188" x2="870" y2="188" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#ns-arrow)"/>
+  <rect x="886" y="166" width="84" height="14" rx="2" fill="#0f172a"/>
+  <text x="928" y="176" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PATCH SCENES</text>
+
+  <!-- Flow 9: AI Rules & Editor Tools -> NUnit & Build Validator -->
+  <line x1="1112" y1="236" x2="1112" y2="342" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#ns-arrow-link)"/>
+  <rect x="1120" y="282" width="76" height="14" rx="2" fill="#0f172a"/>
+  <text x="1158" y="292" fill="#38bdf8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RUN CHECKS</text>
+
+  <!-- Flow 10: NUnit & Build Validator -> Zero-GC ObjectPool<T> -->
+  <line x1="988" y1="392" x2="870" y2="392" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#ns-arrow-link)"/>
+  <rect x="886" y="370" width="84" height="14" rx="2" fill="#0f172a"/>
+  <text x="928" y="380" fill="#38bdf8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">VERIFY BUILD</text>
+
+  <!-- 5. Component Nodes -->
+  <!-- Node 1: 3-State Gameplay FSM (FOCAL) -->
+  <rect x="44" y="140" width="268" height="96" rx="6" fill="#0f172a"/>
+  <rect x="44" y="140" width="268" height="96" rx="6" fill="rgba(251,146,60,0.10)" stroke="#fb923c" stroke-width="1.4"/>
+  <rect x="52" y="148" width="76" height="12" rx="2" fill="rgba(251,146,60,0.16)" stroke="rgba(251,146,60,0.55)" stroke-width="0.8"/>
+  <text x="90" y="157" fill="#fb923c" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">FOCAL · FSM</text>
+  <text x="178" y="184" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">3-State Gameplay FSM</text>
+  <text x="178" y="202" fill="#e2e8f0" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Aiming → Flying → ResultUpgrade</text>
+  <text x="178" y="218" fill="#fb923c" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Pure C# · Zero UnityEngine Refs</text>
+
+  <!-- Node 2: Meta & Economy Core -->
+  <rect x="44" y="344" width="268" height="96" rx="6" fill="#0f172a"/>
+  <rect x="44" y="344" width="268" height="96" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.32)" stroke-width="1"/>
+  <rect x="52" y="352" width="44" height="12" rx="2" fill="transparent" stroke="rgba(148,163,184,0.35)" stroke-width="0.8"/>
+  <text x="74" y="361" fill="#cbd5e1" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">META</text>
+  <text x="178" y="388" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">Meta &amp; Economy Core</text>
+  <text x="178" y="406" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">4 Tracks: Power · Bounce · Boost · Income</text>
+  <text x="178" y="422" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">8-Skin Shop · ScriptableObject Data</text>
+
+  <!-- Node 3: 9:16 Input & UI -->
+  <rect x="432" y="140" width="184" height="96" rx="6" fill="#0f172a"/>
+  <rect x="432" y="140" width="184" height="96" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.32)" stroke-width="1"/>
+  <rect x="440" y="148" width="44" height="12" rx="2" fill="transparent" stroke="rgba(148,163,184,0.35)" stroke-width="0.8"/>
+  <text x="462" y="157" fill="#cbd5e1" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">INPUT</text>
+  <text x="524" y="184" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">9:16 Input &amp; UI</text>
+  <text x="524" y="202" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">SafeAreaFitter · HUD</text>
+  <text x="524" y="218" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Drag-Release Aim</text>
+
+  <!-- Node 4: Ads & Analytics SDK -->
+  <rect x="432" y="344" width="184" height="96" rx="6" fill="#0f172a"/>
+  <rect x="432" y="344" width="184" height="96" rx="6" fill="#1e293b" stroke="rgba(56,189,248,0.40)" stroke-width="1"/>
+  <rect x="440" y="352" width="36" height="12" rx="2" fill="transparent" stroke="rgba(56,189,248,0.45)" stroke-width="0.8"/>
+  <text x="458" y="361" fill="#38bdf8" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">SDK</text>
+  <text x="524" y="388" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">Ads &amp; Analytics</text>
+  <text x="524" y="406" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">IAdsService · IAnalytics</text>
+  <text x="524" y="422" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">x2 Coins · Ad Skins</text>
+
+  <!-- Node 5: Box2D Flight Physics -->
+  <rect x="684" y="140" width="184" height="96" rx="6" fill="#0f172a"/>
+  <rect x="684" y="140" width="184" height="96" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.32)" stroke-width="1"/>
+  <rect x="692" y="148" width="52" height="12" rx="2" fill="transparent" stroke="rgba(148,163,184,0.35)" stroke-width="0.8"/>
+  <text x="718" y="157" fill="#cbd5e1" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">PHYSICS</text>
+  <text x="776" y="184" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">Box2D Flight</text>
+  <text x="776" y="202" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Ground Settle · URP 2D</text>
+  <text x="776" y="218" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Skin Trails · Proc SFX</text>
+
+  <!-- Node 6: Zero-GC ObjectPool<T> -->
+  <rect x="684" y="344" width="184" height="96" rx="6" fill="#0f172a"/>
+  <rect x="684" y="344" width="184" height="96" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.32)" stroke-width="1"/>
+  <rect x="692" y="352" width="52" height="12" rx="2" fill="transparent" stroke="rgba(148,163,184,0.35)" stroke-width="0.8"/>
+  <text x="718" y="361" fill="#cbd5e1" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">ZERO-GC</text>
+  <text x="776" y="388" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">ObjectPool&lt;T&gt;</text>
+  <text x="776" y="406" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Prewarmed Runtime Pool</text>
+  <text x="776" y="422" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Obstacles &amp; Pickups</text>
+
+  <!-- Node 7: AI Rules & Editor Tools -->
+  <rect x="988" y="140" width="248" height="96" rx="6" fill="#0f172a"/>
+  <rect x="988" y="140" width="248" height="96" rx="6" fill="#1e293b" stroke="rgba(56,189,248,0.40)" stroke-width="1"/>
+  <rect x="996" y="148" width="56" height="12" rx="2" fill="transparent" stroke="rgba(56,189,248,0.45)" stroke-width="0.8"/>
+  <text x="1024" y="157" fill="#38bdf8" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">AI TOOLS</text>
+  <text x="1112" y="184" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">AI Rules &amp; Editor Tools</text>
+  <text x="1112" y="202" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">AGENTS.md · CODEMAP.md</text>
+  <text x="1112" y="218" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">ScenePatcher · UI/Asset Gen</text>
+
+  <!-- Node 8: NUnit & Pre-Build Validator -->
+  <rect x="988" y="344" width="248" height="96" rx="6" fill="#0f172a"/>
+  <rect x="988" y="344" width="248" height="96" rx="6" fill="#1e293b" stroke="rgba(56,189,248,0.40)" stroke-width="1"/>
+  <rect x="996" y="352" width="56" height="12" rx="2" fill="transparent" stroke="rgba(56,189,248,0.45)" stroke-width="0.8"/>
+  <text x="1024" y="361" fill="#38bdf8" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">QA GATE</text>
+  <text x="1112" y="388" fill="#f8fafc" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">NUnit &amp; Build Validator</text>
+  <text x="1112" y="406" fill="#cbd5e1" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">EditMode &amp; PlayMode Tests</text>
+  <text x="1112" y="422" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Automated WebGL Pre-Build</text>
+
+  <!-- 6. Editorial Callout Strip -->
+  <rect x="24" y="552" width="604" height="92" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+  <rect x="24" y="552" width="3" height="92" rx="1.5" fill="#fb923c"/>
+  <text x="44" y="576" fill="#fb923c" font-size="8.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.14em">01 · STRICT 1-WAY ASSEMBLIES</text>
+  <text x="44" y="600" fill="#f1f5f9" font-size="11.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Game.Core compiles with noEngineReferences: true, isolating FSM &amp; economy</text>
+  <text x="44" y="620" fill="#94a3b8" font-size="11" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">from Unity Runtime so NUnit EditMode tests verify logic in milliseconds.</text>
+
+  <rect x="652" y="552" width="604" height="92" rx="6" fill="#1e293b" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+  <rect x="652" y="552" width="3" height="92" rx="1.5" fill="#38bdf8"/>
+  <text x="672" y="576" fill="#38bdf8" font-size="8.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.14em">02 · ZERO-GC MOBILE 9:16 WEBGL</text>
+  <text x="672" y="600" fill="#f1f5f9" font-size="11.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Prewarmed UnityEngine.Pool.ObjectPool&lt;T&gt; eliminates runtime allocations,</text>
+  <text x="672" y="620" fill="#94a3b8" font-size="11" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">paired with custom Ground Settle physics &amp; procedural SFX for 60 FPS WebGL.</text>
+
+  <!-- 7. Legend Strip -->
+  <line x1="24" y1="664" x2="1256" y2="664" stroke="rgba(148,163,184,0.18)" stroke-width="0.9"/>
+  <text x="24" y="692" fill="#94a3b8" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+
+  <line x1="104" y1="688" x2="140" y2="688" stroke="#fb923c" stroke-width="1.4" marker-end="url(#ns-arrow-accent)"/>
+  <text x="150" y="692" fill="#e2e8f0" font-size="9.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Core Gameplay Loop</text>
+
+  <line x1="308" y1="688" x2="344" y2="688" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ns-arrow)"/>
+  <text x="354" y="692" fill="#e2e8f0" font-size="9.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Runtime / Pool Flow</text>
+
+  <line x1="504" y1="688" x2="540" y2="688" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#ns-arrow-link)"/>
+  <text x="550" y="692" fill="#e2e8f0" font-size="9.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">SDK / QA Pipeline</text>
+
+  <line x1="688" y1="688" x2="724" y2="688" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#ns-arrow)"/>
+  <text x="734" y="692" fill="#e2e8f0" font-size="9.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Events / Editor Automation</text>
+
+  <rect x="920" y="680" width="16" height="16" rx="3" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="1.2"/>
+  <text x="946" y="692" fill="#e2e8f0" font-size="9.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">Focal Pure C# FSM</text>
+</svg>

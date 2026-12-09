@@ -14,6 +14,7 @@ export const en: PortfolioDictionary = {
     openMenuLabel: 'Open navigation menu',
     closeMenuLabel: 'Close navigation menu',
     toggleLanguageAria: 'Switch language between English and Vietnamese',
+    toggleThemeAria: 'Toggle light and dark theme',
   },
   hero: {
     statusBadge: 'Ho Chi Minh City · Open to Full-Stack, Applied AI & Game Engineering',
@@ -119,12 +120,12 @@ export const en: PortfolioDictionary = {
     eyebrow: 'Selected Work',
     title: 'Featured Projects',
     subtitle:
-      'Public FPT Software-evaluated builds and private enterprise NDA case studies.',
+      'Unity 2D game prototypes, public Web/Applied AI systems, and private enterprise NDA case studies.',
     tabs: {
       all: 'All',
       game: 'Game / Unity',
-      public: 'Public · FSoft Evaluated',
-      enterprise: 'Enterprise · NDA',
+      public: 'Public',
+      enterprise: 'Enterprise (NDA)',
     },
     gameHeader: {
       badge: 'Game / Unity · Playable WebGL & Prototypes',
@@ -188,7 +189,14 @@ export const en: PortfolioDictionary = {
         playUrl: 'https://khackhoan123.itch.io/neonsling',
         playLabel: 'Play Prototype',
         repoUrl: 'https://github.com/khackhoan123/NeonSling',
-        repoLabel: 'View C# Code',
+        repoLabel: 'View Repository',
+        diagram: {
+          title: 'Architecture & Core Loop Diagram',
+          subtitle: '1-Way C# Assemblies, 3-State FSM, Zero-GC ObjectPool & QA Gate',
+          imageSrc: '/diagrams/neon-sling-architecture.svg',
+          imageAlt:
+            'Neon Sling Unity 6 Architecture and Core Loop diagram showing Game.Core pure C# FSM, Game.Runtime zero-GC loop, and Game.Editor AI QA pipeline',
+        },
       },
       {
         id: 'casual-rpg-prototype',
@@ -278,17 +286,12 @@ export const en: PortfolioDictionary = {
         ],
         repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'View Repository',
-        archivedNote: 'Live VPS archived after evaluation',
         mediaSlots: [
           {
             title: 'Architecture Diagram',
             subtitle: 'System flow & Spring Async + Gemini AI pipeline',
             imageSrc: '/diagrams/cosmate-ai-architecture.svg',
             imageAlt: 'CosMate Applied AI System Architecture diagram showing 3 trust zones, 9 components, and 12 data flows',
-          },
-          {
-            title: 'Interactive Demo GIF',
-            subtitle: 'AI pose scoring & vector search walkthrough',
           },
         ],
       },
@@ -326,7 +329,6 @@ export const en: PortfolioDictionary = {
         ],
         repoUrl: 'https://github.com/khackhoan123/cinema-management-system',
         repoLabel: 'View Repository',
-        archivedNote: 'Live VPS archived after evaluation',
       },
     ],
     enterpriseItems: [
@@ -353,10 +355,6 @@ export const en: PortfolioDictionary = {
           { value: 'PR + Taiga', label: 'Daily QA Workflow' },
           { value: 'NDA', label: 'Private Enterprise' },
         ],
-        diagramSlot: {
-          title: 'Sanitized Draw.io Architecture Diagram',
-          subtitle: 'PickCourt Platform DDD bounded contexts & booking flow (NDA-safe)',
-        },
       },
       {
         id: 'freshlink-wms',
@@ -381,10 +379,6 @@ export const en: PortfolioDictionary = {
           { value: 'BA + QA', label: 'Workflows & Criteria' },
           { value: 'NDA', label: 'Private Enterprise' },
         ],
-        diagramSlot: {
-          title: 'Sanitized Draw.io Architecture Diagram',
-          subtitle: 'FreshLink Mini-WMS ERD & warehouse state transitions (NDA-safe)',
-        },
       },
     ],
   },
@@ -394,19 +388,18 @@ export const en: PortfolioDictionary = {
     subtitle: 'Engineering internships, automated QA, team leadership, and degree background.',
     milestones: [
       {
-        period: 'Sep 2026 – Present',
+        period: '09/2026 – 12/2026',
         title: 'Software Engineering Intern',
         organization: 'LAZTAR (PickCourt Platform & FreshLink Mini-WMS)',
         description:
-          'Built PickCourt features with 500+ xUnit/UI tests, reviewed PRs in Taiga, and led a 5-member FreshLink Mini-WMS team as BA.',
-        current: true,
+          'Operated in Agile/Scrum sprints: built PickCourt features with 500+ xUnit/UI tests, reviewed PRs in Taiga, and led a 5-member FreshLink Mini-WMS team as BA.',
       },
       {
         period: 'Dec 2024 – Apr 2025 & Jan 2026 – Jul 2026',
         title: 'Software Engineering Trainee / Intern',
         organization: 'FPT Software Academy',
         description:
-          'Built responsive React/TypeScript UIs and Spring Boot / ASP.NET Core APIs with consistent loading, validation, and error states.',
+          'Delivered responsive React/TypeScript UIs and Spring Boot / ASP.NET Core APIs under Agile/Scrum workflows with consistent loading, validation, and error states.',
       },
       {
         period: '2022 – 2026',
@@ -434,14 +427,14 @@ export const en: PortfolioDictionary = {
         },
       ],
       readyBanner:
-        'Open to Full-Stack & Frontend roles in Ho Chi Minh City (UTC+7) & Remote.',
+        'Open to Full-Stack, Applied AI & Game (Unity) roles in Ho Chi Minh City (UTC+7) & Remote.',
     },
   },
   footer: {
     eyebrow: 'Contact',
     title: 'Get in Touch',
     subtitle:
-      'Available for Frontend and Full-Stack Software Engineering roles.',
+      'Available for Full-Stack, Applied AI & Game Engineering roles.',
     copyEmailBtn: 'takhackhoan@gmail.com',
     sendEmailBtn: 'Send Email',
     emailLabel: 'EMAIL',
@@ -478,6 +471,7 @@ export const en: PortfolioDictionary = {
       filterPublic: 'Public Projects (FSoft)',
       filterEnterprise: 'Enterprise (NDA)',
       toggleLanguage: 'Switch Language',
+      toggleTheme: 'Toggle Light / Dark Theme',
       copyEmail: 'Copy Email',
     },
   },

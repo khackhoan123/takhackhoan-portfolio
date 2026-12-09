@@ -20,10 +20,10 @@ export default function Skills() {
   return (
     <section id="skills" tabIndex={-1} className="space-y-6 scroll-mt-24 outline-none">
       <div>
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-1.5">
           {t.skills.eyebrow}
         </p>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
           {t.skills.title}
         </h2>
       </div>
@@ -40,19 +40,23 @@ export default function Skills() {
           >
             <div className="space-y-2.5">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 group-hover:border-amber-400/35 group-hover:text-amber-300 flex items-center justify-center text-zinc-300 shrink-0 transition-colors duration-200">
+                <div className="w-8 h-8 rounded-lg bg-orange-50 dark:bg-slate-900/80 border border-orange-200/80 dark:border-slate-700 group-hover:border-orange-400 dark:group-hover:border-orange-400/50 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0 transition-colors duration-200">
                   {SKILL_ICONS[cat.id]}
                 </div>
-                <h3 className="text-base font-semibold text-zinc-100">{cat.title}</h3>
+                <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                  {cat.title}
+                </h3>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{cat.description}</p>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {cat.description}
+              </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/80 dark:border-slate-700/70">
               {cat.tags.map((skill) => (
                 <span
                   key={skill}
-                  className="font-mono text-[11px] text-zinc-200 bg-zinc-900/90 border border-white/10 group-hover:border-white/15 rounded px-2 py-0.5 transition-colors"
+                  className="font-mono text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-700/80 rounded-md px-2 py-0.5 transition-colors"
                 >
                   {skill}
                 </span>

@@ -14,7 +14,7 @@ export default function PortfolioPage() {
     <PortfolioUIProvider>
       <div
         id="portfolio-page"
-        className="relative min-h-screen w-full text-zinc-100 font-sans selection:bg-amber-400/20 selection:text-amber-200"
+        className="relative min-h-screen w-full text-slate-900 dark:text-slate-100 font-sans selection:bg-orange-500/20 selection:text-orange-900 dark:selection:bg-orange-400/25 dark:selection:text-orange-100"
       >
         <CosmicBackground />
         <Navbar />

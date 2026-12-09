@@ -79,16 +79,16 @@ export default function DiagramLightbox({ diagram, onClose }: DiagramLightboxPro
     <dialog
       ref={dialogRef}
       aria-label={diagram?.title ?? 'Architecture Diagram'}
-      className="m-auto w-[min(96vw,1320px)] max-h-[92vh] rounded-xl bg-[#0b0b10] border border-white/15 p-0 text-zinc-100 shadow-2xl overflow-hidden backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(96vw,1320px)] max-h-[92vh] rounded-xl bg-slate-900 border border-slate-700/80 p-0 text-slate-100 shadow-2xl overflow-hidden backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm"
     >
       {diagram && (
         <div className="flex flex-col max-h-[92vh]">
-          <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b border-white/10 bg-[#0d0d14] shrink-0">
+          <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b border-slate-700/80 bg-slate-900 shrink-0">
             <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-semibold text-zinc-100 truncate">
+              <h3 className="text-sm sm:text-base font-semibold text-slate-50 truncate">
                 {diagram.title}
               </h3>
-              <p className="font-mono text-[11px] text-zinc-400 truncate">{diagram.subtitle}</p>
+              <p className="font-mono text-[11px] text-slate-400 truncate">{diagram.subtitle}</p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -97,7 +97,7 @@ export default function DiagramLightbox({ diagram, onClose }: DiagramLightboxPro
                 onClick={() => setZoomed((prev) => !prev)}
                 aria-pressed={zoomed}
                 aria-label={zoomed ? 'Fit diagram to viewport' : 'Zoom diagram to 100%'}
-                className="inline-flex items-center gap-1.5 px-2.5 min-h-[36px] rounded-lg bg-zinc-900 border border-white/10 hover:border-white/25 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-zinc-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center gap-1.5 px-2.5 min-h-[36px] rounded-lg bg-slate-800 border border-slate-700 hover:border-orange-400/60 hover:bg-slate-700 text-xs font-mono text-slate-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
               >
                 {zoomed ? (
                   <>
@@ -117,14 +117,14 @@ export default function DiagramLightbox({ diagram, onClose }: DiagramLightboxPro
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close diagram"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 hover:border-white/25 hover:bg-zinc-800 text-zinc-300 hover:text-zinc-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 hover:border-orange-400/60 hover:bg-slate-700 text-slate-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <div className="overflow-auto bg-[#0b0b10] p-3 sm:p-5">
+          <div className="overflow-auto bg-[#0f172a] p-3 sm:p-5">
             <div className={zoomed ? 'min-w-[1280px]' : 'w-full min-w-[680px] sm:min-w-0'}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -132,7 +132,7 @@ export default function DiagramLightbox({ diagram, onClose }: DiagramLightboxPro
                 alt={diagram.alt}
                 width={1280}
                 height={752}
-                className={`block h-auto rounded-lg border border-white/10 ${
+                className={`block h-auto rounded-lg border border-slate-700/70 ${
                   zoomed ? 'w-[1280px] max-w-none' : 'w-full'
                 }`}
               />

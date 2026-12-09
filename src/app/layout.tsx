@@ -61,9 +61,17 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark antialiased selection:bg-white/20 selection:text-zinc-100 ${fontBody.variable}`}
+      className={`antialiased selection:bg-orange-500/20 selection:text-orange-900 dark:selection:bg-orange-400/25 dark:selection:text-orange-100 ${fontBody.variable}`}
     >
-      <body className="min-h-screen bg-[#06060A] text-zinc-100 font-sans">
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');var isDark=t==='dark';document.documentElement.classList.toggle('dark',isDark);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=isDark?'dark':'light';}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

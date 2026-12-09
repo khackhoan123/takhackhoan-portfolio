@@ -15,11 +15,11 @@ const EMAIL_ADDRESS = 'takhackhoan@gmail.com';
 
 const VARIANT_STYLES: Record<NonNullable<CopyEmailButtonProps['variant']>, string> = {
   primary:
-    'rounded-lg px-4 py-2.5 min-h-[44px] bg-zinc-100 text-zinc-950 font-medium text-sm hover:bg-white active:scale-[0.99] transition-colors',
+    'rounded-lg px-4 py-2.5 min-h-[44px] bg-gradient-to-r from-orange-600 to-amber-500 text-white font-semibold text-sm shadow-sm shadow-orange-500/25 hover:from-orange-500 hover:to-amber-400 active:scale-[0.99] transition-all',
   secondary:
-    'rounded-lg px-4 py-2.5 min-h-[44px] bg-zinc-900/80 border border-white/10 text-zinc-100 font-medium text-sm hover:bg-zinc-800 hover:border-white/25 transition-colors',
+    'rounded-lg px-4 py-2.5 min-h-[44px] bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-medium text-sm hover:border-orange-500/40 dark:hover:border-orange-400/40 transition-colors',
   compact:
-    'rounded-lg px-3 py-1.5 min-h-[36px] bg-zinc-100 text-zinc-950 font-medium text-xs hover:bg-white active:scale-[0.99] transition-colors',
+    'rounded-lg px-3.5 py-1.5 min-h-[36px] bg-gradient-to-r from-orange-600 to-amber-500 text-white font-semibold text-xs shadow-sm shadow-orange-500/20 hover:from-orange-500 hover:to-amber-400 active:scale-[0.99] transition-all',
 };
 
 export default function CopyEmailButton({
@@ -64,7 +64,7 @@ export default function CopyEmailButton({
         type="button"
         onClick={handleCopy}
         aria-label={`Copy email address ${EMAIL_ADDRESS}`}
-        className={`inline-flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] ${VARIANT_STYLES[variant]} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 ${VARIANT_STYLES[variant]} ${className}`}
       >
         {status === 'copied' ? (
           <>
