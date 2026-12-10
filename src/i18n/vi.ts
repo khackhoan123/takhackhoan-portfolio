@@ -19,7 +19,7 @@ export const vi: PortfolioDictionary = {
   hero: {
     statusBadge: 'TP.HCM · Mở cơ hội Kỹ sư Phần mềm (Full-Stack, Applied AI & Game)',
     name: 'Tạ Khắc Khoan',
-    role: 'Kỹ Sư Phần Mềm Full-Stack',
+    role: 'Kỹ Sư Phần Mềm Full-Stack & Applied AI',
     summary:
       'Kỹ sư phần mềm tập trung vào giao diện web mượt, hệ thống full-stack ổn định và các luồng Applied AI thực tế. Có kinh nghiệm với React, TypeScript, .NET/Spring Boot, RAG/Hybrid Search và kiểm thử tự động.',
     copyEmailBtn: 'takhackhoan@gmail.com',
@@ -27,9 +27,9 @@ export const vi: PortfolioDictionary = {
     copyFailed: 'Lỗi sao chép',
     githubBtn: 'GitHub',
     profileName: 'Tạ Khắc Khoan',
-    profileRole: 'Kỹ Sư Phần Mềm Full-Stack',
+    profileRole: 'Kỹ Sư Phần Mềm Full-Stack & Applied AI',
     location: 'TP. Hồ Chí Minh, Việt Nam (UTC+7)',
-    avatarAlt: 'Chân dung Tạ Khắc Khoan, Kỹ sư Phần mềm Full-Stack',
+    avatarAlt: 'Chân dung Tạ Khắc Khoan, Kỹ sư Phần mềm Full-Stack & Applied AI',
   },
   skills: {
     eyebrow: 'Công nghệ sử dụng',
@@ -249,41 +249,44 @@ export const vi: PortfolioDictionary = {
           'Hybrid Search',
           'RAG',
           'Evals',
+          'STOMP WebSocket',
+          'Spring Retry',
+          'SQL Server 2022',
           'Docker',
         ],
         description:
-          'Nền tảng thuê trang phục với 80+ RESTful APIs, Hybrid Search, chấm điểm RAG có kiểm soát và Virtual Try-On.',
+          'Nền tảng thuê trang phục đa vai trò với 248 RESTful APIs (47 Controllers, 52 Entities), Hybrid Search, RAG có kiểm soát và kiểm chứng 27/27 AI Evals.',
         highlights: [
           {
-            title: 'Async AI & Model Routing:',
+            title: 'Multi-Tier AI Routing & Resilience:',
             detail:
-              'Tách luồng @Async với retry, phục hồi theo lịch và định tuyến Moderation/VLM giúp giảm độ trễ và chi phí token.',
+              'Tách luồng @Async indexing, định tuyến AiModelRouter (Gemini 3.8 Flash suy luận / 3.5 Flash Lite tốc độ cao), @Retryable (3x exponential backoff), @Recover dự phòng và SQL fallbackSearch tất định.',
           },
           {
-            title: 'Cross-Domain Hybrid Search:',
+            title: 'Cross-Domain Dual-Vector Hybrid Search:',
             detail:
-              'Tìm kiếm Dual-Vector trên RAM (Cosine Similarity 0.7 ảnh / 0.3 text), tiền xử lý VLM và lọc từ khóa khớp ảnh anime 2D sang trang phục thật.',
+              'Tìm kiếm Cosine Similarity trên RAM theo tỷ lệ 70% ảnh / 30% text (ngưỡng > 0.5, giới hạn top-30) kết hợp trích xuất đặc trưng VLM khớp ảnh anime 2D với trang phục thật.',
           },
           {
-            title: 'Controlled RAG & HITL:',
+            title: 'Code-Enforced 50/50 Controlled RAG & HITL:',
             detail:
-              'Chấm điểm cosplay cấu hình bởi Admin kết hợp RAG cộng đồng (giới hạn trọng số 50/50) và duyệt Human-in-the-loop chống Data Poisoning và Rule Drift.',
+              'Tổng hợp quy tắc hàng tuần qua @Scheduled ghi vào PENDING_DYNAMIC_POSE_RULES chờ Admin duyệt approve/reject chống Data Poisoning, kèm khóa trần điểm 50/50 bằng Java (clampedWcs + clampedCommunity).',
           },
           {
-            title: 'AI Defense in Depth:',
+            title: 'AI Defense in Depth & Atomic Billing:',
             detail:
-              'Phòng thủ Prompt Injection dạng text/ảnh bằng cách ly input, ép Structured Outputs (JSON Schema) và xác thực miền RAG.',
+              'Cách ly input người dùng bằng thẻ XML <untrusted_user_data> (PromptGuardrailUtil), ép đầu ra cấu trúc qua Gemini responseSchema và trừ token bằng câu lệnh SQL UPDATE nguyên tử chống race condition (deductTokensSafe).',
           },
           {
-            title: 'Virtual Try-On & Evals:',
+            title: 'Quantitative Verification:',
             detail:
-              'Triển khai thử đồ ảo (VTO), quiz tìm nhân vật theo khoảng cách Euclidean và bộ dữ liệu Evals định lượng độ chính xác tìm kiếm và prompt drift.',
+              '26 bài test JUnit 5 offline (đạt 100%) kết hợp bộ 27 ca kiểm thử AI Evals thực tế (evals/eval_report.md) đạt 10/10 chặn Prompt Injection EN/VI, 8/8 tuân thủ JSON Schema và 9/9 độ chính xác Moderation.',
           },
         ],
         metrics: [
-          { value: '80+ APIs', label: 'RESTful Endpoints' },
-          { value: '3 Vai Trò', label: 'Phân quyền RBAC' },
-          { value: 'Đạt', label: 'Đánh giá Fresher' },
+          { value: '248 APIs', label: '47 Controllers · 52 Entities' },
+          { value: '27/27 Evals', label: '100% Injection, Schema & Mod' },
+          { value: '8 RBAC Roles', label: '26 JUnit Tests · Đạt FSoft' },
         ],
         repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'Xem Repository',
@@ -371,7 +374,7 @@ export const vi: PortfolioDictionary = {
         role: 'Team Leader & BA chuyển hóa nghiệp vụ thành luồng quy trình, kịch bản kiểm thử và tiêu chí nghiệm thu.',
         solutionLabel: 'Giải Pháp Kỹ Thuật',
         solution:
-          'Thiết kế ERD và luồng nghiệp vụ ABP cho biến động tồn kho theo lô và phân quyền.',
+          'Thiết kế ERD và kiến trúc ABP DDD cho bài toán theo dõi tồn kho theo lô (Lot/Batch Inventory Tracking) cùng quy trình phân quyền theo vai trò (Role-Based Workflows).',
         impactLabel: 'Kết Quả Đo Lường',
         impact:
           'Đồng bộ team 5 thành viên ngay từ đầu, loại bỏ sai lệch nghiệp vụ và việc làm lại.',

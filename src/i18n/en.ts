@@ -19,7 +19,7 @@ export const en: PortfolioDictionary = {
   hero: {
     statusBadge: 'Ho Chi Minh City · Open to Full-Stack, Applied AI & Game Engineering',
     name: 'Ta Khac Khoan',
-    role: 'Full-Stack Software Engineer',
+    role: 'Full-Stack Software & Applied AI Engineer',
     summary:
       'Software Engineer focused on fast web interfaces, reliable full-stack systems, and production Applied AI pipelines. Experienced with React, TypeScript, .NET/Spring Boot, RAG/Hybrid Search, and automated testing.',
     copyEmailBtn: 'takhackhoan@gmail.com',
@@ -27,9 +27,9 @@ export const en: PortfolioDictionary = {
     copyFailed: 'Copy failed',
     githubBtn: 'GitHub',
     profileName: 'Ta Khac Khoan',
-    profileRole: 'Full-Stack Software Engineer',
+    profileRole: 'Full-Stack Software & Applied AI Engineer',
     location: 'Ho Chi Minh City, Vietnam (UTC+7)',
-    avatarAlt: 'Portrait of Ta Khac Khoan, Full-Stack Software Engineer',
+    avatarAlt: 'Portrait of Ta Khac Khoan, Full-Stack Software & Applied AI Engineer',
   },
   skills: {
     eyebrow: 'Tech Stack',
@@ -249,41 +249,44 @@ export const en: PortfolioDictionary = {
           'Hybrid Search',
           'RAG',
           'Evals',
+          'STOMP WebSocket',
+          'Spring Retry',
+          'SQL Server 2022',
           'Docker',
         ],
         description:
-          'Multi-role rental platform with 80+ RESTful APIs, Hybrid Search, controlled RAG scoring, and Virtual Try-On.',
+          'Multi-role rental platform with 248 RESTful APIs (47 Controllers, 52 Entities), Hybrid Search, controlled RAG scoring, and 27/27 AI Evals.',
         highlights: [
           {
-            title: 'Async AI & Cost Routing:',
+            title: 'Multi-Tier AI Routing & Resilience:',
             detail:
-              'Decoupled @Async pipeline with retry, scheduled recovery, and Moderation/VLM model routing to cut latency and token costs.',
+              'Decoupled @Async indexing, externalized AiModelRouter (Gemini 3.8 Flash reasoning / 3.5 Flash Lite fast), @Retryable (3x exponential backoff), @Recover backup failover, and deterministic SQL fallbackSearch.',
           },
           {
-            title: 'Cross-Domain Hybrid Search:',
+            title: 'Cross-Domain Dual-Vector Hybrid Search:',
             detail:
-              'In-memory Dual-Vector search (0.7 image / 0.3 text Cosine Similarity) with VLM preprocessing and lexical filtering for 2D-to-real matching.',
+              'In-memory 70% image / 30% text Cosine Similarity (> 0.5 threshold, top-30 cap) with VLM feature extraction matching 2D anime references to real costumes.',
           },
           {
-            title: 'Controlled RAG & HITL:',
+            title: 'Code-Enforced 50/50 Controlled RAG & HITL:',
             detail:
-              'Admin-configurable cosplay scoring with community RAG (50/50 weight cap) and Human-in-the-loop approval to prevent Data Poisoning and Rule Drift.',
+              'Weekly @Scheduled synthesis writes to PENDING_DYNAMIC_POSE_RULES gated by Admin approve/reject endpoints against Data Poisoning, plus Java-enforced 50/50 score clamping (clampedWcs + clampedCommunity).',
           },
           {
-            title: 'AI Defense in Depth:',
+            title: 'AI Defense in Depth & Atomic Billing:',
             detail:
-              'Mitigated text/image Prompt Injection via input isolation, strict Structured Outputs (JSON Schema), and RAG domain validation.',
+              'XML <untrusted_user_data> input isolation (PromptGuardrailUtil), native Gemini responseSchema structured outputs, and race-condition-free atomic SQL UPDATE token billing (deductTokensSafe).',
           },
           {
-            title: 'Virtual Try-On & Evals:',
+            title: 'Quantitative Verification:',
             detail:
-              'Shipped VTO, deterministic Euclidean-distance character quiz, and quantitative Evals datasets to benchmark search accuracy and prompt drift.',
+              '26 offline JUnit 5 tests (100% pass) plus a 27-case live AI Evals suite (evals/eval_report.md) scoring 10/10 EN/VI Prompt Injection block rate, 8/8 JSON Schema compliance, and 9/9 Moderation accuracy.',
           },
         ],
         metrics: [
-          { value: '80+ APIs', label: 'RESTful Endpoints' },
-          { value: '3 Roles', label: 'RBAC Permissions' },
-          { value: 'Passed', label: 'Fresher Evaluation' },
+          { value: '248 APIs', label: '47 Controllers · 52 Entities' },
+          { value: '27/27 Evals', label: '100% Injection, Schema & Mod' },
+          { value: '8 RBAC Roles', label: '26 JUnit Tests · FSoft Passed' },
         ],
         repoUrl: 'https://github.com/khackhoan123/cosmate',
         repoLabel: 'View Repository',
@@ -371,7 +374,7 @@ export const en: PortfolioDictionary = {
         role: 'Team Leader & BA translating operations into workflows, test scenarios, and acceptance criteria.',
         solutionLabel: 'Technical Solution',
         solution:
-          'Designed ERD schemas and ABP domain workflows for batch tracking and role checkpoints.',
+          'Designed ERD schemas and ABP DDD services for Lot/Batch Inventory Tracking and Role-Based Workflows across warehouse checkpoints.',
         impactLabel: 'Measurable Impact',
         impact:
           'Aligned a 5-member team from day one, eliminating scope ambiguity and rework.',

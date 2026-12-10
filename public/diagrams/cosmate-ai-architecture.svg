@@ -124,8 +124,8 @@
   <rect x="368" y="308" width="32" height="12" rx="2" fill="transparent" stroke="rgba(244,244,245,0.28)" stroke-width="0.8"/>
   <text x="384" y="317" fill="#a1a1aa" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
   <text x="462" y="342" fill="#f4f4f5" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">CosMate REST API</text>
-  <text x="462" y="360" fill="#a1a1aa" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Java 21 · Spring Boot 3.2.4</text>
-  <text x="462" y="374" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">AIController · CostumeService</text>
+  <text x="462" y="360" fill="#a1a1aa" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Java 21 · Spring Boot 3.2.4 (248 APIs)</text>
+  <text x="462" y="374" fill="#94a3b8" font-size="7.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">AIController · HITL Admin · CostumeService</text>
 
   <!-- Node 4: AI Core Orchestrator (FOCAL NODE) -->
   <rect x="672" y="296" width="212" height="96" rx="6" fill="#0f172a"/>
@@ -133,8 +133,8 @@
   <rect x="680" y="304" width="76" height="12" rx="2" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.55)" stroke-width="0.8"/>
   <text x="718" y="313" fill="#fbbf24" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">FOCAL · CORE</text>
   <text x="778" y="342" fill="#fafafa" font-size="13" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">AI Core Orchestrator</text>
-  <text x="778" y="360" fill="#e4e4e7" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">AIServiceImpl · AiModelRouter</text>
-  <text x="778" y="374" fill="#fbbf24" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">@Retryable / @Recover · @Async</text>
+  <text x="778" y="360" fill="#e4e4e7" font-size="7.8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">AIServiceImpl · AiModelRouter · Guardrails</text>
+  <text x="778" y="374" fill="#fbbf24" font-size="8.2" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">responseSchema · @Retryable · @Async</text>
 
   <!-- Node 5: RAM Knowledge Cache -->
   <rect x="672" y="132" width="212" height="84" rx="6" fill="#0f172a"/>
@@ -169,8 +169,8 @@
   <rect x="1040" y="304" width="56" height="12" rx="2" fill="transparent" stroke="rgba(96,165,250,0.45)" stroke-width="0.8"/>
   <text x="1068" y="313" fill="#60a5fa" font-size="7" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">EXTERNAL</text>
   <text x="1136" y="342" fill="#f4f4f5" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif" text-anchor="middle">Gemini Generative API</text>
-  <text x="1136" y="360" fill="#a1a1aa" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">gemini-3.5-flash · 3-flash</text>
-  <text x="1136" y="374" fill="#94a3b8" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">gemini-3.1-flash-lite</text>
+  <text x="1136" y="360" fill="#a1a1aa" font-size="8.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">gemini-3.8-flash · 3.6-flash</text>
+  <text x="1136" y="374" fill="#94a3b8" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">gemini-3.5-flash-lite · 3.1-flash-lite</text>
 
   <!-- Node 9: Fal.ai & Firebase -->
   <rect x="1032" y="456" width="208" height="88" rx="6" fill="#0f172a"/>
@@ -186,8 +186,8 @@
   <rect x="24" y="584" width="604" height="92" rx="6" fill="#1e293b" stroke="rgba(244,244,245,0.12)" stroke-width="0.9"/>
   <rect x="24" y="584" width="3" height="92" rx="1.5" fill="#fbbf24"/>
   <text x="44" y="608" fill="#fbbf24" font-size="8.5" font-weight="600" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.14em">01 · MULTI-TIER RESILIENCE</text>
-  <text x="44" y="632" fill="#e4e4e7" font-size="11.5" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">@Retryable (3x exponential backoff) + @Recover model downgrade,</text>
-  <text x="44" y="652" fill="#a1a1aa" font-size="11" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">falling back to deterministic SQL LIKE search on total AI failure.</text>
+  <text x="44" y="632" fill="#e4e4e7" font-size="11" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">@Retryable (3x backoff) + @Recover: gemini-3.8-flash → 3.6-flash (reasoning),</text>
+  <text x="44" y="652" fill="#a1a1aa" font-size="11" font-family="'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif">gemini-3.5-flash-lite → 3.1-flash-lite (fast), &amp; SQL LIKE fallbackSearch.</text>
 
   <!-- Callout 2 -->
   <rect x="652" y="584" width="604" height="92" rx="6" fill="#1e293b" stroke="rgba(244,244,245,0.12)" stroke-width="0.9"/>
